@@ -53,6 +53,10 @@ jobs:
           test -s docs/site/index.html
           grep -q 'Unknown value' docs/site/index.html
           grep -q 'host authorization' docs/site/index.html
+          grep -q 'data-jazz-hands="true"' docs/site/index.html
+          grep -q 'JAZZ HANDS' docs/site/index.html
+          grep -q 'https://trentbest.github.io/StoryBuilder/' docs/site/index.html
+          grep -q 'prefers-reduced-motion' docs/site/index.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
