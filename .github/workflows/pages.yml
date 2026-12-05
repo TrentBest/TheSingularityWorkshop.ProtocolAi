@@ -12,13 +12,19 @@ on:
       - "docs/site/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Authorize publication of this validated Pages artifact"
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: read
 
 concurrency:
   group: protocolai-pages-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   verify:
@@ -54,9 +60,9 @@ jobs:
           path: docs/site
 
   deploy:
-    if: github.ref == 'refs/heads/development'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy == true
     needs: verify
     permissions:
       pages: write
       id-token: write
-    uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/deploy-pages.yml@5083c452b555d7645dd0c8ab01d76008026da436
+    uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/deploy-pages.yml@1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf
