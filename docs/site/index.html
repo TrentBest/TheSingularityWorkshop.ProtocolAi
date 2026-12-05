@@ -1,24 +1,104 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111827"><meta name="description" content="ProtocolAi gives application-owned vocabularies stable integer identities while preserving unknown values as literals."><title>ProtocolAi · The Singularity Workshop</title>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="ProtocolAi Identity Observatory — application-owned vocabulary identities, explicit unknowns, and the boundary between identity and authority.">
+<title>Identity Observatory · ProtocolAi</title>
 <style>
-:root{color-scheme:dark;--bg:#101722;--panel:#1b2637;--line:#34445b;--ink:#eef4ff;--muted:#aab7ca;--cyan:#75e4ef;--violet:#b9a5ff;--gold:#f3d18b;--red:#ff9a9a}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 78% 0,#2b3150 0,transparent 43%),var(--bg);color:var(--ink);font:16px/1.65 system-ui,sans-serif}a{color:var(--cyan);text-underline-offset:3px}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-header{padding:24px 0;border-bottom:1px solid var(--line)}.brand{font-size:.78rem;letter-spacing:.18em;color:var(--muted);font-weight:800}.brand b{color:var(--cyan)}nav{display:flex;gap:20px;flex-wrap:wrap;margin-top:12px;font-size:.9rem}
-.hero{padding:78px 0 56px;display:grid;grid-template-columns:1.1fr .9fr;gap:38px;align-items:center}.eyebrow{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:800}
-h1{font-size:clamp(2.7rem,7vw,5.5rem);line-height:.98;letter-spacing:-.06em;margin:.2em 0 .35em}h1 span{color:var(--cyan)}.lead{font-size:1.2rem;color:var(--muted);max-width:60ch}
-.pipeline{border:1px solid var(--line);border-radius:22px;padding:22px;background:linear-gradient(145deg,#202c42,#151d2b);display:grid;gap:10px}.stage{padding:12px 15px;border:1px solid #50627d;border-radius:12px;background:#1c293c;text-align:center}.stage b{color:var(--cyan)}.stage small{display:block;color:var(--muted)}.arrow{text-align:center;color:var(--violet)}
-section{padding:32px 0}h2{font-size:clamp(1.6rem,3vw,2.3rem);margin:0 0 14px;letter-spacing:-.03em}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#1d2a3d,#151e2b)}.card h3{margin:0 0 8px;color:var(--cyan)}.tag{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:800}
-.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.outcome{border:1px solid var(--line);border-radius:16px;padding:18px;background:#192435}.outcome h3{margin:0 0 6px}.known{border-top:3px solid var(--cyan)}.unknown{border-top:3px solid var(--gold)}.invalid{border-top:3px solid var(--red)}
-.notice{border-left:3px solid var(--gold);padding:14px 18px;background:#252630;border-radius:0 12px 12px 0;color:var(--muted)}
-footer{margin-top:48px;padding:26px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:52px}.grid,.outcomes{grid-template-columns:1fr}.wrap{width:calc(100% - 28px)}}
-</style></head>
-<body><header><div class="wrap"><div class="brand">THE SINGULARITY WORKSHOP <b>/ PROTOCOLAI</b></div><nav><a href="#identity">Identity</a><a href="#outcomes">Outcomes</a><a href="#boundaries">Boundaries</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi">Source repository ↗</a></nav></div></header>
-<main class="wrap">
-<section class="hero"><div><p class="eyebrow">Application-owned semantics</p><h1>The model proposes.<br><span>The app identifies.</span></h1><p class="lead">ProtocolAi maps recognized vocabulary values to stable, protocol-qualified integer references. Unknown values remain visible as literals. Undefined or wrong-protocol references can be rejected.</p></div>
-<div class="pipeline" role="img" aria-label="Candidate language passes through an application-owned vocabulary into a stable reference or explicit literal, then host policy decides"><div class="stage"><b>Candidate language</b><small>LLM output or other external input</small></div><div class="arrow">↓</div><div class="stage"><b>Application-owned vocabulary</b><small>Known concepts and stable identities</small></div><div class="arrow">↓</div><div class="stage"><b>ProtocolAi encoding + validation</b><small>Reference · literal · rejection</small></div><div class="arrow">↓</div><div class="stage"><b>Host policy</b><small>Authorize, interpret, clarify, or refuse</small></div></div></section>
-<section id="identity"><p class="eyebrow">01 / Identity is not meaning</p><h2>An integer is an address—not the concept itself.</h2><p class="muted">The application owns the vocabulary and the meaning attached to each identity. ProtocolAi provides stable addressing and validation at the boundary; it does not decide what an instruction means or whether an action is permitted.</p><div class="grid"><article class="card"><span class="tag">Stable address</span><h3>Protocol-qualified reference</h3><p class="muted">A recognized value maps to an integer identity scoped to the protocol that owns its definition.</p></article><article class="card"><span class="tag">Explicit unknown</span><h3>Literal preservation</h3><p class="muted">Unknown text does not silently become a known identity. It remains visible for the host's policy.</p></article><article class="card"><span class="tag">Fail closed</span><h3>Reference validation</h3><p class="muted">Undefined symbols and references from the wrong protocol can be rejected rather than accepted as valid identities.</p></article></div></section>
-<section id="outcomes"><p class="eyebrow">02 / Three distinct outcomes</p><h2>Do not collapse uncertainty into a fake success.</h2><div class="outcomes"><article class="outcome known"><h3>Known value</h3><p class="muted">Resolve to a qualified integer reference, then validate against its owning definition.</p></article><article class="outcome unknown"><h3>Unknown value</h3><p class="muted">Preserve it as a literal. The host may retain, clarify, register, or reject it.</p></article><article class="outcome invalid"><h3>Undefined reference</h3><p class="muted">Reject it as an invalid identity. Do not let a plausible integer bypass ownership checks.</p></article></div></section>
-<section id="boundaries"><p class="eyebrow">03 / The responsibility chain</p><h2>ProtocolAi identifies. GrammarAi structures. The host decides.</h2><div class="grid"><article class="card"><h3>ProtocolAi</h3><p class="muted">Application-owned vocabularies, integer references, literal preservation, and reference validation.</p><a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/blob/development/README.md">Read the guide ↗</a></article><article class="card"><h3>GrammarAi</h3><p class="muted">Structures semantic primitives into a grammar/program representation. It does not authorize execution.</p><a href="https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi">Explore GrammarAi ↗</a></article><article class="card"><h3>Host policy</h3><p class="muted">Validates intent, enforces authorization, and decides what the resulting program is allowed to do.</p><a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi">Explore CommandAi ↗</a></article></div></section>
-<div class="notice"><strong>Security boundary:</strong> stable identities make interpretation more deterministic; they do not prove that a model understood the user, make a command safe, or replace host authorization and testing. This Pages site is an explanatory portal, not an LLM or command execution service.</div>
-</main><footer><div class="wrap">THE SINGULARITY WORKSHOP · PROTOCOLAI · <a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi">Source on GitHub</a></div></footer></body></html>
+:root{color-scheme:dark;--void:#080d18;--glass:#101c2b;--glass2:#142438;--line:#29435b;--ink:#edf6ff;--muted:#9cb2c7;--cyan:#70e5ed;--violet:#b9a1ff;--amber:#f2cb82;--red:#ff8e96;--green:#9ce6bc}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--void);color:var(--ink);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{background:radial-gradient(ellipse at 50% 42%,#172c42 0,#0b1524 43%,#080d18 78%);min-height:420px}
+button,input{font:inherit}button,a{color:inherit}a{color:var(--cyan);text-underline-offset:3px}
+.shell{height:100dvh;min-height:420px;display:grid;grid-template-rows:auto 1fr auto;max-width:1600px;margin:auto;padding:clamp(12px,2vw,26px) clamp(14px,3vw,42px) 12px;gap:12px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #29435b99;padding-bottom:12px;gap:12px}
+.mark{font-size:.72rem;letter-spacing:.2em;font-weight:800;color:var(--muted)}.mark b{color:var(--cyan)}.toplinks{display:flex;gap:16px;font-size:.78rem}.toplinks a{text-decoration:none;color:var(--muted)}.toplinks a:hover{color:var(--cyan)}
+main{min-height:0;display:grid;grid-template-columns:minmax(220px,.72fr) minmax(340px,1.15fr) minmax(250px,.78fr);gap:clamp(12px,2vw,28px);align-items:stretch}
+.rail,.instrument,.readout{min-height:0;display:flex;flex-direction:column}
+.rail{justify-content:center;gap:clamp(10px,2vh,22px)}
+.kicker{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);font-weight:800}
+h1{font-size:clamp(2rem,4vw,4.1rem);line-height:.94;letter-spacing:-.065em;margin:10px 0 14px}h1 span{color:var(--cyan)}
+.intro{max-width:36ch;color:var(--muted);font-size:clamp(.85rem,1vw,1rem)}
+.stations{display:grid;gap:6px;margin-top:10px}.station{display:flex;align-items:center;gap:12px;text-align:left;padding:9px 11px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer}.station .n{font:700 .72rem ui-monospace,monospace;color:#68839c}.station[aria-current="step"]{background:#14283a;border-color:#42637d;color:var(--ink)}.station[aria-current="step"] .n{color:var(--cyan)}
+.instrument{position:relative;justify-content:center;align-items:center;border:1px solid #31506a;border-radius:24px;background:linear-gradient(155deg,#12243a99,#0b1522cc);overflow:hidden;padding:clamp(14px,2vw,26px)}
+.instrument:before,.instrument:after{content:"";position:absolute;inset:12px;border:1px solid #24435b66;border-radius:18px;pointer-events:none}.instrument:after{inset:24px;border-style:dashed;opacity:.5}
+.orbit{position:absolute;width:min(70%,430px);aspect-ratio:1;border:1px solid #5bd7e533;border-radius:50%;box-shadow:0 0 80px #44d6e50c,inset 0 0 70px #44d6e50b;pointer-events:none}.orbit:before,.orbit:after{content:"";position:absolute;inset:10%;border:1px dashed #8b9cdd44;border-radius:50%}.orbit:after{inset:22%;border-style:solid;border-color:#70e5ed22}
+.core{z-index:1;width:min(100%,490px);display:grid;gap:14px}.corehead{display:flex;justify-content:space-between;align-items:center;font-size:.68rem;letter-spacing:.15em;color:var(--muted);text-transform:uppercase}.live{display:inline-flex;align-items:center;gap:7px;color:var(--green)}.live:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+.signal{border:1px solid #35566e;background:#0c1a2aeb;border-radius:15px;padding:15px;box-shadow:0 16px 60px #0005}.signal label{display:block;font-size:.68rem;letter-spacing:.13em;color:var(--muted);text-transform:uppercase;margin-bottom:6px}.signal input{width:100%;background:#07111d;border:1px solid #2d4b63;border-radius:8px;color:var(--ink);padding:10px 11px;outline:none}.signal input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #70e5ed20}
+.result{border:1px solid #36536b;background:#101f30eb;border-radius:15px;padding:15px;min-height:118px}.resulttop{display:flex;justify-content:space-between;align-items:center;gap:10px}.state{font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800}.state.known{color:var(--green)}.state.unknown{color:var(--amber)}.state.invalid{color:var(--red)}.address{font:700 clamp(1.1rem,2vw,1.55rem) ui-monospace,monospace;margin:9px 0 3px;overflow-wrap:anywhere}.detail{font-size:.78rem;color:var(--muted)}
+.controls{display:flex;gap:8px;flex-wrap:wrap}.control{border:1px solid #3b5b73;background:#152a3d;border-radius:8px;padding:7px 10px;font-size:.75rem;cursor:pointer;color:var(--ink)}.control:hover,.control:focus-visible{border-color:var(--cyan);outline:none}.control.primary{background:#123641;border-color:#39818a;color:#c7fbff}
+.readout{justify-content:center;gap:14px}.readout h2{font-size:1.18rem;line-height:1.15;margin:0;letter-spacing:-.025em}.readout p{margin:0;color:var(--muted);font-size:.84rem}.rule{height:1px;background:var(--line);width:100%}
+.definition{display:grid;gap:9px}.datum{display:flex;justify-content:space-between;gap:10px;font-size:.78rem}.datum span:first-child{color:var(--muted)}.datum code{color:var(--cyan);font-size:.75rem}
+.handoff{display:grid;gap:7px}.handoff a{font-size:.8rem;text-decoration:none;border-bottom:1px solid #29435b;padding:5px 0}.handoff a:after{content:" ↗";color:var(--muted)}
+footer{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #29435b99;padding-top:10px;color:var(--muted);font-size:.68rem}.evidence{display:flex;gap:12px;flex-wrap:wrap}.evidence a{color:var(--muted)}.evidence a:hover{color:var(--cyan)}
+dialog{width:min(680px,calc(100% - 28px));border:1px solid #42617a;border-radius:18px;background:#0e1b2b;color:var(--ink);padding:22px;box-shadow:0 30px 100px #000b}dialog::backdrop{background:#02060dcc;backdrop-filter:blur(5px)}dialog h2{margin-top:0}.close{float:right}
+@media(max-width:850px){main{grid-template-columns:minmax(180px,.7fr) minmax(300px,1.2fr)}.readout{display:none}.shell{padding:12px}.instrument{padding:12px}}
+@media(max-width:580px){.shell{gap:8px}.toplinks{gap:8px;font-size:.68rem}.toplinks a:nth-child(2){display:none}main{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:8px}.rail{display:block}.rail h1{font-size:clamp(1.7rem,8vw,2.5rem);margin:5px 0}.intro{display:none}.stations{display:flex;overflow-x:auto;margin:7px 0 0;gap:5px}.station{white-space:nowrap;padding:6px 8px;font-size:.72rem}.instrument{border-radius:16px}.instrument:before{inset:6px}.instrument:after{inset:12px}.orbit{width:90%}.core{gap:9px}.signal,.result{padding:11px}.result{min-height:100px}footer{font-size:.6rem}.evidence{gap:7px}footer>span{display:none}}
+@media(max-height:600px) and (min-width:581px){.shell{padding-top:8px;padding-bottom:7px;gap:7px}.rail{gap:7px}.stations{gap:2px}.station{padding:5px 8px}.signal,.result{padding:9px}.core{gap:8px}.intro{font-size:.78rem}footer{padding-top:6px}}
+@media(prefers-reduced-motion:no-preference){.orbit{animation:turn 42s linear infinite}.orbit:before{animation:turn 28s linear infinite reverse}.signal,.result{transition:border-color .2s,transform .2s}.signal:focus-within{border-color:#70e5ed99}}
+@keyframes turn{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div class="mark">THE SINGULARITY WORKSHOP <b>/ PROTOCOLAI</b></div><nav class="toplinks"><a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi">SOURCE</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi">GRAMMARAI</a><a href="https://github.com/TrentBest/StoryBuilder">WORKSHOP ARCHIVE</a></nav></header>
+<main>
+<section class="rail" aria-label="Observatory introduction">
+<div><div class="kicker">Identity Observatory · 01</div><h1>Meaning becomes <span>addressable.</span></h1><p class="intro">The model proposes. The application owns its vocabulary. ProtocolAi turns recognized meaning into stable addresses—and refuses to pretend the unknown is known.</p></div>
+<nav class="stations" aria-label="Observatory stations">
+<button class="station" data-step="0" aria-current="step"><span class="n">01</span> Define</button>
+<button class="station" data-step="1"><span class="n">02</span> Address</button>
+<button class="station" data-step="2"><span class="n">03</span> Preserve</button>
+<button class="station" data-step="3"><span class="n">04</span> Reject</button>
+<button class="station" data-step="4"><span class="n">05</span> Handoff</button>
+</nav>
+</section>
+<section class="instrument" aria-label="Interactive vocabulary identity instrument">
+<div class="orbit" aria-hidden="true"></div>
+<div class="core">
+<div class="corehead"><span>Protocol boundary / 1001</span><span class="live">Instrument online</span></div>
+<div class="signal"><label for="candidate">Candidate value · edit to inspect</label><input id="candidate" value="Bob" autocomplete="off" spellcheck="false"><div class="controls" style="margin-top:10px"><button class="control primary" id="inspect">Resolve candidate</button><button class="control" id="known">Known: Bob</button><button class="control" id="unknown">Unknown: Amelia</button><button class="control" id="invalid">Invalid reference</button></div></div>
+<div class="result" aria-live="polite" aria-atomic="true"><div class="resulttop"><span class="state known" id="state">KNOWN · VALID</span><span class="detail" id="scope">Protocol 1001</span></div><div class="address" id="address">1001 : 2001</div><div class="detail" id="explain">“Bob” resolves through the application-owned definition.</div></div>
+<div class="controls"><button class="control" id="prev">← Previous</button><button class="control primary" id="next">Next station →</button><button class="control" id="evidence">Open evidence hatch</button></div>
+</div>
+</section>
+<aside class="readout" aria-label="Station explanation"><div class="kicker" id="stageLabel">Station 01 / Vocabulary</div><h2 id="stageTitle">Name the vocabulary.</h2><p id="stageText">The application defines the protocol and its symbols. These identities are owned by the application—not guessed from a model response.</p><div class="rule"></div><div class="definition"><div class="datum"><span>Protocol</span><code>1001 · People</code></div><div class="datum"><span>Symbol 2001</span><code>bobId / Bob</code></div><div class="datum"><span>Symbol 2002</span><code>janeId / Jane</code></div><div class="datum"><span>Unknown</span><code>literal, not identity</code></div></div><div class="rule"></div><div class="handoff"><div class="kicker">Continue the passage</div><a href="https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi">GrammarAi · structure</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi">CommandAi · typed intent</a><a href="https://github.com/TrentBest/StoryBuilder">StoryBuilder · shared world</a></div></aside>
+</main>
+<footer><span>IDENTITY ≠ MEANING ≠ AUTHORITY</span><div class="evidence"><a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/tree/development">SOURCE / DEVELOPMENT</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/47465821172">.NET BUILD + TEST ✓</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/47465821210">PAGES ARTIFACT ✓</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/workflows/pages.yml">PUBLICATION GATE</a></div></footer>
+</div>
+<dialog id="evidenceDialog"><button class="control close" id="closeEvidence">Close ✕</button><div class="kicker">Evidence hatch / exact boundaries</div><h2>What this observatory proves—and what it does not.</h2><p>This browser instrument is a pedagogical fixture. It does not execute the .NET package, call a language model, invoke a provider, or authorize a command.</p><p><strong>Package evidence:</strong> .NET 10 build, tests, pack, packaged documentation checks, and clean-consumer verification passed in <a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/47465821172">workflow run 47465821172</a>.</p><p><strong>Pages evidence:</strong> artifact validation and upload passed in <a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/47465821210">workflow run 47465821210</a>. The deploy job was skipped because this was a push, not an explicitly authorized manual publication.</p><p><strong>Executable playground:</strong> <a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/tree/development/samples/ProtocolAi.Playground">inspect the .NET 10 sample source</a> and run it with the SDK for real library behavior.</p><p><strong>Boundary:</strong> ProtocolAi identifies. GrammarAi structures. The host validates context, authorizes, and decides what may execute.</p></dialog>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), candidate=$('candidate');
+const stages=[
+['01 / Vocabulary','Name the vocabulary.','The application defines the protocol and its symbols. These identities are owned by the application—not guessed from a model response.'],
+['02 / Address','Known meaning gets an address.','A recognized value maps to a stable integer symbol scoped to its owning protocol. The integer is an address, not the concept itself.'],
+['03 / Unknown','Keep the unknown visible.','Unknown text remains a literal. The host may retain it, ask for clarification, register it deliberately, or reject it. No silent identity assignment.'],
+['04 / Validation','Reject the false address.','An undefined symbol or a reference scoped to the wrong protocol is not a valid identity. A plausible integer is not proof of ownership.'],
+['05 / Handoff','Structure is not permission.','GrammarAi can arrange semantic primitives. The consuming host still validates context, applies policy, authorizes, and decides whether execution is allowed.']];
+let step=0, mode='known';
+function render(){
+ const value=candidate.value.trim(), known={Bob:2001,bob:2001,Jane:2002,jane:2002};
+ let kind='unknown',addr='LITERAL · '+(value||'∅'),desc='No symbol is assigned. The original candidate remains explicit for host policy.';
+ if(mode==='invalid'){kind='invalid';addr='REJECTED · 1001 : 2999';desc='Symbol 2999 is not defined by this protocol. It cannot resolve as an owned identity.'}
+ else if(mode==='wrong'){kind='invalid';addr='REJECTED · 9001 : 2001';desc='Symbol 2001 belongs to protocol 1001, not protocol 9001. Protocol scope must match.'}
+ else if(Object.prototype.hasOwnProperty.call(known,value)){kind='known';addr='1001 : '+known[value];desc='“'+value+'” resolves through the application-owned definition.'}
+ $('state').className='state '+kind;$('state').textContent=kind==='known'?'KNOWN · VALID':kind==='unknown'?'UNKNOWN · LITERAL':'INVALID · REJECTED';
+ $('scope').textContent=kind==='invalid'?'Validation failed':'Protocol 1001';$('address').textContent=addr;$('explain').textContent=desc;
+ $('stageLabel').textContent=stages[step][0];$('stageTitle').textContent=stages[step][1];$('stageText').textContent=stages[step][2];
+ document.querySelectorAll('.station').forEach((b,i)=>{if(i===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+}
+function setStep(n){step=(n+5)%5;render()}
+$('inspect').addEventListener('click',()=>{mode='resolve';render()});
+$('known').addEventListener('click',()=>{candidate.value='Bob';mode='resolve';render()});
+$('unknown').addEventListener('click',()=>{candidate.value='Amelia';mode='resolve';render()});
+$('invalid').addEventListener('click',()=>{mode='invalid';render()});
+candidate.addEventListener('input',()=>{mode='resolve';render()});
+$('prev').addEventListener('click',()=>setStep(step-1));$('next').addEventListener('click',()=>setStep(step+1));
+document.querySelectorAll('.station').forEach(b=>b.addEventListener('click',()=>setStep(Number(b.dataset.step))));
+$('evidence').addEventListener('click',()=>$('evidenceDialog').showModal());$('closeEvidence').addEventListener('click',()=>$('evidenceDialog').close());
+document.addEventListener('keydown',e=>{if($('evidenceDialog').open)return;if(e.target===candidate)return;if(e.key==='ArrowRight')setStep(step+1);if(e.key==='ArrowLeft')setStep(step-1);if(e.key==='Home')setStep(0);if(e.key==='End')setStep(4)});
+render();
+})();
+</script>
+</body></html>
