@@ -57,7 +57,7 @@ Before changing this repository, read [AGENTS.md](AGENTS.md) and the [shared FSM
 - [GrammarAi](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi) defines structure using protocol-owned terminal identities.
 - [HeadlessAi](https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi) communicates with configured AI-capable HTTP endpoints.
 - [FSM_COS](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS) composes reusable MicroBundle capabilities into a runtime assembly.
-- CiAi, CommandAi, FSM_Foundry, and the Experience host family may use ProtocolAi at explicit event-exchange boundaries; see the [ecosystem adoption guide](docs/ECOSYSTEM_ADOPTION_GUIDE.md) for exact responsibilities and non-adoption decisions.
+- CiAi, CommandAi, FSM_Execution, and the Experience host family may use ProtocolAi at explicit event-exchange boundaries; see the [ecosystem adoption guide](docs/ECOSYSTEM_ADOPTION_GUIDE.md) for exact responsibilities and non-adoption decisions.
 
 ProtocolAi does not call a model, authorize an action, or execute application behavior. The consuming application remains responsible for those decisions.
 
