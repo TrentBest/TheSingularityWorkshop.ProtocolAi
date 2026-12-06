@@ -38,7 +38,7 @@ The event contracts are deliberately not a broker, CI evaluator, evidence verifi
 
 ### P0 — contract correctness and evidence
 
-- [ ] Run a clean .NET 10 restore, Release build, and full test suite on the current development commit; record exact results and commit.
+- [x] Run a clean .NET 10 restore, Release build, and full test suite on the current development commit; record exact results and commit. Exact head `fff9de24e95d0e6bb22dee50afe5bd61169f568e` passed build, tests with coverage, package creation, packaged API-guide assertions, and clean-consumer installation in [run #47691570398](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/47691570398). Live Sith policy passed in [run #47691570401](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/47691570401).
 - [ ] Browser-test the playground's primary flow, invalid-reference path, reset/step behavior, and /hello route.
 - [ ] Check every public API against its tests and XML documentation: null handling, empty inputs, exception types, duplicate names/IDs/values, ordinal matching, numeric overflow, and wrong-protocol references.
 - [ ] Review ProtocolPayloadJson for malformed shapes, missing fields, unknown fields, integer overflow, duplicate values, and round-trip compatibility.
@@ -95,13 +95,13 @@ The event contracts are deliberately not a broker, CI evaluator, evidence verifi
 5. Consider hosting the playground after the static deployment is actually configured and validated.
 6. Make a release decision from evidence; do not treat documentation completeness as proof of API stability.
 
-## Latest verified baseline before the current documentation cleanup — 2026-11-17
+## Latest verified baseline — 2026-12-06
 
-The latest previously verified development candidate is [fb4e008935ad6c8bac9301d3b92292aa8e49160d](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/fb4e008935ad6c8bac9301d3b92292aa8e49160d). Its exact-head workflow [#43799124521](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/43799124521) passed the build/test and live Sith compliance jobs, including restore, Release build, tests/coverage, package creation, packaged-documentation verification, and clean-consumer installation. NuGet publication was skipped. This is not evidence for the documentation cleanup commits made after that SHA; those commits require a new exact-head run.
+The current development head is [fff9de24e95d0e6bb22dee50afe5bd61169f568e](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/fff9de24e95d0e6bb22dee50afe5bd61169f568e). Exact-head [build/package run #47691570398](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/47691570398) passed restore, .NET 10 build, tests with coverage, package creation, documentation-path checks, packaged source-level API guide assertions, and clean-consumer installation. The [live Sith policy run #47691570401](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/47691570401) passed. The [Pages artifact run #47691424890](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/47691424890) passed static entry-point checks, inline JavaScript syntax validation, exact source/run provenance stamping, and artifact upload. Its deployment job was skipped. The artifact is a validated candidate, not a live deployment; browser testing remains outstanding.
 
-Structural compatibility is implemented in `ProtocolDefinition.CompareCompatibility`, `ProtocolCompatibilityReport`, and associated tests. Historical PR [#8](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/pull/8) is closed and unmerged; it is not outstanding work. The live branch inventory contains exactly `master` and `development`.
+The live branch inventory contains exactly `development` and `master`. No branch was deleted or changed. NuGet publication was skipped; no release or deployment was authorized. The current package remains a development candidate and no version was bumped.
 
-The remaining work is the source-to-documentation contract audit, browser-level playground verification, complete public API documentation, focused provenance validation, identity/version lifecycle decisions, and real host-side conformance where it unblocks the domain. Package publication is reserved for the CiAi release process when the owner directs it.
+ProtocolAi's implemented domain remains the two-surface model above: vocabulary identity plus typed event exchange. The EventEnvelope contract is not a broker, CI evaluator, evidence verifier, durable replay engine, authorization layer, or universal application event bus. Real host-side delivery, replay, authorization, and evidence verification remain consumer-owned obligations.
 
 ## Status language
 
