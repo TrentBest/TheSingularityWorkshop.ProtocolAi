@@ -34,7 +34,7 @@ An envelope's presence is not proof that its producer is trusted, its claim is t
 
 The first ecosystem priority is the working CiAi self-development vertical slice tracked by [CiAi #56](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/56), not broad ProtocolAi adoption or generalized cross-repository architecture. CiAi must first observe its own exact CI run, produce and deliver its canonical evidence report, hand accepted evidence to the CODE RED controller, receive a bounded proposal, and preserve the host authorization boundary through a repeatable safe improvement cycle.
 
-ProtocolAi's contribution is deliberately narrow and should be driven by concrete gaps reported by CiAi, HeadlessAi, or FSM_Foundry:
+ProtocolAi's contribution is deliberately narrow and should be driven by concrete gaps reported by CiAi, HeadlessAi, or FSM_Execution:
 - provide stable, domain-neutral vocabulary identities and the versioned event-envelope/payload contracts needed at the actual handoff;
 - maintain portable fixtures and exact-revision conformance tests for the fields and failure cases the live pipeline consumes;
 - preserve candidate/run/attempt/provenance and message/correlation/idempotency distinctions without interpreting CI evidence or declaring a gate successful.
@@ -73,7 +73,7 @@ Do not add a ProtocolAi package reference merely to use integer IDs internally. 
 | Repository | Required use | Explicitly do not |
 |---|---|---|
 | **FSM_COS** | Keep composition contracts and MicroBundle resolution independent. If runtime assembly/lifecycle is emitted to a remote observer, use ProtocolAi envelope and vocabulary at the host adapter boundary. The host supplies producer identity and provenance. | Do not add ProtocolAi as a mandatory dependency of the composition engine or put transport, authorization, or event persistence inside COS. |
-| **FSM_Foundry** | Use typed events for execution lifecycle observations (accepted, started, yielded, completed, failed, cancelled) and command outcomes. Carry correlation to the originating request and causal sequence/revision where required. Foundry owns execution, state transitions, retry policy, cancellation, and effect idempotency. | Do not treat an event contract as an execution plan, authority token, durable queue, or scheduler. |
+| **FSM_Execution** | Use typed events for execution lifecycle observations (accepted, started, yielded, completed, failed, cancelled) and command outcomes. Carry correlation to the originating request and causal sequence/revision where required. FSM_Execution owns execution, state transitions, retry policy, cancellation, and effect idempotency. | Do not treat an event contract as an execution plan, authority token, durable queue, or scheduler. |
 | **Experiences** | Define stable Experience/manifest/session/bridge event vocabulary using ProtocolBuilder where names cross WebApp/AnyApp/MyVR/ServerApp. Use versioned envelopes for hello/welcome, experience request/state, heartbeat, event, error, and synchronization observations. Keep immutable Experience/artifact identity and protocol version explicit. | Do not make browser input authoritative; no remote shell, arbitrary command execution, or executable code loading. |
 | **ServerApp** | Own server-side protocol endpoints and durable messaging. Use ProtocolAi for typed event contracts between server roles and clients; authenticate producer/session before accepting, authorize each effect, and persist inbox/outbox plus dedup/replay outside ProtocolAi. | Do not make ProtocolAi the server, transport, database, identity provider, or policy engine. |
 | **WebApp** | Use the Experiences/ServerApp contract at its host boundary. Validate envelope shape/version and session/correlation/sequence at the adapter; send only allowlisted intents. Prefer fixture-only conformance until the envelope API is released. | Do not trust client-side validation or give the browser authority from a protocol symbol. |
@@ -112,7 +112,7 @@ Do not add a ProtocolAi package reference merely to use integer IDs internally. 
 
 ## 5. Adoption order
 
-1. **First conformance wave — CODE RED critical path:** CiAi #56 with HeadlessAi and FSM_Foundry; prioritize only the ProtocolAi contract/fixture gaps that unblock exact-run report acceptance and same-task proposal correlation. CiAi #58's semantic-stack composition is supporting work, not a substitute for the self-development proof. Then continue CiAi + Cogs and CommandAi conformance. These have concrete request/result/lifecycle boundaries.
+1. **First conformance wave — CODE RED critical path:** CiAi #56 with HeadlessAi and FSM_Execution; prioritize only the ProtocolAi contract/fixture gaps that unblock exact-run report acceptance and same-task proposal correlation. CiAi #58's semantic-stack composition is supporting work, not a substitute for the self-development proof. Then continue CiAi + Cogs and CommandAi conformance. These have concrete request/result/lifecycle boundaries.
 2. **Second wave:** Experiences, ServerApp, WebApp, AnyApp, MyVR. Agree one shared Experience bridge vocabulary and verify each host adapter.
 3. **Third wave:** MicroBundleRepository, MicroBundleIngestor, StoryBuilder, FSM_REST, DataWarehouse. Add only specific event observations that have a real external consumer.
 4. **Remain independent:** Ontology, Profiles, Economy, Physics, Gestures, Learning, Renderer, Visualize, GUI, FSM_COS core, MicroBundleDomain core.
@@ -209,7 +209,7 @@ The adoption map above is the living design reference. The following repository-
 | CiAi | [#58 — semantic stack composition](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/58#issuecomment-6885042967) |
 | CommandAi | [#1 — durable command observers and evidence-bound reactions](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/issues/1#issuecomment-6885039972) |
 | Experiences | [#22 — multiplayer networking showcase](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/22#issuecomment-6885041874) |
-| FSM_Foundry | [#8 — governed CI-to-agent orchestration](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Foundry/issues/8#issuecomment-6885040762) |
+| FSM_Execution | [#8 — governed CI-to-agent orchestration](https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/issues/8#issuecomment-6885040762) |
 | Hermit | [#5 — cross-host task lifecycle assessment](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/5#issuecomment-6885039060) |
 | SingularityBot | [#15 — cross-boundary bot command and match lifecycle](https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/issues/15#issuecomment-6885037439) |
 | AnyApp | [#8 — AnyApp ↔ WebApp local bridge and desktop deep-link contract](https://github.com/TrentBest/AnyApp/issues/8#issuecomment-6885194891) |
