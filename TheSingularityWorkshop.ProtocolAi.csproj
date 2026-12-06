@@ -8,8 +8,8 @@
     <Version>0.1.0-alpha.3</Version>
     <Authors>Trent Best</Authors>
     <Company>The Singularity Workshop</Company>
-    <Description>Deterministic, integer-backed semantic vocabularies for software built to interact with LLMs.</Description>
-    <PackageTags>AI;LLM;protocol;lexicon;integer;structured-output;TheSingularityWorkshop</PackageTags>
+    <Description>Application-owned semantic vocabularies and typed, versioned event contracts for .NET applications integrating with AI systems.</Description>
+    <PackageTags>AI;LLM;protocol;semantic-identity;vocabulary;integer;event-envelope;typed-events;provenance;structured-output;TheSingularityWorkshop</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
     <PackageProjectUrl>https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi</PackageProjectUrl>
@@ -28,6 +28,7 @@
     <None Include="README.md" Pack="true" PackagePath="" />
     <None Include="LICENSE.txt" Pack="true" PackagePath="" />
     <Content Include="docs/**/*.md" Pack="true" PackagePath="%(Identity)" />
+    <None Update="Protocol*.md" Pack="true" PackagePath="docs/api/%(Filename)%(Extension)" />
     <Content Include="docs/images/**/*" Pack="true" PackagePath="%(Identity)" />
   </ItemGroup>
   <ItemGroup>
