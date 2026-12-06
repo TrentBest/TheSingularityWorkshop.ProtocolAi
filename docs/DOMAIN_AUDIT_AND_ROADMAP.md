@@ -15,12 +15,19 @@
 
 The diagram separates implemented behavior from a future direction. The solid path is the current model: the domain owns meaning, ProtocolBuilder creates a definition, and the definition encodes/validates/resolves. The dashed path is a design question, not an existing API.
 
+ProtocolAi now has **two implemented contract surfaces**, not one monolithic “AI protocol”:
+1. **Vocabulary identity:** application-owned protocol/symbol IDs, immutable definitions, known references, explicit unknown literals, payload validation/resolution, deterministic description, and structural compatibility reporting.
+2. **Typed event exchange:** EventEnvelope v1, closed event-kind/payload mappings, message/correlation/causation/idempotency fields, exact-candidate provenance claims, and typed validation of event-kind and causal metadata.
+
+The event contracts are deliberately not a broker, CI evaluator, evidence verifier, durable replay engine, authorization layer, or universal application event bus. The [Event Envelope contract](EVENT_ENVELOPES.md) and [Cross-Repository Event Conformance plan](CROSS_REPOSITORY_EVENT_CONFORMANCE.md) own those details and identify which obligations must be proved by consuming hosts.
+
 ## What the current documentation already covers
 
 - **First contact:** README explains the problem, WHAT / WHY / HOW, and links to the interactive local playground.
 - **Learning paths:** non-technical, beginner, C# developer, general developer, AI exchange, examples, theory, reflection, consumption, and release-readiness guides.
 - **Core semantics:** application-owned protocol IDs and symbol IDs; known values become qualified references; unknown values remain literals; undefined or wrong-protocol references are invalid.
 - **Transport:** ProtocolPayloadJson documents the explicit reference-versus-literal wire representation.
+- **Event exchange:** EventEnvelope v1 documents the closed typed event set, exact-candidate provenance, schema compatibility, causal metadata, and host-owned replay/delivery boundary; local typed round-trip and validation tests cover the library contract.
 - **Theory:** mathematical foundations state narrow determinism and validation properties while explicitly not proving model correctness, authorization, or safe execution.
 - **Visual learning:** the money shot, living flow, three-outcome comparison, and new lifecycle diagram explain different levels of the abstraction.
 - **Executable learning:** the local Blazor WebAssembly playground calls the real C# library; candidate cloud responses are fixtures, not live LLM output. Its FSM_API-driven stage progression is a sample, not a hosted production service.
@@ -64,8 +71,8 @@ The diagram separates implemented behavior from a future direction. The solid pa
 
 - [ ] A small cross-version compatibility checker if multiple real consumers need it.
 - [ ] A host-owned registry/allocator abstraction if dynamic registration is a real requirement across more than one consumer.
-- [ ] Golden protocol fixtures so independent consumers can test the same identity and JSON contracts.
-- [ ] A hosted browser playground so readers can try the library without installing the .NET SDK. Until a deployment is configured and tested, describe it as local-only.
+- [x] Portable EventEnvelope v1 JSON fixtures with a versioned manifest and stable scenario IDs for independent consumers. Vocabulary/payload golden fixtures remain a separate candidate only if a real second consumer needs them.
+- [ ] A hosted executable browser playground so readers can try the .NET library without installing the SDK. The current GitHub Pages Observatory is a static, pedagogical fixture; it is not the executable playground, and no deployment is claimed.
 - [ ] Data-driven visualization where a sample state/payload feeds the UI directly, reducing duplicated hard-coded behavior between SVG and C#.
 - [ ] Measured comparisons for payload size or token usage only if a concrete application and repeatable baseline exist. Integer identities alone do not guarantee fewer tokens or better model behavior.
 
