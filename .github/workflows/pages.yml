@@ -57,11 +57,46 @@ jobs:
           grep -q 'JAZZ HANDS' docs/site/index.html
           grep -q 'https://trentbest.github.io/StoryBuilder/' docs/site/index.html
           grep -q 'prefers-reduced-motion' docs/site/index.html
+          grep -q 'data-protocolai-arrival="true"' docs/site/index.html
+          grep -q 'Skip / Explore now' docs/site/index.html
+          grep -q '__SOURCE_SHA__' docs/site/index.html
+          grep -q '__PAGES_RUN_ID__' docs/site/index.html
+
+      - name: Stamp exact source and artifact provenance
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+          PAGES_RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/protocolai-pages"
+          mkdir -p "$stage"
+          cp -a docs/site/. "$stage/"
+          python - <<'PY'
+          import os
+          from pathlib import Path
+
+          page = Path(os.environ["RUNNER_TEMP"]) / "protocolai-pages" / "index.html"
+          content = page.read_text(encoding="utf-8")
+          values = {
+              "__SOURCE_SHA__": os.environ["SOURCE_SHA"],
+              "__SOURCE_SHORT_SHA__": os.environ["SOURCE_SHA"][:7],
+              "__PAGES_RUN_ID__": os.environ["PAGES_RUN_ID"],
+          }
+          for marker, value in values.items():
+              if marker not in content:
+                  raise SystemExit(f"Missing provenance marker: {marker}")
+              content = content.replace(marker, value)
+          if "__SOURCE_SHA__" in content or "__PAGES_RUN_ID__" in content:
+              raise SystemExit("Unresolved Pages provenance marker")
+          page.write_text(content, encoding="utf-8")
+          PY
+          grep -Fq "$SOURCE_SHA" "$stage/index.html"
+          grep -Fq "$PAGES_RUN_ID" "$stage/index.html"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: docs/site
+          path: ${{ runner.temp }}/protocolai-pages
 
   deploy:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy == true
