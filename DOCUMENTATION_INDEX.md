@@ -23,6 +23,7 @@ ProtocolAi gives application-owned vocabulary values stable, protocol-qualified 
 | Study transport validation, failure classes, and resource bounds | [Payload validation theory](docs/PAYLOAD_VALIDATION_THEORY.md) |
 | Define correlated, provenance-bound cross-repository events | [Event envelope contract](docs/EVENT_ENVELOPES.md) |
 | See identity, literal, and resolution flows | [Gallery](docs/GALLERY.md) |
+| Explore the cinematic Pages destination and understand its evidence boundary | [Living Documentation](docs/LIVING_DOCUMENTATION.md) and [Identity Observatory](https://trentbest.github.io/TheSingularityWorkshop.ProtocolAi/) |
 | Follow the textbook-style theory learning path | [Theory index](docs/THEORY_INDEX.md) |
 | Understand durable symbol IDs and safe vocabulary evolution | [Identity lifecycle chapter](docs/IDENTITY_LIFECYCLE.md) |
 | Read the semantic identity chapter directly | [Theory](docs/THEORY.md) |
