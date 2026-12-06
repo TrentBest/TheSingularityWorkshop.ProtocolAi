@@ -13,6 +13,8 @@
 
 **Explore the [ProtocolAi identity portal](https://trentbest.github.io/TheSingularityWorkshop.ProtocolAi/)** — stable vocabulary identities, explicit unknowns, and the host's authorization boundary.
 
+The Pages destination begins with a silent five-beat cinematic arrival, then opens the fixed-stage Identity Observatory. Its browser instrument is a pedagogical fixture—not live .NET package execution; the local .NET 10 playground is the executable demonstration. The assembled Pages artifact stamps its exact source revision and Pages run automatically.
+
 [![Build](https://img.shields.io/github/actions/workflow/status/TrentBest/TheSingularityWorkshop.ProtocolAi/build.yml?branch=development&style=flat-square&logo=github)](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/workflows/build.yml)
 [![NuGet version](https://img.shields.io/nuget/v/TheSingularityWorkshop.ProtocolAi?style=flat-square&logo=nuget&logoColor=white)](https://www.nuget.org/packages/TheSingularityWorkshop.ProtocolAi)
 [![NuGet downloads](https://img.shields.io/nuget/dt/TheSingularityWorkshop.ProtocolAi?style=flat-square&logo=nuget&logoColor=white)](https://www.nuget.org/packages/TheSingularityWorkshop.ProtocolAi)
