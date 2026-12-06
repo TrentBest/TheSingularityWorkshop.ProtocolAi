@@ -58,6 +58,9 @@ jobs:
           grep -q 'https://trentbest.github.io/StoryBuilder/' docs/site/index.html
           grep -q 'prefers-reduced-motion' docs/site/index.html
           grep -q 'data-protocolai-arrival="true"' docs/site/index.html
+          grep -q 'EventEnvelope v1' docs/site/index.html
+          grep -q 'Correlate' docs/site/index.html
+          grep -q 'candidate / checkout / digest' docs/site/index.html
           grep -q 'Skip / Explore now' docs/site/index.html
           grep -q '__SOURCE_SHA__' docs/site/index.html
           grep -q '__PAGES_RUN_ID__' docs/site/index.html
