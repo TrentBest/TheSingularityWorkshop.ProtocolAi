@@ -65,8 +65,8 @@ When a host wants a symbol to select an operation, the host may maintain its own
 |---|---|
 | Stable protocol and symbol identity | ProtocolAi |
 | Vocabulary definition, immutable snapshot, description, resolution, structural compatibility | ProtocolAi |
-| Handler registration and adapter lifetime | Host / FSM_Foundry |
-| Run status, sequencing, cancellation, retries, and workflow outcomes | Host / FSM_Foundry |
+| Handler registration and adapter lifetime | Host / FSM_Execution |
+| Run status, sequencing, cancellation, retries, and workflow outcomes | Host / FSM_Execution |
 | Authentication, authorization, approval, and execution policy | Host |
 | Optional presentation of a workflow | GUI, only when the host chooses it |
 
