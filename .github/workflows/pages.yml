@@ -64,7 +64,7 @@ jobs:
           grep -q 'id="replayArrival"' docs/site/index.html
           grep -q "event.key==='ArrowRight'" docs/site/index.html
           grep -q "event.key==='Escape'" docs/site/index.html
-          grep -q 'prefers-reduced-motion: reduce' docs/site/index.html
+          grep -q 'prefers-reduced-motion:reduce' docs/site/index.html
           grep -q 'Silent path' docs/site/index.html
 
       - name: Validate inline Pages script syntax
