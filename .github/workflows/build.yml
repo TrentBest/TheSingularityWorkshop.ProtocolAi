@@ -121,6 +121,19 @@ jobs:
             printf '%s\n' "$entries"
             exit 1
           fi
+      - name: Verify package includes source-level API guides
+        shell: bash
+        run: |
+          set -euo pipefail
+          package="$(find ./artifacts -maxdepth 1 -type f -name '*.nupkg' -print -quit)"
+          entries="$(unzip -Z1 "$package")"
+          for api_doc in ProtocolEventEnvelope.md ProtocolEventPayloads.md ProtocolSourceEventPayloads.md ProtocolTypedEventEnvelope.md ProtocolCompatibilityReport.md; do
+            if ! grep -Fq "docs/api/$api_doc" <<< "$entries"; then
+              echo "The package is missing the root API guide docs/api/$api_doc."
+              printf '%s\\n' "$entries"
+              exit 1
+            fi
+          done
       - name: Verify package in a clean consumer project
         shell: bash
         run: |
