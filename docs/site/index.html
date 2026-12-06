@@ -43,7 +43,7 @@ dialog{width:min(680px,calc(100% - 28px));border:1px solid #42617a;border-radius
 .arrival:before,.arrival:after{content:"";position:absolute;width:min(78vw,760px);aspect-ratio:1;border:1px solid #70e5ed30;border-radius:50%;pointer-events:none}
 .arrival:after{width:min(56vw,540px);border-style:dashed;border-color:#b9a1ff38}
 .arrival-grid{position:absolute;inset:0;opacity:.17;background-image:linear-gradient(#70e5ed22 1px,transparent 1px),linear-gradient(90deg,#70e5ed22 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse,#000 10%,transparent 76%);pointer-events:none}
-.arrival-panel{position:relative;width:min(860px,100%);border:1px solid #42617a;border-radius:24px;padding:clamp(22px,5vw,54px);background:linear-gradient(145deg,#101f30ed,#091321f2);box-shadow:0 30px 120px #0009;overflow:hidden}
+.arrival-panel{position:relative;width:min(860px,100%);max-height:calc(100dvh - 36px);overflow-y:auto;border:1px solid #42617a;border-radius:24px;padding:clamp(22px,5vw,54px);background:linear-gradient(145deg,#101f30ed,#091321f2);box-shadow:0 30px 120px #0009}
 .arrival-top,.arrival-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .arrival-kicker{font:800 .7rem ui-monospace,monospace;letter-spacing:.2em;color:var(--amber);text-transform:uppercase}
 .arrival-count{font:700 .7rem ui-monospace,monospace;color:var(--muted)}
@@ -63,7 +63,7 @@ dialog{width:min(680px,calc(100% - 28px));border:1px solid #42617a;border-radius
 .arrival-scene{animation:arrival-reveal .55s ease both}
 @keyframes arrival-reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 #replayArrival{border:1px solid #35536b;background:#122538;border-radius:7px;padding:5px 8px;font-size:.68rem;cursor:pointer;color:var(--muted)}
-@media(prefers-reduced-motion:reduce){.arrival-scene{animation:none}.arrival:before,.arrival:after{display:none}}
+@media(max-width:560px){.arrival{padding:12px}.arrival-panel{padding:20px;border-radius:16px}.arrival-title{margin:22px 0 12px}.arrival-copy{min-height:0;font-size:.96rem}.arrival-proof{margin:14px 0 18px}.arrival-silent{margin-left:0;width:100%}}\n@media(prefers-reduced-motion:reduce){.arrival-scene{animation:none}.arrival:before,.arrival:after{display:none}}
 
 </style>
 </head>
