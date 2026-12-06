@@ -18,7 +18,7 @@ This plan turns the ProtocolAi v1 envelope into verifiable interoperability evid
 - **CiAi:** authoritative CI run/evidence identity and verdict; exact candidate/workflow/evidence verification.
 - **CommandAi:** command proposal/outcome semantics and idempotency of command effects.
 - **GrammarAi:** structural representation and validation of observer/predicate/action proposals; it does not establish evidence truth.
-- **Host / FSM_Foundry:** producer trust, durable inbox/outbox, delivery/retry, deduplication, replay, causal ordering, authorization, and execution.
+- **Host / FSM_Execution:** producer trust, durable inbox/outbox, delivery/retry, deduplication, replay, causal ordering, authorization, and execution.
 
 ProtocolAi must not grow a workflow engine, CI evaluator, identity provider, durable message broker, or authorization layer to make these tests pass.
 
@@ -48,7 +48,7 @@ Fixtures must be version-pinned, deterministic, and safe to reuse across reposit
 | CiAi | CI completion/evidence → typed source event and evidence-bound evaluation/gate inputs | Event identifies repository, candidate ref/SHA, event SHA, tested checkout SHA, workflow-definition SHA, run/attempt, job, evidence reference/digest; host rejects evidence that does not match the exact candidate and workflow | CI truth, artifact retrieval/digest verification, gate predicate evaluation |
 | GrammarAi | Observer registration/predicate/action proposal → validated structural representation | Version-pinned grammar accepts valid bounded structures; rejects unknown IDs, malformed roles/slots, scope/version mismatch, missing evidence fields, and unsafe/unbounded expressions; unknown remains distinct from false/true | Grammar structure/type/cardinality validation; no evidence verdict |
 | CommandAi | Command proposal → accepted/rejected/completed outcome envelopes | Proposal identity is correlated; outcomes use stable idempotency key; same-key/same-command retry returns recorded outcome; same key with different command is rejected; rejection cannot be mistaken for completion | Command identity, outcome lifecycle, effect idempotency |
-| FSM_Foundry / host | Registration, event delivery, gate transitions, downstream notification | Durable inbox/outbox; at-least-once delivery; same-ID/same-digest dedup; identity collision quarantine; monotonic revisions; causal-gap buffering/replay; stale transition rejection; notification triggers local reevaluation only | Trust, delivery, durable state, replay, causal ordering, authorization, execution |
+| FSM_Execution / host | Registration, event delivery, gate transitions, downstream notification | Durable inbox/outbox; at-least-once delivery; same-ID/same-digest dedup; identity collision quarantine; monotonic revisions; causal-gap buffering/replay; stale transition rejection; notification triggers local reevaluation only | Trust, delivery, durable state, replay, causal ordering, authorization, execution |
 
 ## Minimum end-to-end scenarios
 
@@ -102,7 +102,7 @@ A passing ProtocolAi unit/conformance suite proves only the library's local cont
 
 1. Freeze the ProtocolAi v1 fixture inventory and make fixtures easy for hosts to consume without introducing unnecessary package dependencies.
 2. Run the host-specific matrix in CiAi, GrammarAi, and CommandAi using their existing test frameworks and dependency boundaries.
-3. Implement or verify durable delivery/replay behavior in the host/FSM_Foundry that actually owns it.
+3. Implement or verify durable delivery/replay behavior in the host/FSM_Execution that actually owns it.
 4. Collect exact commit/run evidence and review mismatches with the owning repository.
 5. Update ProtocolAi issue #13 only when all required host evidence is available and reviewed.
 
