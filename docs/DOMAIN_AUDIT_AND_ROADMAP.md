@@ -28,6 +28,7 @@ The event contracts are deliberately not a broker, CI evaluator, evidence verifi
 - **Core semantics:** application-owned protocol IDs and symbol IDs; known values become qualified references; unknown values remain literals; undefined or wrong-protocol references are invalid.
 - **Transport:** ProtocolPayloadJson documents the explicit reference-versus-literal wire representation.
 - **Event exchange:** EventEnvelope v1 documents the closed typed event set, exact-candidate provenance, schema compatibility, causal metadata, and host-owned replay/delivery boundary; local typed round-trip and validation tests cover the library contract.
+- **Public type documentation:** source-linked guides now cover the envelope/provenance, typed payload families, source/downstream payloads, typed factory/reader, and structural compatibility report; the event cluster has target-centered UML and use cases.
 - **Theory:** mathematical foundations state narrow determinism and validation properties while explicitly not proving model correctness, authorization, or safe execution.
 - **Visual learning:** the money shot, living flow, three-outcome comparison, and new lifecycle diagram explain different levels of the abstraction.
 - **Executable learning:** the local Blazor WebAssembly playground calls the real C# library; candidate cloud responses are fixtures, not live LLM output. Its FSM_API-driven stage progression is a sample, not a hosted production service.
