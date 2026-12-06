@@ -22,6 +22,7 @@ ProtocolAi gives application-owned vocabulary values stable, protocol-qualified 
 | Understand the JSON payload contract | [ProtocolPayloadJson](docs/PROTOCOL_PAYLOAD_JSON.md) |
 | Study transport validation, failure classes, and resource bounds | [Payload validation theory](docs/PAYLOAD_VALIDATION_THEORY.md) |
 | Define correlated, provenance-bound cross-repository events | [Event envelope contract](docs/EVENT_ENVELOPES.md) |
+| Understand host-side interoperability proof still required | [Cross-repository event conformance plan](docs/CROSS_REPOSITORY_EVENT_CONFORMANCE.md) |
 | See identity, literal, and resolution flows | [Gallery](docs/GALLERY.md) |
 | Explore the cinematic Pages destination and understand its evidence boundary | [Living Documentation](docs/LIVING_DOCUMENTATION.md) and [Identity Observatory](https://trentbest.github.io/TheSingularityWorkshop.ProtocolAi/) |
 | Follow the textbook-style theory learning path | [Theory index](docs/THEORY_INDEX.md) |
@@ -41,6 +42,11 @@ ProtocolAi gives application-owned vocabulary values stable, protocol-qualified 
 | ProtocolReference | [Type guide](ProtocolReference.md) | [UML](ProtocolReferenceUML.md) |
 | ProtocolSymbol | [Type guide](ProtocolSymbol.md) | [UML](ProtocolSymbolUML.md) |
 | ProtocolValue | [Type guide](ProtocolValue.md) | [UML](ProtocolValueUML.md) |
+| ProtocolCompatibilityReport | [Type guide](ProtocolCompatibilityReport.md) | [ProtocolDefinition UML](ProtocolDefinitionUML.md) |
+| ProtocolEventEnvelope / ProtocolCandidateProvenance | [Type guide](ProtocolEventEnvelope.md) | [UML and use cases](ProtocolEventEnvelopeUML.md) |
+| ProtocolEventPayloads | [Typed payload guide](ProtocolEventPayloads.md) | [Event envelope neighborhood](ProtocolEventEnvelopeUML.md) |
+| ProtocolSourceEventPayloads | [Source and notification guide](ProtocolSourceEventPayloads.md) | [Event envelope neighborhood](ProtocolEventEnvelopeUML.md) |
+| ProtocolTypedEventEnvelope | [Type guide](ProtocolTypedEventEnvelope.md) | [UML and use cases](ProtocolTypedEventEnvelopeUML.md) |
 
 ## AI agent onboarding
 
