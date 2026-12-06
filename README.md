@@ -25,6 +25,15 @@
 
 
 [![Sith Policy](https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.ProtocolAi/master/assets/sith-policy.svg)](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/workflows/sith-policy.yml)
+
+## Branch policy
+
+This repository follows the two-branch Sith policy:
+
+- **`development`** is the active integration branch for current source, dependency integration, builds, tests, and documentation.
+- **`master`** is the release-aligned branch and preserves the last published/released state. It is not the place for ongoing development work.
+
+Keep routine changes on `development`. Promotion to `master`, package publication, releases, and deployments are separate governed actions and are never implied by a passing build.
 > **An LLM can propose a program. Your application must own what its instructions mean.**
 
 LLMs are powerful at proposing ideas and structures, but their output is not a stable application contract. A name can drift, an identifier can be invented, and a plausible-looking response can still ask for the wrong thing.
