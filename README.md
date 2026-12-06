@@ -52,7 +52,7 @@ The idea in one line:
 
 ## 🟦 01 — What
 
-**TheSingularityWorkshop.ProtocolAi** is a small, provider-neutral .NET library for defining application-owned vocabularies. The NuGet package targets **.NET 10 (`net10.0`)**; the interactive playground also targets .NET 10 and requires the .NET 10 SDK.
+**TheSingularityWorkshop.ProtocolAi** is a provider-neutral .NET library for two related boundaries: application-owned vocabulary identity, and typed, versioned event exchange. The NuGet package targets **.NET 10 (`net10.0`)**; the interactive playground also targets .NET 10 and requires the .NET 10 SDK.
 
 - A recognized value maps to a stable, protocol-qualified integer reference.
 - A reference is checked against the vocabulary that owns its meaning.
@@ -129,7 +129,18 @@ host policy checks permissions and context
 bounded interpreter performs approved operations
 ~~~
 
-The current library provides vocabulary definitions, stable identities, value encoding, payload resolution, and JSON representation. `ProtocolDefinition.CompareCompatibility(candidate)` also reports structural changes between a baseline and candidate: a changed protocol ID, removed symbol IDs, or changed names/values for existing symbol IDs. Adding new symbol IDs is compatible under this structural check. A host still owns grammar interpretation, authorization, and execution; the report cannot prove that domain meaning stayed the same.
+The vocabulary surface provides definitions, stable identities, value encoding, payload resolution, and JSON representation. `ProtocolDefinition.CompareCompatibility(candidate)` reports structural changes between a baseline and candidate: a changed protocol ID, removed symbol IDs, or changed names/values for existing symbol IDs. Adding new symbol IDs is compatible under this structural check. A host still owns grammar interpretation, authorization, and execution; the report cannot prove that domain meaning stayed the same.
+
+### A second contract surface: versioned event exchange
+
+ProtocolAi also defines **EventEnvelope v1**, a closed, typed set of interoperable event contracts for observer registration, source events, observer evaluations, gate transitions, downstream notifications, and command accepted/rejected/completed outcomes.
+
+- `ProtocolEventEnvelope` carries schema/version, message and correlation identity, producer claim, UTC occurrence time, event kind, payload JSON, and optional causation/idempotency and causal metadata.
+- `ProtocolCandidateProvenance` keeps candidate SHA, event SHA, tested checkout SHA, workflow-definition SHA, run/attempt/job identity, evidence reference, and evidence digest distinct.
+- `ProtocolTypedEventEnvelope.Create` binds supported payload types to their event kinds; `DeserializePayload<T>` checks the kind/payload pairing and gate/notification causal metadata.
+- `ProtocolEventEnvelopeJson` validates the outer wire shape. The typed reader is required when a consumer needs the payload contract checked as well.
+
+This is an interoperable message contract, **not** a message broker or universal event bus. ProtocolAi does not authenticate producers, retrieve or verify evidence, persist inbox/outbox state, deduplicate or replay delivery, evaluate CI, authorize commands, or execute workflows. Those duties stay with the owning evidence provider and receiving host. See [Event Envelope v1](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/blob/development/docs/EVENT_ENVELOPES.md) and the [cross-repository conformance plan](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/blob/development/docs/CROSS_REPOSITORY_EVENT_CONFORMANCE.md).
 
 ## 🟢 04 See it in a minute
 
