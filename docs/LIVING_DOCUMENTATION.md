@@ -53,11 +53,11 @@ Open the local URL printed by the .NET host. The playground uses the real Protoc
 
 ## Pages Identity Observatory
 
-The repository Pages destination opens with a short, silent five-beat cinematic threshold before handing control to the fixed-stage Identity Observatory. It introduces the repository's actual responsibility—application-owned vocabulary identity—then distinguishes identity from grammar structure, host authority, and execution.
+The repository Pages destination opens with a short, silent five-beat cinematic threshold before handing control to the six-station Identity and Event Observatory. It introduces application-owned vocabulary identity and the second implemented surface, typed EventEnvelope v1 exchange, then distinguishes identity/provenance from grammar structure, host authority, and execution.
 
-- **Interaction:** the opening advances through five authored beats; visitors can use **Skip / Explore now**, **Continue**, or **Replay arrival**. Left/right arrows move between beats and Escape skips the opening.
+- **Interaction:** the opening advances through five authored beats; visitors can use **Skip / Explore now**, **Continue**, or **Replay arrival**. Left/right arrows move between beats and Escape skips the opening. The Observatory then exposes six stations: Define, Address, Preserve, Reject, Correlate, and Handoff.
 - **Accessibility:** the opening has no audio, exposes its meaning as text, and does not auto-advance when `prefers-reduced-motion: reduce` is active. The underlying observatory remains keyboard-operable and responsive.
-- **Evidence boundary:** the browser instrument is a pedagogical fixture. It does not execute the .NET package, call a model/provider, or authorize commands. Run the local .NET 10 playground for actual ProtocolAi behavior.
+- **Evidence boundary:** the browser instrument is a pedagogical fixture. Its vocabulary probe and EventEnvelope v1 readout do not execute the .NET package, call a model/provider, authenticate provenance, or authorize commands. Run the local .NET 10 playground and tests for actual ProtocolAi behavior; the event contracts have a separate host-side conformance plan.
 - **Artifact provenance:** the Pages workflow stamps the exact source SHA and its own workflow run ID into the assembled artifact. The exact-SHA checks link to the build/test/package and Sith results. A successful artifact build is not a deployment.
 
 The cinematic and observatory are a ProtocolAi-owned scene within StoryBuilder's shared arrival/handoff grammar; StoryBuilder owns continuity and the shared visitor journey, not ProtocolAi's technical claims or implementation.
