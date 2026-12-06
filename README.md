@@ -183,6 +183,7 @@ Follow the [ProtocolAi theory learning path](https://github.com/TrentBest/TheSin
 - [Domain Integration Decisions](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/blob/development/docs/DOMAIN_INTEGRATION_DECISIONS.md) — source-verified integrations, optional bridges, indirect carriers, candidates, and deliberate non-applications.
 - [Semantic Payload JSON](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/blob/development/docs/PROTOCOL_PAYLOAD_JSON.md) — dependency-free wire representation and transport limits.
 - [Event Envelopes](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/blob/development/docs/EVENT_ENVELOPES.md) — versioned correlation, candidate provenance, idempotency metadata, and causal gate revisions.
+- [Event API references](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/blob/development/ProtocolEventEnvelope.md) — source-linked envelope, provenance, typed payload, factory/reader, and compatibility-report guides.
 - [Guides for every starting point](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/blob/development/docs/GUIDES.md) — plain-language, beginner, C# integration, and developer guides.
 - [NuGet package](https://www.nuget.org/packages/TheSingularityWorkshop.ProtocolAi) · [Source](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi) · [Issues](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/issues)
 
