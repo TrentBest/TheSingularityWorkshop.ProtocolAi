@@ -61,6 +61,31 @@ jobs:
           grep -q 'EventEnvelope v1' docs/site/index.html
           grep -q 'Correlate' docs/site/index.html
           grep -q 'candidate / checkout / digest' docs/site/index.html
+          grep -q 'id="replayArrival"' docs/site/index.html
+          grep -q "event.key==='ArrowRight'" docs/site/index.html
+          grep -q "event.key==='Escape'" docs/site/index.html
+          grep -q 'prefers-reduced-motion: reduce' docs/site/index.html
+          grep -q 'Silent path' docs/site/index.html
+
+      - name: Validate inline Pages script syntax
+        env:
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          html = Path("docs/site/index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script>(.*?)</script>", html, flags=re.DOTALL)
+          if len(scripts) != 1:
+              raise SystemExit(f"Expected one inline script, found {len(scripts)}")
+          output = Path(os.environ["RUNNER_TEMP"]) / "protocolai-pages.js"
+          output.write_text(scripts[0], encoding="utf-8")
+          PY
+          node --check "$RUNNER_TEMP/protocolai-pages.js"
+
           grep -q 'Skip / Explore now' docs/site/index.html
           grep -q '__SOURCE_SHA__' docs/site/index.html
           grep -q '__PAGES_RUN_ID__' docs/site/index.html
