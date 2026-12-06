@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d18">
-<meta name="description" content="ProtocolAi Identity Observatory — application-owned vocabulary identities, explicit unknowns, and the boundary between identity and authority.">
+<meta name="description" content="ProtocolAi Identity and Event Observatory — application-owned vocabulary identities, typed event envelopes, explicit unknowns, and the boundary between identity and authority.">
 <title>Identity Observatory · ProtocolAi</title>
 <style>
 :root{color-scheme:dark;--void:#080d18;--glass:#101c2b;--glass2:#142438;--line:#29435b;--ink:#edf6ff;--muted:#9cb2c7;--cyan:#70e5ed;--violet:#b9a1ff;--amber:#f2cb82;--red:#ff8e96;--green:#9ce6bc}
@@ -87,7 +87,7 @@ dialog{width:min(680px,calc(100% - 28px));border:1px solid #42617a;border-radius
 </section>
 
 <div class="shell">
-<header><div class="mark">THE SINGULARITY WORKSHOP <b>/ PROTOCOLAI</b></div><nav class="toplinks"><a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi">SOURCE</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi">GRAMMARAI</a><a href="https://github.com/TrentBest/StoryBuilder">WORKSHOP ARCHIVE</a><button type="button" id="replayArrival">REPLAY ARRIVAL</button></nav></header>
+<header><div class="mark">THE SINGULARITY WORKSHOP <b>/ PROTOCOLAI</b></div><nav class="toplinks"><a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi">SOURCE</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi">GRAMMARAI</a><a href="https://github.com/TrentBest/StoryBuilder">WORKSHOP ARCHIVE</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/blob/development/docs/EVENT_ENVELOPES.md">EVENT CONTRACT</a><button type="button" id="replayArrival">REPLAY ARRIVAL</button></nav></header>
 <main>
 <section class="rail" aria-label="Observatory introduction">
 <div><div class="kicker">Identity Observatory · 01</div><h1>Meaning becomes <span>addressable.</span></h1><p class="intro">The model proposes. The application owns its vocabulary. ProtocolAi turns recognized meaning into stable addresses. Unknown values remain explicit; host authorization stays with the consuming application.</p></div>
@@ -96,7 +96,8 @@ dialog{width:min(680px,calc(100% - 28px));border:1px solid #42617a;border-radius
 <button class="station" data-step="1"><span class="n">02</span> Address</button>
 <button class="station" data-step="2"><span class="n">03</span> Preserve</button>
 <button class="station" data-step="3"><span class="n">04</span> Reject</button>
-<button class="station" data-step="4"><span class="n">05</span> Handoff</button>
+<button class="station" data-step="4"><span class="n">05</span> Correlate</button>
+<button class="station" data-step="5"><span class="n">06</span> Handoff</button>
 </nav>
 </section>
 <section class="instrument" aria-label="Interactive vocabulary identity instrument">
@@ -108,7 +109,7 @@ dialog{width:min(680px,calc(100% - 28px));border:1px solid #42617a;border-radius
 <div class="controls"><button class="control" id="prev">← Previous</button><button class="control primary" id="next">Next station →</button><button class="control" id="evidence">Open evidence hatch</button></div>
 </div>
 </section>
-<aside class="readout" aria-label="Station explanation"><div class="kicker" id="stageLabel">Station 01 / Vocabulary</div><h2 id="stageTitle">Name the vocabulary.</h2><p id="stageText">The application defines the protocol and its symbols. These identities are owned by the application—not guessed from a model response.</p><div class="rule"></div><div class="definition"><div class="datum"><span>Protocol</span><code>1001 · People</code></div><div class="datum"><span>Symbol 2001</span><code>bobId / Bob</code></div><div class="datum"><span>Symbol 2002</span><code>janeId / Jane</code></div><div class="datum"><span>Unknown</span><code>literal, not identity</code></div></div><div class="rule"></div><div class="handoff"><div class="kicker">Continue the passage</div><a href="https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi">GrammarAi · structure</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi">CommandAi · typed intent</a><a href="https://github.com/TrentBest/StoryBuilder">StoryBuilder · shared world</a></div></aside>
+<aside class="readout" aria-label="Station explanation"><div class="kicker" id="stageLabel">Station 01 / Vocabulary</div><h2 id="stageTitle">Name the vocabulary.</h2><p id="stageText">The application defines the protocol and its symbols. These identities are owned by the application—not guessed from a model response.</p><div class="rule"></div><div class="definition"><div class="datum"><span>Protocol</span><code>1001 · People</code></div><div class="datum"><span>Symbol 2001</span><code>bobId / Bob</code></div><div class="datum"><span>Symbol 2002</span><code>janeId / Jane</code></div><div class="datum"><span>Event schema</span><code>EventEnvelope v1</code></div><div class="datum"><span>Correlation</span><code>message / cause / idem</code></div><div class="datum"><span>Provenance</span><code>candidate / checkout / digest</code></div><div class="datum"><span>Unknown</span><code>literal, not identity</code></div></div><div class="rule"></div><div class="handoff"><div class="kicker">Continue the passage</div><a href="https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi">GrammarAi · structure</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.CommandAi">CommandAi · typed intent</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/blob/development/docs/EVENT_ENVELOPES.md">EventEnvelope v1 · exchange</a><a href="https://github.com/TrentBest/StoryBuilder">StoryBuilder · shared world</a></div></aside>
 </main>
 <footer><span>IDENTITY ≠ MEANING ≠ AUTHORITY</span><div class="evidence"><a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/tree/development">SOURCE / DEVELOPMENT</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/__SOURCE_SHA__">SOURCE / __SOURCE_SHORT_SHA__</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/__SOURCE_SHA__/checks">EXACT-SHA CHECKS</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/__PAGES_RUN_ID__">PAGES ARTIFACT / RUN __PAGES_RUN_ID__ ✓</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/workflows/pages.yml">PUBLICATION GATE</a><a class="jazz-hands" data-jazz-hands="true" aria-label="Jazz Hands — return to the StoryBuilder Workshop Archive" href="https://trentbest.github.io/StoryBuilder/"><span class="hands" aria-hidden="true">👐</span> JAZZ HANDS</a></div></footer>
 </div>
@@ -132,8 +133,8 @@ const beats=[
  {title:'Enter the <span>Observatory.</span>',copy:'A model can propose a name, but a name is not yet an application contract. This is the Workshop station where meaning receives an owned identity.',proof:'ARRIVAL · PROTOCOLAI'},
  {title:'Own the <span>vocabulary.</span>',copy:'Your application defines the protocol and its symbols. The model may suggest; it does not mint trusted identities or decide what they mean.',proof:'PURPOSE · APPLICATION-OWNED'},
  {title:'Give meaning an <span>address.</span>',copy:'A recognized value maps to a stable integer symbol qualified by its protocol. Unknown text stays literal. Undefined or wrong-protocol references fail validation.',proof:'CAPABILITY · ENCODE / VALIDATE / RESOLVE'},
- {title:'Keep the <span>boundaries.</span>',copy:'GrammarAi composes structure. CommandAi represents typed intent. The consuming host still owns context, policy, authorization, approval, and execution.',proof:'COMPOSITION · NOT AUTHORITY'},
- {title:'Inspect the <span>evidence.</span>',copy:'The live package behavior belongs in the .NET 10 playground and tests. This browser instrument is a labelled teaching fixture—not a running package or model.',proof:'PROOF · SOURCE / TESTS / FIXTURE'}
+ {title:'Carry <span>provenance.</span>',copy:'ProtocolAi also defines typed, versioned event envelopes. Correlation, candidate and tested-checkout identities, workflow run/attempt/job, and evidence digests stay explicit. The host verifies the claims.',proof:'COMPOSITION · EVENTENVELOPE V1'},
+ {title:'Keep the <span>authority.</span>',copy:'GrammarAi structures. CommandAi represents typed intent. The consuming host still owns context, policy, authorization, approval, and execution. This browser instrument is a teaching fixture, not live package execution.',proof:'PROOF · SOURCE / TESTS / HOST BOUNDARY'}
 ];
 let index=0,timer=null;
 function render(){
@@ -169,7 +170,8 @@ const stages=[
 ['02 / Address','Known meaning gets an address.','A recognized value maps to a stable integer symbol scoped to its owning protocol. The integer is an address, not the concept itself.'],
 ['03 / Unknown','Keep the unknown visible.','Unknown text remains a literal. The host may retain it, ask for clarification, register it deliberately, or reject it. No silent identity assignment.'],
 ['04 / Validation','Reject the false address.','An undefined symbol or a reference scoped to the wrong protocol is not a valid identity. A plausible integer is not proof of ownership.'],
-['05 / Handoff','Structure is not permission.','GrammarAi can arrange semantic primitives. The consuming host still validates context, applies policy, authorizes, and decides whether execution is allowed.']];
+['05 / Event exchange','Carry identity with provenance.','EventEnvelope v1 correlates messages and carries candidate, tested-checkout, workflow, run/attempt/job, and evidence-digest claims. The receiving host authenticates the producer and verifies the evidence.'],
+['06 / Handoff','Structure is not permission.','GrammarAi can arrange semantic primitives. The consuming host still validates context, applies policy, authorizes, and decides whether execution is allowed.']];
 let step=0, mode='known';
 function render(){
  const value=candidate.value.trim(), known={Bob:2001,bob:2001,Jane:2002,jane:2002};
@@ -182,7 +184,7 @@ function render(){
  $('stageLabel').textContent=stages[step][0];$('stageTitle').textContent=stages[step][1];$('stageText').textContent=stages[step][2];
  document.querySelectorAll('.station').forEach((b,i)=>{if(i===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
 }
-function setStep(n){step=(n+5)%5;render()}
+function setStep(n){step=(n+6)%6;render()}
 $('inspect').addEventListener('click',()=>{mode='resolve';render()});
 $('known').addEventListener('click',()=>{candidate.value='Bob';mode='resolve';render()});
 $('unknown').addEventListener('click',()=>{candidate.value='Amelia';mode='resolve';render()});
@@ -191,7 +193,7 @@ candidate.addEventListener('input',()=>{mode='resolve';render()});
 $('prev').addEventListener('click',()=>setStep(step-1));$('next').addEventListener('click',()=>setStep(step+1));
 document.querySelectorAll('.station').forEach(b=>b.addEventListener('click',()=>setStep(Number(b.dataset.step))));
 $('evidence').addEventListener('click',()=>$('evidenceDialog').showModal());$('closeEvidence').addEventListener('click',()=>$('evidenceDialog').close());
-document.addEventListener('keydown',e=>{if($('evidenceDialog').open)return;if(e.target===candidate)return;if(e.key==='ArrowRight')setStep(step+1);if(e.key==='ArrowLeft')setStep(step-1);if(e.key==='Home')setStep(0);if(e.key==='End')setStep(4)});
+document.addEventListener('keydown',e=>{if($('evidenceDialog').open)return;if(e.target===candidate)return;if(e.key==='ArrowRight')setStep(step+1);if(e.key==='ArrowLeft')setStep(step-1);if(e.key==='Home')setStep(0);if(e.key==='End')setStep(5)});
 render();
 })();
 </script>
