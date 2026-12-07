@@ -174,10 +174,11 @@ const stages=[
 ['06 / Handoff','Structure is not permission.','GrammarAi can arrange semantic primitives. The consuming host still validates context, applies policy, authorizes, and decides whether execution is allowed.']];
 let step=0, mode='known';
 function render(){
- const value=candidate.value.trim(), known={Bob:2001,bob:2001,Jane:2002,jane:2002};
+ const value=candidate.value, known={Bob:2001,Jane:2002};
  let kind='unknown',addr='LITERAL · '+(value||'∅'),desc='No symbol is assigned. The original candidate remains explicit for host policy.';
  if(mode==='invalid'){kind='invalid';addr='REJECTED · 1001 : 2999';desc='Symbol 2999 is not defined by this protocol. It cannot resolve as an owned identity.'}
  else if(mode==='wrong'){kind='invalid';addr='REJECTED · 9001 : 2001';desc='Symbol 2001 belongs to protocol 1001, not protocol 9001. Protocol scope must match.'}
+ else if(value.length===0||value.trim().length===0){kind='invalid';addr='REJECTED · EMPTY LITERAL';desc='ProtocolAi rejects empty and whitespace-only literals. Non-empty values are matched exactly; surrounding whitespace and letter case are preserved.'}
  else if(Object.prototype.hasOwnProperty.call(known,value)){kind='known';addr='1001 : '+known[value];desc='“'+value+'” resolves through the application-owned definition.'}
  $('state').className='state '+kind;$('state').textContent=kind==='known'?'KNOWN · VALID':kind==='unknown'?'UNKNOWN · LITERAL':'INVALID · REJECTED';
  $('scope').textContent=kind==='invalid'?'Validation failed':'Protocol 1001';$('address').textContent=addr;$('explain').textContent=desc;
