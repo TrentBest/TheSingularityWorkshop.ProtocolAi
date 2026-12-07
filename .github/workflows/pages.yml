@@ -59,6 +59,9 @@ jobs:
           grep -q 'prefers-reduced-motion' docs/site/index.html
           grep -q 'data-protocolai-arrival="true"' docs/site/index.html
           grep -q 'EventEnvelope v1' docs/site/index.html
+          grep -Fq 'const value=candidate.value, known={Bob:2001,Jane:2002};' docs/site/index.html
+          grep -Fq "value.length===0||value.trim().length===0" docs/site/index.html
+          grep -Fq 'Non-empty values are matched exactly' docs/site/index.html
           grep -q 'Correlate' docs/site/index.html
           grep -q 'candidate / checkout / digest' docs/site/index.html
           grep -q 'id="replayArrival"' docs/site/index.html
