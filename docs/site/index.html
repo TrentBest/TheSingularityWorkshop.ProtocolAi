@@ -104,7 +104,7 @@ dialog{width:min(680px,calc(100% - 28px));border:1px solid #42617a;border-radius
 <div class="orbit" aria-hidden="true"></div>
 <div class="core">
 <div class="corehead"><span>Protocol boundary / 1001</span><span class="live">Instrument online</span></div>
-<div class="signal"><label for="candidate">Candidate value · edit to inspect</label><input id="candidate" value="Bob" autocomplete="off" spellcheck="false"><div class="controls" style="margin-top:10px"><button class="control primary" id="inspect">Resolve candidate</button><button class="control" id="known">Known: Bob</button><button class="control" id="unknown">Unknown: Amelia</button><button class="control" id="invalid">Invalid reference</button></div></div>
+<div class="signal"><label for="candidate">Candidate value · edit to inspect</label><input id="candidate" value="Bob" autocomplete="off" spellcheck="false"><div class="controls" style="margin-top:10px"><button class="control primary" id="inspect">Resolve candidate</button><button class="control" id="known">Known: Bob</button><button class="control" id="unknown">Unknown: Amelia</button><button class="control" id="invalid">Invalid reference</button><button class="control" id="wrong">Wrong protocol</button></div></div>
 <div class="result" aria-live="polite" aria-atomic="true"><div class="resulttop"><span class="state known" id="state">KNOWN · VALID</span><span class="detail" id="scope">Protocol 1001</span></div><div class="address" id="address">1001 : 2001</div><div class="detail" id="explain">“Bob” resolves through the application-owned definition.</div></div>
 <div class="controls"><button class="control" id="prev">← Previous</button><button class="control primary" id="next">Next station →</button><button class="control" id="evidence">Open evidence hatch</button></div>
 </div>
@@ -190,6 +190,7 @@ $('inspect').addEventListener('click',()=>{mode='resolve';render()});
 $('known').addEventListener('click',()=>{candidate.value='Bob';mode='resolve';render()});
 $('unknown').addEventListener('click',()=>{candidate.value='Amelia';mode='resolve';render()});
 $('invalid').addEventListener('click',()=>{mode='invalid';render()});
+$('wrong').addEventListener('click',()=>{mode='wrong';render()});
 candidate.addEventListener('input',()=>{mode='resolve';render()});
 $('prev').addEventListener('click',()=>setStep(step-1));$('next').addEventListener('click',()=>setStep(step+1));
 document.querySelectorAll('.station').forEach(b=>b.addEventListener('click',()=>setStep(Number(b.dataset.step))));
