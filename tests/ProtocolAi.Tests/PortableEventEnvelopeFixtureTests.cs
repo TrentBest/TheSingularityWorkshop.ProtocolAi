@@ -87,14 +87,14 @@ public sealed class PortableEventEnvelopeFixtureTests
     [Fact]
     public void Portable_missing_occurrence_timestamp_is_rejected()
     {
-        Assert.Throws<ArgumentException>(() => ProtocolEventEnvelopeJson.Deserialize(
+        Assert.Throws<ArgumentOutOfRangeException>(() => ProtocolEventEnvelopeJson.Deserialize(
             File.ReadAllText(Fixture("missing-occurrence-timestamp.json"))));
     }
 
     [Fact]
     public void Portable_gate_transition_without_causal_revision_is_rejected()
     {
-        Assert.Throws<ArgumentException>(() => ProtocolEventEnvelopeJson.Deserialize(
+        Assert.Throws<ArgumentOutOfRangeException>(() => ProtocolEventEnvelopeJson.Deserialize(
             File.ReadAllText(Fixture("gate-transition-missing-causal-revision.json"))));
     }
 
