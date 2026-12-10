@@ -1,0 +1,10 @@
+{
+  "schema": "TheSingularityWorkshop.ProtocolAi.EventEnvelope",
+  "schemaVersion": 1,
+  "messageId": "fixture-no-time-001",
+  "correlationId": "fixture-work-001",
+  "producerId": "CommandAi",
+  "kind": "CommandCompleted",
+  "idempotencyKey": "fixture-idempotency-002",
+  "payloadJson": "{\\"outcome\\":\\"Completed\\",\\"proposalId\\":\\"proposal-002\\",\\"commandId\\":\\"command-002\\"}"
+}
