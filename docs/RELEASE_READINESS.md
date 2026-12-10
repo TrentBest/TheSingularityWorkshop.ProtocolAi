@@ -12,7 +12,7 @@
 ## Current package state
 
 - **Latest verified implementation snapshot:** `0cea3c0abf4ca6ef23dde1d46740f94345cb6e59` on `development`, verified 2026-12-10 by [build/test/package run #48471629861](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/48471629861) and [Sith run #48471629836](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/48471629836). Both workflows passed. The build restored and built the .NET 10 solution, passed **169/169 tests**, uploaded coverage (**699/721 lines, 96.94%; 372/431 branches, 86.31%**), packed the package, verified documentation/API-guide paths, and installed/built it in a clean consumer. The `publish_nuget` job was skipped; no publication occurred.
-- The package artifact is Actions artifact `16366765332` (`protocol-ai-nuget-package`), ZIP SHA-256 `cbbadf2fbb515bb4c4544c3ffc6ad3e99974dcf5bb93d973d0f43325fff62308`. The inner `TheSingularityWorkshop.ProtocolAi.0.1.0-alpha.3.nupkg` is 2,513,376 bytes with SHA-256 `4b6195a7d3e0a5b918d34b28b90fe196c8b8609813c828687b4ba3714da4b914`; its nuspec identifies source commit `0cea3c0abf4ca6ef23dde1d46740f94345cb6e59`, target `net10.0`, and no package dependencies.
+- The package artifact is Actions artifact `16366765332` (`protocol-ai-nuget-package`), ZIP SHA-256 `cbbadf2fbb515bb4c4544c3ffc6ad3e99974dcf5bb93d973d0f43325fff62308`. The inner `TheSingularityWorkshop.ProtocolAi.0.1.0-alpha.3.nupkg` is 2,513,376 bytes with SHA-256 `ab4bb9c558b06ca9531191e33920bffc38591ae537fec839854440cdd0eb2c12`; its nuspec identifies source commit `0cea3c0abf4ca6ef23dde1d46740f94345cb6e59`, target `net10.0`, and no package dependencies.
 - Test/coverage artifact `16366175988` has ZIP SHA-256 `fb9a688d7e46e8a931f43315c1c81a6bfaa6c2668d21c50cb0ba83d0e52f404b`. Its TRX reports 169/169 passed; Cobertura reports the line/branch totals above.
 - The exact-head Sith check verified the live two-branch policy. No branch was deleted or rewritten. Pages artifact validation/deployment was not part of these runs; no Pages deployment was performed.
 
@@ -24,7 +24,7 @@
 
 ## Target-framework alignment — .NET 10 development baseline
 
-The published alpha.2 package targeted .NET 8; that published artifact is not modified by this repository change. The previous alpha.3 candidate temporarily dual-targeted `net8.0` and `net10.0` as a conservative compatibility measure. The owner clarified that the ecosystem is moving to .NET 10, so the active candidate should target `net10.0` only rather than carrying forward .NET 8 solely for the old prerelease. The prior dual-target build/test/package evidence below remains historical and is superseded as candidate evidence by the .NET-10-only change. New exact-head CI and package inspection must pass before this candidate is considered verified.
+The published alpha.2 package targeted .NET 8; that published artifact is not modified by this repository change. The previous alpha.3 candidate temporarily dual-targeted `net8.0` and `net10.0` as a conservative compatibility measure. The owner clarified that the ecosystem is moving to .NET 10, so the active candidate should target `net10.0` only rather than carrying forward .NET 8 solely for the old prerelease. The prior dual-target build/test/package evidence below remains historical and is superseded as candidate evidence by the .NET-10-only change. The 2026-12-10 exact-head .NET 10 build/test/package workflow and independent package inspection passed; see the current evidence above.
 
 ## Historical candidate evidence — superseded 2026-12-10
 
