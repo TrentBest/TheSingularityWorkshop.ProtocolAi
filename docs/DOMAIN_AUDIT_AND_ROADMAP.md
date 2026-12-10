@@ -7,7 +7,18 @@
 
 # ProtocolAi Domain Audit and Roadmap
 
-> **Current assessment:** the core abstraction and teaching material are substantially present. The main remaining work is to tighten the published contract, connect real consumers consistently, verify behavior and packaging, and decide the lifecycle questions without bloating the core.
+> **Current assessment (2026-12-10):** the two-surface abstraction is implemented and its current .NET 10 candidate has passed exact-commit build, all 169 tests, package creation, API-guide/documentation-path checks, and clean-consumer installation. The portable EventEnvelope v1 fixture set is at revision 1.2.0. Remaining work is concentrated on browser/manual experience validation, the full public-contract/API audit, identity/version lifecycle decisions, and real consumer interoperability evidence—not adding abstractions without a demonstrated need.
+
+## Latest verified implementation snapshot — 2026-12-10
+
+- Source: [daab3c3c4056f7dd38319ce9767aba7d705393e2](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/daab3c3c4056f7dd38319ce9767aba7d705393e2), development.
+- [Build/test/package #48470847555](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/48470847555) and [Sith #48470847560](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/48470847560) passed. The .NET 10 suite reports **169/169 tests passed**; line coverage is 699/721 (96.94%) and branch coverage is 372/431 (86.31%). Package creation, docs/API-guide assertions, and clean-consumer install/build passed. NuGet publication was skipped.
+- The inspected alpha.3 package targets net10.0, declares no dependencies, and contains the README, MIT license, XML API docs, API guides, theory docs, and intentional documentation assets. Inner package SHA-256: 4b6195a7d3e0a5b918d34b28b90fe196c8b8609813c828687b4ba3714da4b914.
+- The live branch inventory was exactly development and master; no branch operation was performed.
+- Fixture set: EventEnvelope v1 revision 1.2.0, 10 stable scenarios. This proves ProtocolAi local contract behavior only; consumer-owned interoperability and host guarantees remain open.
+- The Pages experience remains a static, pedagogical Observatory. Prior exact-head artifact validation passed for the site source; no Pages deployment is claimed or performed. Browser/manual interaction validation remains open.
+- The release-readiness checkpoint is recorded in [RELEASE_READINESS.md](RELEASE_READINESS.md). The later release-readiness edit is documentation-only; package provenance above remains tied to the exact implementation commit.
+
 
 ## Domain map
 
@@ -42,7 +53,7 @@ The event contracts are deliberately not a broker, CI evaluator, evidence verifi
 - [ ] Browser-test the playground's primary flow, invalid-reference path, reset/step behavior, and /hello route.
 - [ ] Check every public API against its tests and XML documentation: null handling, empty inputs, exception types, duplicate names/IDs/values, ordinal matching, numeric overflow, and wrong-protocol references.
 - [ ] Review ProtocolPayloadJson for malformed shapes, missing fields, unknown fields, integer overflow, duplicate values, and round-trip compatibility.
-- [ ] Confirm generated NuGet package contents: README, license, symbols/source package policy, the `net10.0` target, examples, and whether docs/images are included intentionally.
+- [x] Inspect generated NuGet package contents: README, MIT license, the `net10.0` target, API/theory Markdown guides, XML docs, and intentional docs/images were present; the package declared no runtime dependencies. The package was independently unpacked and hashed. The separate symbols/source-package policy (`.snupkg`) remains an explicit decision.
 - [ ] Reconcile install instructions with the actually published NuGet version. The development project declares 0.1.0-alpha.3; this does not prove the same version is published.
 - [ ] Keep NuGet publication disabled until explicitly authorized.
 
@@ -72,7 +83,7 @@ The event contracts are deliberately not a broker, CI evaluator, evidence verifi
 
 - [ ] A small cross-version compatibility checker if multiple real consumers need it.
 - [ ] A host-owned registry/allocator abstraction if dynamic registration is a real requirement across more than one consumer.
-- [x] Portable EventEnvelope v1 JSON fixtures with a versioned manifest and stable scenario IDs for independent consumers. Vocabulary/payload golden fixtures remain a separate candidate only if a real second consumer needs them.
+- [x] Portable EventEnvelope v1 JSON fixtures with a versioned manifest and stable scenario IDs for independent consumers. Revision `1.2.0` contains 10 scenarios, including duplicate outer property, missing occurrence timestamp, and missing gate causal revision negatives. Vocabulary/payload golden fixtures remain a separate candidate only if a real second consumer needs them.
 - [ ] A hosted executable browser playground so readers can try the .NET library without installing the SDK. The current GitHub Pages Observatory is a static, pedagogical fixture; it is not the executable playground, and no deployment is claimed.
 - [ ] Data-driven visualization where a sample state/payload feeds the UI directly, reducing duplicated hard-coded behavior between SVG and C#.
 - [ ] Measured comparisons for payload size or token usage only if a concrete application and repeatable baseline exist. Integer identities alone do not guarantee fewer tokens or better model behavior.
@@ -95,16 +106,13 @@ The event contracts are deliberately not a broker, CI evaluator, evidence verifi
 5. Consider hosting the playground after the static deployment is actually configured and validated.
 6. Make a release decision from evidence; do not treat documentation completeness as proof of API stability.
 
-## Latest verified baseline — 2026-12-06
+## Historical verified baseline — 2026-12-06 (superseded 2026-12-10)
 
-The implementation candidate is [fff9de24e95d0e6bb22dee50afe5bd61169f568e](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/fff9de24e95d0e6bb22dee50afe5bd61169f568e). Exact-head [build/package run #47691570398](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/47691570398) passed restore, .NET 10 build, tests with coverage, package creation, documentation-path checks, packaged source-level API guide assertions, and clean-consumer installation; [Sith run #47691570401](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/47691570401) passed. The [Pages artifact run #47691424890](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/47691424890) passed static entry-point checks, inline JavaScript syntax validation, exact source/run provenance stamping, and artifact upload. Its deployment job was skipped.
+The previous baseline was `fff9de24e95d0e6bb22dee50afe5bd61169f568e`, with build/package run #47691570398, Sith run #47691570401, and a validated Pages artifact whose deployment was skipped. A later docs snapshot `d5d986f1d05b3502d5d309e2abde75c71427d549` also passed build/package run #47702008019 and Sith run #47702008108. These remain historical evidence and are superseded for implementation verification by the 2026-12-10 snapshot above.
 
-The later documentation snapshot is [d5d986f1d05b3502d5d309e2abde75c71427d549](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/d5d986f1d05b3502d5d309e2abde75c71427d549); its exact-head [build/package run #47702008019](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/47702008019) and [Sith run #47702008108](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/47702008108) passed. Pages was not retriggered by that docs-only change, so the artifact evidence remains attached to the implementation candidate above. The artifact is a validated candidate, not a live deployment; browser testing remains outstanding.
-
-The live branch inventory contains exactly `development` and `master`. No branch was deleted or changed. NuGet publication was skipped; no release or deployment was authorized. The current package remains a development candidate and no version was bumped.
+The current Pages source was separately validated by the prior exact-head Pages artifact workflow; the browser Observatory is still a pedagogical fixture, not live .NET execution. The current implementation checkpoint does not claim a fresh Pages deployment or host-side interoperability.
 
 ProtocolAi's implemented domain remains the two-surface model above: vocabulary identity plus typed event exchange. The EventEnvelope contract is not a broker, CI evaluator, evidence verifier, durable replay engine, authorization layer, or universal application event bus. Real host-side delivery, replay, authorization, and evidence verification remain consumer-owned obligations.
-
 ## Status language
 
 Use **implemented** only when active source and tests support the claim; **indirect boundary** when data is merely carried; **candidate** for a plausible use not present in current code; and **legacy review** for older implementations whose current status has not been established. This vocabulary prevents the roadmap from accidentally becoming an architecture claim.
