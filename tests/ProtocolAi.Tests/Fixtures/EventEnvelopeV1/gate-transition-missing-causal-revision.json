@@ -1,0 +1,24 @@
+{
+  "schema": "TheSingularityWorkshop.ProtocolAi.EventEnvelope",
+  "schemaVersion": 1,
+  "messageId": "fixture-gate-no-revision-001",
+  "correlationId": "fixture-work-001",
+  "producerId": "gate-host",
+  "kind": "GateTransition",
+  "occurredAt": "2026-11-04T00:00:00+00:00",
+  "payloadJson": "{\\"gateId\\":\\"release\\",\\"gateVersion\\":\\"1\\",\\"state\\":\\"Satisfied\\",\\"causalRevision\\":1,\\"sourceMessageId\\":\\"source-001\\",\\"predicateId\\":\\"required-checks\\",\\"reason\\":\\"All required checks passed.\\"}",
+  "provenance": {
+    "repository": "owner/repository",
+    "candidateRef": "refs/heads/development",
+    "candidateSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "eventSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "testedCheckoutSha": "cccccccccccccccccccccccccccccccccccccccc",
+    "workflowDefinitionRef": "refs/heads/master",
+    "workflowDefinitionSha": "dddddddddddddddddddddddddddddddddddddddd",
+    "workflowRunId": 123,
+    "workflowRunAttempt": 1,
+    "observedJobIdentity": "build-and-test/test",
+    "evidenceReference": "artifacts/evidence.json",
+    "evidenceSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+  }
+}
