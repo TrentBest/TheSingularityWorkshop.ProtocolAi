@@ -6,5 +6,5 @@
   "producerId": "CommandAi",
   "kind": "CommandCompleted",
   "idempotencyKey": "fixture-idempotency-002",
-  "payloadJson": "{\\"outcome\\":\\"Completed\\",\\"proposalId\\":\\"proposal-002\\",\\"commandId\\":\\"command-002\\"}"
+  "payloadJson": "{\"outcome\":\"Completed\",\"proposalId\":\"proposal-002\",\"commandId\":\"command-002\"}"
 }
