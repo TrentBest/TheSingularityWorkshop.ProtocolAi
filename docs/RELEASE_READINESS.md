@@ -11,6 +11,11 @@
 
 ## Current package state
 
+- **Latest verified implementation snapshot:** `daab3c3c4056f7dd38319ce9767aba7d705393e2` on `development`, verified 2026-12-10 by [build/test/package run #48470847555](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/48470847555) and [Sith run #48470847560](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/48470847560). Both workflows passed. The build restored and built the .NET 10 solution, passed **169/169 tests**, uploaded coverage (**699/721 lines, 96.94%; 372/431 branches, 86.31%**), packed the package, verified documentation/API-guide paths, and installed/built it in a clean consumer. The `publish_nuget` job was skipped; no publication occurred.
+- The package artifact is Actions artifact `16366530915` (`protocol-ai-nuget-package`), ZIP SHA-256 `d92099f70bd13dd238b8b9cf0211dd91e84e5aa28e9e13aa2fa13c2ba77cd20c`. The inner `TheSingularityWorkshop.ProtocolAi.0.1.0-alpha.3.nupkg` is 2,511,741 bytes with SHA-256 `4b6195a7d3e0a5b918d34b28b90fe196c8b8609813c828687b4ba3714da4b914`; its nuspec identifies source commit `daab3c3c4056f7dd38319ce9767aba7d705393e2`, target `net10.0`, and no package dependencies.
+- Test/coverage artifact `16364939303` has ZIP SHA-256 `17881a196163f8eaa9bd53b72cf4f6863a99cd6ea4a530ec00a49768f38b9b54`. Its TRX reports 169/169 passed; Cobertura reports the line/branch totals above.
+- The exact-head Sith check verified the live two-branch policy. No branch was deleted or rewritten. Pages artifact validation/deployment was not part of these runs; no Pages deployment was performed.
+
 - NuGet lists `TheSingularityWorkshop.ProtocolAi` **0.1.0-alpha.2** as a published prerelease.
 - The current `development` project declares **0.1.0-alpha.3**.
 - The published alpha.2 package remains historical .NET 8 evidence. The active development candidate is being aligned to the ecosystem baseline: **.NET 10 (`net10.0`) only**. The playground remains `net10.0` and requires the .NET 10 SDK.
@@ -21,13 +26,13 @@
 
 The published alpha.2 package targeted .NET 8; that published artifact is not modified by this repository change. The previous alpha.3 candidate temporarily dual-targeted `net8.0` and `net10.0` as a conservative compatibility measure. The owner clarified that the ecosystem is moving to .NET 10, so the active candidate should target `net10.0` only rather than carrying forward .NET 8 solely for the old prerelease. The prior dual-target build/test/package evidence below remains historical and is superseded as candidate evidence by the .NET-10-only change. New exact-head CI and package inspection must pass before this candidate is considered verified.
 
-## Latest verified candidate evidence
+## Historical candidate evidence — superseded 2026-12-10
 
 The latest exact-head package-verified candidate is [`c3826982afe2bac6b064d70e137c21075586ee1a`](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/c3826982afe2bac6b064d70e137c21075586ee1a), with [build/test/package workflow #44845893139](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/44845893139) and [Sith policy workflow #44845893149](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/44845893149), both completed successfully on 2026-11-21 UTC.
 
 The build workflow's `Verify live Sith compliance` and `build-and-test` jobs both passed. The latter completed restore/build for `net8.0` and `net10.0`, the .NET 8 library test run, the full .NET 10 solution test run with coverage, Codecov upload, pack, documentation-path and target-framework verification, clean-consumer install/build for both frameworks, and artifact uploads. The separate `publish_nuget` job remains skipped. The separate Sith policy workflow's `Evaluate permanent branch policy` job also passed. The package and test artifact hashes and results are recorded below. Public XML documentation remains compiler-checked with the `CS1591` suppression removed.
 
-## Packed artifact inspection
+## Historical packed artifact inspection — superseded 2026-12-10
 
 The package artifact `protocol-ai-nuget-package` (artifact ID `14682408982`) from [exact-head workflow run #44845893139](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/44845893139) was downloaded and inspected directly. Its embedded NuGet repository metadata identifies the exact source candidate `c3826982afe2bac6b064d70e137c21075586ee1a`.
 
