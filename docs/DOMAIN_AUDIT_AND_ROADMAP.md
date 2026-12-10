@@ -13,7 +13,7 @@
 
 - Source: [0cea3c0abf4ca6ef23dde1d46740f94345cb6e59](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/0cea3c0abf4ca6ef23dde1d46740f94345cb6e59), development.
 - [Build/test/package #48471629861](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/48471629861) and [Sith #48471629836](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/48471629836) passed. The .NET 10 suite reports **169/169 tests passed**; line coverage is 699/721 (96.94%) and branch coverage is 372/431 (86.31%). Package creation, docs/API-guide assertions, and clean-consumer install/build passed. NuGet publication was skipped.
-- The inspected alpha.3 package targets net10.0, declares no dependencies, and contains the README, MIT license, XML API docs, API guides, theory docs, and intentional documentation assets. Inner package SHA-256: 4b6195a7d3e0a5b918d34b28b90fe196c8b8609813c828687b4ba3714da4b914.
+- The inspected alpha.3 package targets net10.0, declares no dependencies, and contains the README, MIT license, XML API docs, API guides, theory docs, and intentional documentation assets. Inner package SHA-256: ab4bb9c558b06ca9531191e33920bffc38591ae537fec839854440cdd0eb2c12.
 - The live branch inventory was exactly development and master; no branch operation was performed.
 - Fixture set: EventEnvelope v1 revision 1.2.0, 10 stable scenarios. This proves ProtocolAi local contract behavior only; consumer-owned interoperability and host guarantees remain open.
 - The Pages experience remains a static, pedagogical Observatory. Prior exact-head artifact validation passed for the site source; no Pages deployment is claimed or performed. Browser/manual interaction validation remains open.
