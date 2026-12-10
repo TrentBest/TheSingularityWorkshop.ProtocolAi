@@ -11,8 +11,8 @@
 
 ## Latest verified implementation snapshot — 2026-12-10
 
-- Source: [daab3c3c4056f7dd38319ce9767aba7d705393e2](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/daab3c3c4056f7dd38319ce9767aba7d705393e2), development.
-- [Build/test/package #48470847555](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/48470847555) and [Sith #48470847560](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/48470847560) passed. The .NET 10 suite reports **169/169 tests passed**; line coverage is 699/721 (96.94%) and branch coverage is 372/431 (86.31%). Package creation, docs/API-guide assertions, and clean-consumer install/build passed. NuGet publication was skipped.
+- Source: [0cea3c0abf4ca6ef23dde1d46740f94345cb6e59](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/0cea3c0abf4ca6ef23dde1d46740f94345cb6e59), development.
+- [Build/test/package #48471629861](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/48471629861) and [Sith #48471629836](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/48471629836) passed. The .NET 10 suite reports **169/169 tests passed**; line coverage is 699/721 (96.94%) and branch coverage is 372/431 (86.31%). Package creation, docs/API-guide assertions, and clean-consumer install/build passed. NuGet publication was skipped.
 - The inspected alpha.3 package targets net10.0, declares no dependencies, and contains the README, MIT license, XML API docs, API guides, theory docs, and intentional documentation assets. Inner package SHA-256: 4b6195a7d3e0a5b918d34b28b90fe196c8b8609813c828687b4ba3714da4b914.
 - The live branch inventory was exactly development and master; no branch operation was performed.
 - Fixture set: EventEnvelope v1 revision 1.2.0, 10 stable scenarios. This proves ProtocolAi local contract behavior only; consumer-owned interoperability and host guarantees remain open.
@@ -49,13 +49,13 @@ The event contracts are deliberately not a broker, CI evaluator, evidence verifi
 
 ### P0 — contract correctness and evidence
 
-- [x] Run a clean .NET 10 restore, Release build, and full test suite on the implementation candidate; record exact results and commit. Candidate `fff9de24e95d0e6bb22dee50afe5bd61169f568e` passed build, tests with coverage, package creation, packaged API-guide assertions, and clean-consumer installation in [run #47691570398](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/47691570398), with Sith policy in [run #47691570401](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/47691570401). The subsequent documentation snapshot `d5d986f1d05b3502d5d309e2abde75c71427d549` also passed exact-head build/test/package/consumer validation in [run #47702008019](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/47702008019) and Sith policy in [run #47702008108](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/47702008108).
+- [x] Run a clean .NET 10 restore, Release build, and full test suite on the implementation candidate; record exact results and commit. Candidate `0cea3c0abf4ca6ef23dde1d46740f94345cb6e59` passed build, tests with coverage, package creation, packaged API-guide assertions, and clean-consumer installation in [run #48471629861](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/48471629861), with Sith policy in [run #48471629836](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/48471629836). The subsequent documentation snapshot `d5d986f1d05b3502d5d309e2abde75c71427d549` also passed exact-head build/test/package/consumer validation in [run #47702008019](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/47702008019) and Sith policy in [run #47702008108](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/47702008108).
 - [ ] Browser-test the playground's primary flow, invalid-reference path, reset/step behavior, and /hello route.
 - [ ] Check every public API against its tests and XML documentation: null handling, empty inputs, exception types, duplicate names/IDs/values, ordinal matching, numeric overflow, and wrong-protocol references.
-- [ ] Review ProtocolPayloadJson for malformed shapes, missing fields, unknown fields, integer overflow, duplicate values, and round-trip compatibility.
+- [x] Review ProtocolPayloadJson for malformed shapes, missing fields, unknown fields, integer overflow, duplicate properties, size/count bounds, and round-trip compatibility; the named tests and [wire-contract guide](PROTOCOL_PAYLOAD_JSON.md) cover these cases.
 - [x] Inspect generated NuGet package contents: README, MIT license, the `net10.0` target, API/theory Markdown guides, XML docs, and intentional docs/images were present; the package declared no runtime dependencies. The package was independently unpacked and hashed. The separate symbols/source-package policy (`.snupkg`) remains an explicit decision.
 - [ ] Reconcile install instructions with the actually published NuGet version. The development project declares 0.1.0-alpha.3; this does not prove the same version is published.
-- [ ] Keep NuGet publication disabled until explicitly authorized.
+- [x] Keep NuGet publication disabled until explicitly authorized; the workflow publish job is hard-disabled (`if: false`) and remains skipped in exact-head runs.
 
 ### P1 — consumer truth and navigation
 
@@ -108,7 +108,7 @@ The event contracts are deliberately not a broker, CI evaluator, evidence verifi
 
 ## Historical verified baseline — 2026-12-06 (superseded 2026-12-10)
 
-The previous baseline was `fff9de24e95d0e6bb22dee50afe5bd61169f568e`, with build/package run #47691570398, Sith run #47691570401, and a validated Pages artifact whose deployment was skipped. A later docs snapshot `d5d986f1d05b3502d5d309e2abde75c71427d549` also passed build/package run #47702008019 and Sith run #47702008108. These remain historical evidence and are superseded for implementation verification by the 2026-12-10 snapshot above.
+The previous baseline was `0cea3c0abf4ca6ef23dde1d46740f94345cb6e59`, with build/package run #48471629861, Sith run #48471629836, and a validated Pages artifact whose deployment was skipped. A later docs snapshot `d5d986f1d05b3502d5d309e2abde75c71427d549` also passed build/package run #47702008019 and Sith run #47702008108. These remain historical evidence and are superseded for implementation verification by the 2026-12-10 snapshot above.
 
 The current Pages source was separately validated by the prior exact-head Pages artifact workflow; the browser Observatory is still a pedagogical fixture, not live .NET execution. The current implementation checkpoint does not claim a fresh Pages deployment or host-side interoperability.
 
