@@ -6,7 +6,7 @@
   "producerId": "gate-host",
   "kind": "GateTransition",
   "occurredAt": "2026-11-04T00:00:00+00:00",
-  "payloadJson": "{\\"gateId\\":\\"release\\",\\"gateVersion\\":\\"1\\",\\"state\\":\\"Satisfied\\",\\"causalRevision\\":1,\\"sourceMessageId\\":\\"source-001\\",\\"predicateId\\":\\"required-checks\\",\\"reason\\":\\"All required checks passed.\\"}",
+  "payloadJson": "{\"gateId\":\"release\",\"gateVersion\":\"1\",\"state\":\"Satisfied\",\"causalRevision\":1,\"sourceMessageId\":\"source-001\",\"predicateId\":\"required-checks\",\"reason\":\"All required checks passed.\"}",
   "provenance": {
     "repository": "owner/repository",
     "candidateRef": "refs/heads/development",
