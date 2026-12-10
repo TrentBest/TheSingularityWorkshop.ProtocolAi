@@ -78,6 +78,27 @@ public sealed class PortableEventEnvelopeFixtureTests
     }
 
     [Fact]
+    public void Portable_duplicate_outer_envelope_property_is_rejected()
+    {
+        Assert.Throws<ArgumentException>(() => ProtocolEventEnvelopeJson.Deserialize(
+            File.ReadAllText(Fixture("duplicate-envelope-property.json"))));
+    }
+
+    [Fact]
+    public void Portable_missing_occurrence_timestamp_is_rejected()
+    {
+        Assert.Throws<ArgumentException>(() => ProtocolEventEnvelopeJson.Deserialize(
+            File.ReadAllText(Fixture("missing-occurrence-timestamp.json"))));
+    }
+
+    [Fact]
+    public void Portable_gate_transition_without_causal_revision_is_rejected()
+    {
+        Assert.Throws<ArgumentException>(() => ProtocolEventEnvelopeJson.Deserialize(
+            File.ReadAllText(Fixture("gate-transition-missing-causal-revision.json"))));
+    }
+
+    [Fact]
     public void Portable_fixture_manifest_pins_revision_and_unique_scenario_ids()
     {
         using var manifest = System.Text.Json.JsonDocument.Parse(
@@ -87,11 +108,11 @@ public sealed class PortableEventEnvelopeFixtureTests
         Assert.Equal("TheSingularityWorkshop.ProtocolAi.EventEnvelope",
             root.GetProperty("fixtureSet").GetString());
         Assert.Equal(1, root.GetProperty("schemaVersion").GetInt32());
-        Assert.Equal("1.1.0", root.GetProperty("revision").GetString());
+        Assert.Equal("1.2.0", root.GetProperty("revision").GetString());
 
         var scenarios = root.GetProperty("scenarios").EnumerateArray().ToArray();
-        Assert.Equal(7, scenarios.Length);
-        Assert.Equal(7, scenarios.Select(x => x.GetProperty("id").GetString()).Distinct().Count());
+        Assert.Equal(10, scenarios.Length);
+        Assert.Equal(10, scenarios.Select(x => x.GetProperty("id").GetString()).Distinct().Count());
         foreach (var scenario in scenarios)
             Assert.True(File.Exists(Fixture(scenario.GetProperty("file").GetString()!)));
     }
