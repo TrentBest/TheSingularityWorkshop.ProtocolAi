@@ -33,7 +33,7 @@ The payloads preserve those distinctions in a bounded, serializable form. They r
 | Gate transition | Gate/version, state, positive causal revision, source message, predicate, reason, optional superseded message |
 | Command outcome | Accepted requires a command ID; Rejected requires a reason; Completed requires a command ID |
 
-Required strings are nonblank and bounded. Enum values must be defined. The event payload JSON codec uses camel-case property names and string enum tokens. Required enum-valued properties must be present; numeric enum tokens, unknown enum names, malformed JSON, and duplicate properties—including nested duplicate properties—are rejected. `requestedLifecycle` is the one optional enum property and defaults to `Active`.
+Required strings are nonblank and bounded. Enum values must be defined. The event payload JSON codec uses camel-case property names and string enum tokens. Direct typed-payload deserialization also rejects JSON above the envelope's 196,608-character payload limit before parsing, so callers cannot bypass the same resource bound by invoking the codec directly. Required enum-valued properties must be present; numeric enum tokens, unknown enum names, malformed JSON, and duplicate properties—including nested duplicate properties—are rejected. `requestedLifecycle` is the one optional enum property and defaults to `Active`.
 
 The typed payload reader recursively rejects duplicate JSON property names. The envelope reader alone does not recursively validate the typed payload; consumers should use the typed reader before interpreting the message.
 
