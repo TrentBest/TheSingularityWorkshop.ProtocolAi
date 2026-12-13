@@ -376,8 +376,8 @@ public sealed class ProtocolEventPayloadTests
     [Fact]
     public void Typed_payload_reader_rejects_json_above_the_envelope_payload_limit_before_parsing()
     {
-        var json = "{\\"observerId\\":\\"" +
-            new string('x', ProtocolEventEnvelope.MaxPayloadCharacters) + "\\"}";
+        var json = "{\"observerId\":\"" + +
+            new string('x', ProtocolEventEnvelope.MaxPayloadCharacters) + "\"}";
         var error = Assert.Throws<ArgumentException>(() =>
             ProtocolEventPayloadJson.Deserialize<ProtocolObserverRegistrationRequest>(json));
 
