@@ -1,6 +1,6 @@
 # ProtocolAi Domain Audit and Roadmap
 
-> **Current assessment (2026-12-13):** ProtocolAi implements two bounded contract surfaces: application-owned vocabulary identity and typed EventEnvelope v1 exchange. The exact .NET 10 development head passed build, full tests, package creation, packaged documentation checks, and clean-consumer verification. The native-WebGL observatory is deployed with six first-person bays that now expose implementation-shaped contract excerpts and direct source/test links. It remains pedagogical—not live package execution, inventory, telemetry, event delivery, or host authority. NuGet publication remains exclusively owner-controlled and was skipped.
+> **Current assessment (2026-12-13):** ProtocolAi implements two bounded contract surfaces: application-owned vocabulary identity and typed EventEnvelope v1 exchange. The exact development head `30d7d1a138f6a0ee4c0c57843de0dd425d9caa4a` passed the full .NET 10 build/test/package and clean-consumer workflow plus the independent Sith policy check. The native-WebGL observatory is deployed with six first-person bays that expose implementation-shaped contract excerpts and direct source/test links. It remains pedagogical—not live package execution, inventory, telemetry, event delivery, or host authority. NuGet publication remains exclusively owner-controlled and was skipped.
 
 ## Latest verified implementation and experience snapshot — 2026-12-13
 
