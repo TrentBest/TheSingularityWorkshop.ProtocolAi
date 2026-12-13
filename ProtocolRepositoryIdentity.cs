@@ -18,9 +18,14 @@ internal static class ProtocolRepositoryIdentity
         if (owner.Length > 39 || !IsAsciiAlphaNumeric(owner[0]) || !IsAsciiAlphaNumeric(owner[^1]))
             throw new ArgumentException("Repository owner must be a valid GitHub owner name.", parameter);
 
-        foreach (var character in owner)
+        for (var index = 0; index < owner.Length; index++)
+        {
+            var character = owner[index];
             if (!IsAsciiAlphaNumeric(character) && character != '-')
                 throw new ArgumentException("Repository owner contains an invalid character.", parameter);
+            if (character == '-' && owner[index - 1] == '-')
+                throw new ArgumentException("Repository owner cannot contain consecutive hyphens.", parameter);
+        }
 
         if (name.Length > 100 || name[0] == '.' || name[^1] == '.')
             throw new ArgumentException("Repository name must be a valid GitHub repository name.", parameter);
