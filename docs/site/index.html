@@ -67,11 +67,11 @@ dialog{width:min(680px,calc(100% - 28px));border:1px solid #42617a;border-radius
 
 
 .field-tour[hidden]{display:none}
-.field-tour{position:fixed;inset:0;z-index:40;background:radial-gradient(ellipse at 50% 28%,#1a3850,#07101d 72%);display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(12px,2vw,24px);gap:12px}
-.tour-head,.tour-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.field-tour{position:fixed;inset:0;z-index:40;background:#050b13;display:grid;grid-template-rows:minmax(0,1fr);padding:0;gap:0}
+.tour-head,.tour-foot{display:none}
 .tour-head{border-bottom:1px solid #35536b;padding-bottom:10px}.tour-head strong{font:800 .72rem ui-monospace,monospace;letter-spacing:.18em;color:var(--cyan)}
 .tour-head button,.tour-foot button,.tour-stations button{border:1px solid #42617a;background:#14283a;color:var(--ink);border-radius:8px;padding:8px 11px;cursor:pointer}
-.tour-stage{position:relative;min-height:0;overflow:hidden;border:1px solid #35536b;border-radius:18px;background:linear-gradient(#081321 0 46%,#0d1d2b 46% 100%);perspective:900px;isolation:isolate}
+.tour-stage{position:relative;min-height:0;width:100%;height:100%;overflow:hidden;border:0;border-radius:0;background:#071321;perspective:1100px;isolation:isolate}
 .tour-stars{position:absolute;inset:0;background-image:radial-gradient(#b9a1ff88 1px,transparent 1.5px),radial-gradient(#70e5ed66 1px,transparent 1.5px);background-size:83px 83px,127px 127px;background-position:0 0,42px 27px;opacity:.5}
 .tour-horizon{position:absolute;left:0;right:0;top:43%;height:2px;background:linear-gradient(90deg,transparent,#70e5edaa,transparent);box-shadow:0 0 35px #70e5ed66}
 .tour-floor{position:absolute;left:-30%;right:-30%;bottom:-48%;height:90%;transform:rotateX(68deg);transform-origin:top;background:linear-gradient(#70e5ed30 1px,transparent 1px),linear-gradient(90deg,#70e5ed30 1px,transparent 1px),linear-gradient(#0b1b2a,#10263a);background-size:48px 48px,48px 48px,100% 100%;border-top:1px solid #70e5ed55}
@@ -85,26 +85,26 @@ dialog{width:min(680px,calc(100% - 28px));border:1px solid #42617a;border-radius
 .tour-stations button:hover,.tour-stations button:focus-visible{border-color:var(--cyan);outline:2px solid #70e5ed66;outline-offset:3px}
 .tour-stations b{font:800 .68rem ui-monospace,monospace;letter-spacing:.14em;color:var(--cyan)}
 .tour-stations span{font-size:clamp(.76rem,1.4vw,1rem)}
-.tour-hud{position:absolute;left:14px;top:14px;max-width:min(340px,60%);padding:10px 12px;border:1px solid #42617a;border-radius:10px;background:#071321d9;color:#c5d7e6;font-size:.72rem;backdrop-filter:blur(8px)}
+.tour-hud{position:absolute;left:22px;top:20px;max-width:min(390px,54%);padding:12px 15px;border:1px solid #42617a;border-radius:10px;background:#071321d9;color:#c5d7e6;font-size:.72rem;backdrop-filter:blur(8px)}
 .tour-hud strong{color:var(--green)}.tour-crosshair{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);pointer-events:none;opacity:.7}.tour-crosshair:before,.tour-crosshair:after{content:"";position:absolute;background:#d8faff}.tour-crosshair:before{left:8px;top:0;width:1px;height:18px}.tour-crosshair:after{left:0;top:8px;width:18px;height:1px}
-.tour-readout{position:absolute;right:14px;bottom:14px;width:min(340px,48%);padding:14px;border:1px solid #42617a;border-radius:12px;background:#071321e8;backdrop-filter:blur(8px)}
+.tour-readout{position:absolute;right:22px;bottom:20px;width:min(360px,35%);padding:16px;border:1px solid #42617a;border-radius:12px;background:#071321e8;backdrop-filter:blur(8px)}
 .tour-readout .kicker{margin-bottom:6px}.tour-readout h2{font-size:1.1rem;margin:0 0 6px}.tour-readout p{font-size:.8rem;color:var(--muted);margin:0}
 .tour-foot{color:var(--muted);font-size:.72rem}.tour-foot .tour-controls{display:flex;gap:7px;flex-wrap:wrap}
 .tour-foot button.primary{border-color:#39818a;background:#123641;color:#d4fbff}
-@media(max-width:680px){.tour-stations{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:8px}.tour-stations button{min-height:78px;padding:8px}.tour-stations button:nth-child(n){transform:none}.tour-readout{left:12px;right:12px;bottom:12px;width:auto}.tour-hud{max-width:calc(100% - 28px)}.tour-gate{top:24%;height:48%}.tour-foot>span{display:none}}
+@media(max-width:680px){.tour-stations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:8px}.tour-stations button{position:relative;left:auto!important;top:auto!important;width:auto;min-height:70px;padding:8px;transform:none!important}.tour-readout{left:12px;right:12px;bottom:12px;width:auto}.tour-hud{max-width:calc(100% - 28px);top:10px;left:10px}.tour-stations{opacity:.92}}
 @media(prefers-reduced-motion:reduce){.tour-stations button{transition:none}}
 
 
 /* Field Tour spatial pass: stations occupy a navigable observatory volume. */
 .tour-stage{perspective:1100px;perspective-origin:50% 52%;cursor:crosshair}
 .tour-stations{display:block;transform-style:preserve-3d;transition:transform .12s ease-out}
-.tour-stations button{position:absolute;width:clamp(150px,22%,250px);min-height:100px;transform-style:preserve-3d;transform:translate(-50%,-50%) translateZ(var(--depth,0px));transition:border-color .18s,box-shadow .18s,filter .18s}
-.tour-stations button:nth-child(1){left:17%;top:38%;--depth:-90px}
-.tour-stations button:nth-child(2){left:50%;top:30%;--depth:0px}
-.tour-stations button:nth-child(3){left:83%;top:38%;--depth:-90px}
-.tour-stations button:nth-child(4){left:17%;top:68%;--depth:-260px}
-.tour-stations button:nth-child(5){left:50%;top:72%;--depth:-320px}
-.tour-stations button:nth-child(6){left:83%;top:68%;--depth:-260px}
+.tour-stations button{position:absolute;width:clamp(150px,19%,250px);min-height:86px;transform-style:preserve-3d;transform:translate(-50%,-50%) translateZ(var(--depth,0px));transition:border-color .18s,box-shadow .18s,filter .18s}
+.tour-stations button:nth-child(1){left:13%;top:27%;--depth:-90px}
+.tour-stations button:nth-child(2){left:87%;top:27%;--depth:-90px}
+.tour-stations button:nth-child(3){left:13%;top:49%;--depth:-260px}
+.tour-stations button:nth-child(4){left:87%;top:49%;--depth:-260px}
+.tour-stations button:nth-child(5){left:13%;top:71%;--depth:-430px}
+.tour-stations button:nth-child(6){left:87%;top:71%;--depth:-430px}
 .tour-stations button[aria-current="step"]{border-color:var(--cyan);box-shadow:0 0 0 2px #70e5ed55,0 0 34px #70e5ed33,0 20px 55px #0009;filter:brightness(1.2)}
 .tour-stations button[data-near="true"]:after{content:"IN RANGE · CLICK OR E";font:800 .58rem ui-monospace,monospace;letter-spacing:.1em;color:var(--green)}
 .tour-stage.is-near .tour-crosshair:before,.tour-stage.is-near .tour-crosshair:after{background:var(--green);box-shadow:0 0 8px var(--green)}
@@ -164,10 +164,10 @@ dialog{width:min(680px,calc(100% - 28px));border:1px solid #42617a;border-radius
 </div>
 
 <section class="field-tour" id="fieldTour" role="dialog" aria-modal="true" aria-labelledby="tourTitle" hidden>
- <div class="tour-head"><strong id="tourTitle">PROTOCOLAI / IDENTITY & EVENT OBSERVATORY</strong><button type="button" id="closeFieldTour">Exit field tour ✕</button></div>
+ <div class="tour-head"><strong id="tourTitle">PROTOCOLAI / IDENTITY & EVENT OBSERVATORY</strong><button type="button" id="closeFieldTour">Exit observatory ✕</button></div>
  <div class="tour-stage" id="tourStage" tabindex="0" aria-label="Spatial observatory visitor environment. Focus here to navigate with WASD or arrow keys.">
   <canvas id="protocolaiWebgl" aria-label="Live WebGL 3D observatory scene"></canvas><div id="tourRenderStatus">WEBGL · 3D SCENE ACTIVE</div><div class="tour-stars" aria-hidden="true"></div><div class="tour-horizon" aria-hidden="true"></div><div class="tour-floor" aria-hidden="true"></div><div class="tour-gate" aria-hidden="true"></div>
-  <div class="tour-hud"><strong>VISITOR LINK ESTABLISHED</strong><br><span id="tourPosition">Deck 01 · Entry threshold</span><br>WASD / arrows to move · mouse to look · click / E to inspect · Esc to exit</div>
+  <div class="tour-hud"><strong>PROTOCOLAI · OBSERVATORY STORES / BAY 01–06</strong><br><span id="tourPosition">Receiving aisle · Identity inventory</span><br>WASD / arrows move aisle · mouse look · click / E inspect bay · Esc exit</div>
   <nav class="tour-stations" aria-label="Observatory stations">
    <button type="button" data-tour="0"><b>01 / DEFINE</b><span>Application-owned vocabulary</span></button>
    <button type="button" data-tour="1"><b>02 / ADDRESS</b><span>Stable qualified identity</span></button>
@@ -179,7 +179,7 @@ dialog{width:min(680px,calc(100% - 28px));border:1px solid #42617a;border-radius
   <div class="tour-crosshair" aria-hidden="true"></div>
   <aside class="tour-readout" aria-live="polite"><div class="kicker" id="tourReadoutKicker">FIELD NOTE / 01</div><h2 id="tourReadoutTitle">The application owns meaning.</h2><p id="tourReadoutText">Begin at the threshold. Select a station or move through the observatory and inspect its boundary.</p></aside>
  </div>
- <div class="tour-foot"><span>Click a station or approach the crosshair target. Keyboard and accessible station controls remain available.</span><div class="tour-controls"><button type="button" id="tourPrev">← Previous station</button><button type="button" class="primary" id="tourInteract">Inspect station · E</button><button type="button" id="tourNext">Next station →</button></div></div>
+ <div class="tour-foot"><span>Walk the aisle. Inspect a rack bay to open its contract record.</span><div class="tour-controls"><button type="button" id="tourPrev">← Previous station</button><button type="button" class="primary" id="tourInteract">Inspect station · E</button><button type="button" id="tourNext">Next station →</button></div></div>
 </section>
 
 <dialog id="evidenceDialog"><button class="control close" id="closeEvidence">Close ✕</button><div class="kicker">Evidence hatch / exact boundaries</div><h2>What this observatory proves—and what it does not.</h2><p>This browser instrument is a pedagogical fixture. It does not execute the .NET package, call a language model, invoke a provider, or authorize a command.</p><p><strong>Exact source:</strong> <a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/__SOURCE_SHA__">__SOURCE_SHA__</a>. The Pages artifact is assembled from this exact revision.</p><p><strong>Portable handoff fixtures:</strong> <a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/blob/development/tests/ProtocolAi.Tests/Fixtures/EventEnvelopeV1/manifest.json">EventEnvelope v1.3.0 · 12 scenarios</a> includes valid typed gate-transition and downstream-notification examples. These are local contract fixtures, not evidence of host delivery or authorization.</p><p><strong>Payload bound:</strong> the public typed-payload reader rejects JSON above 196,608 UTF-16 characters before parsing, matching the envelope limit.</p><p><strong>Pages evidence:</strong> this artifact was assembled and uploaded by <a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/__PAGES_RUN_ID__">Pages workflow run __PAGES_RUN_ID__</a>. Build, tests, package audit, clean-consumer verification, and Sith results are available in the <a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/__SOURCE_SHA__/checks">exact-SHA checks</a>. A Pages artifact build is not a deployment.</p><p><strong>Executable playground:</strong> <a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/tree/development/samples/ProtocolAi.Playground">inspect the .NET 10 sample source</a> and run it with the SDK for real library behavior.</p><p><strong>Boundary:</strong> ProtocolAi identifies. GrammarAi structures. The host validates context, authorizes, and decides what may execute.</p></dialog>
@@ -216,7 +216,7 @@ function render(){
  next.textContent=index===beats.length-1?'Enter Observatory →':'Continue →';
 }
 function clear(){if(timer!==null){clearTimeout(timer);timer=null}}
-function close(){clear();overlay.hidden=true;shell.inert=false;replay.focus()}
+function close(){clear();overlay.hidden=true;if(window.__protocolAiEnter){window.__protocolAiEnter()}else{shell.inert=false;replay.focus()}}
 function advance(){if(index===beats.length-1){close();return}index++;render();schedule()}
 function schedule(){clear();if(!reduced&&!overlay.hidden)timer=setTimeout(advance,4700)}
 function start(){clear();index=0;shell.inert=true;overlay.hidden=false;render();document.getElementById('arrivalSkip').focus();schedule()}
@@ -279,7 +279,7 @@ const notes=[
 ['05 / EVENT EXCHANGE','Events carry typed identity and provenance.','EventEnvelope v1 provides a closed typed contract with message, correlation, causation, idempotency, and provenance claims. The receiving host verifies producer identity and evidence.'],
 ['06 / HOST HANDOFF','Structure is not permission.','ProtocolAi identifies. GrammarAi structures. The consuming host owns context, policy, authorization, approval, delivery, and execution.']
 ];
-const world=[[-1.5,-1.5],[0,-1.8],[1.5,-1.5],[-1.5,-3],[0,-3.2],[1.5,-3]];
+const world=[[-1.7,-1.4],[1.7,-1.4],[-1.7,-3.5],[1.7,-3.5],[-1.7,-5.6],[1.7,-5.6]];
 let selected=0,x=0,z=0,yaw=0,near=-1,inspected=new Set(),pointerX=0,pointerY=0;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 function render(){const n=notes[selected];$('tourReadoutKicker').textContent=(inspected.has(selected)?'INSPECTED · ':'FIELD NOTE / ')+String(selected+1).padStart(2,'0');$('tourReadoutTitle').textContent=n[1];$('tourReadoutText').textContent=n[2];stations.forEach((b,i)=>{if(i===selected)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});}
@@ -301,13 +301,14 @@ function updateWorld(){window.__protocolAiPosition={x,z,yaw,selected};
 }
 function enter(){tour.hidden=false;document.querySelector('.shell').inert=true;open.setAttribute('aria-expanded','true');x=0;z=0;yaw=0;selected=0;render();updateWorld();stage.focus()}
 function leave(){tour.hidden=true;document.querySelector('.shell').inert=false;open.setAttribute('aria-expanded','false');open.focus()}
+window.__protocolAiEnter=enter;
 open.addEventListener('click',enter);close.addEventListener('click',leave);
 stations.forEach((b,i)=>b.addEventListener('click',()=>{select(i);inspect()}));
 $('tourPrev').addEventListener('click',()=>select(selected-1));$('tourNext').addEventListener('click',()=>select(selected+1));$('tourInteract').addEventListener('click',inspect);
 stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();pointerX=e.clientX-r.left;pointerY=e.clientY-r.top;});
 stage.addEventListener('click',e=>{if(e.target.closest('button'))return;const r=stage.getBoundingClientRect(),cx=r.width/2,cy=r.height/2;let best=-1,dist=Infinity;stations.forEach((b,i)=>{const q=b.getBoundingClientRect(),bx=q.left+q.width/2-r.left,by=q.top+q.height/2-r.top,d=Math.hypot(bx-cx,by-cy);if(d<dist){dist=d;best=i}});if(best>=0&&dist<Math.min(r.width,r.height)*.28){select(best);inspect()}});
 stage.addEventListener('pointermove',e=>{if(tour.hidden||e.pointerType!=='mouse')return;const r=stage.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width-.5;yaw=clamp(nx*18,-18,18);updateWorld()});
-document.addEventListener('keydown',e=>{if(tour.hidden)return;if(e.key==='Escape'){e.preventDefault();leave();return}if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;const step=.35;let moved=true;if(e.key.toLowerCase()==='w'||e.key==='ArrowUp')z=clamp(z-step,-3.5,1);else if(e.key.toLowerCase()==='s'||e.key==='ArrowDown')z=clamp(z+step,-3.5,1);else if(e.key.toLowerCase()==='a')x=clamp(x-step,-2.5,2.5);else if(e.key.toLowerCase()==='d')x=clamp(x+step,-2.5,2.5);else if(e.key==='ArrowLeft')yaw=clamp(yaw-3,-18,18);else if(e.key==='ArrowRight')yaw=clamp(yaw+3,-18,18);else if(e.key.toLowerCase()==='e'||e.key==='Enter'){e.preventDefault();if(near>=0)select(near);inspect();return}else moved=false;if(moved){e.preventDefault();updateWorld()}});
+document.addEventListener('keydown',e=>{if(tour.hidden)return;if(e.key==='Escape'){e.preventDefault();leave();return}if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;const step=.35;let moved=true;if(e.key.toLowerCase()==='w'||e.key==='ArrowUp')z=clamp(z-step,-7,1);else if(e.key.toLowerCase()==='s'||e.key==='ArrowDown')z=clamp(z+step,-7,1);else if(e.key.toLowerCase()==='a')x=clamp(x-step,-1.15,1.15);else if(e.key.toLowerCase()==='d')x=clamp(x+step,-1.15,1.15);else if(e.key==='ArrowLeft')yaw=clamp(yaw-3,-18,18);else if(e.key==='ArrowRight')yaw=clamp(yaw+3,-18,18);else if(e.key.toLowerCase()==='e'||e.key==='Enter'){e.preventDefault();if(near>=0)select(near);inspect();return}else moved=false;if(moved){e.preventDefault();updateWorld()}});
 render();updateWorld();
 })();
 
@@ -324,7 +325,7 @@ const v=[],ix=[];for(const f of faces){const b=v.length/6;for(let i=1;i<=4;i++)v
 const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);
 gl.enableVertexAttribArray(L.p);gl.vertexAttribPointer(L.p,3,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(L.n);gl.vertexAttribPointer(L.n,3,gl.FLOAT,false,24,12);
 const g=[];for(let i=-12;i<=12;i++)g.push(-12,.004,i,12,.004,i,i,.004,-12,i,.004,12);const gb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,gb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g),gl.STATIC_DRAW);
-const pts=[[-1.8,1.15,-1.6],[0,1.15,-2],[1.8,1.15,-1.6],[-1.8,1.15,-4.1],[0,1.15,-4.6],[1.8,1.15,-4.1]];
+const pts=[[-3.05,1.15,-1.4],[3.05,1.15,-1.4],[-3.05,1.15,-3.5],[3.05,1.15,-3.5],[-3.05,1.15,-5.6],[3.05,1.15,-5.6]];
 const ident=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 function mm(a,b){const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o;}
 function persp(f,a,n,F){const t=1/Math.tan(f/2),o=new Array(16).fill(0);o[0]=t/a;o[5]=t;o[10]=(F+n)/(n-F);o[11]=-1;o[14]=2*F*n/(n-F);return o;}
@@ -334,10 +335,30 @@ function draw(vp,x,y,z,sx,sy,sz,col,r=0){const m=mod(x,y,z,sx,sy,sz,r);gl.unifor
 function resize(){const r=stage.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.8),w=Math.max(1,Math.floor(r.width*d)),h=Math.max(1,Math.floor(r.height*d));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}}
 function frame(t){resize();const q=window.__protocolAiPosition||{x:0,z:0,yaw:0,selected:0},yaw=q.yaw*Math.PI/180,e=[q.x,1.65,q.z+3.5],c=[q.x+Math.sin(yaw),1.65,q.z+3.5-Math.cos(yaw)],vp=mm(persp(Math.PI/3,canvas.width/canvas.height,.1,80),view(e,c));gl.enable(gl.DEPTH_TEST);gl.clearColor(.018,.045,.078,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
 gl.bindBuffer(gl.ARRAY_BUFFER,gb);gl.vertexAttribPointer(L.p,3,gl.FLOAT,false,0,0);gl.disableVertexAttribArray(L.n);gl.uniformMatrix4fv(L.model,false,new Float32Array(ident()));gl.uniformMatrix4fv(L.m,false,new Float32Array(vp));gl.uniform4fv(L.c,[.12,.48,.59,1]);gl.drawArrays(gl.LINES,0,g.length/3);gl.enableVertexAttribArray(L.n);gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.vertexAttribPointer(L.p,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(L.n,3,gl.FLOAT,false,24,12);
-draw(vp,0,-.22,-2.8,5.8,.22,5.8,[.035,.09,.14,1]);draw(vp,-3.5,2,-6,.22,2.2,.25,[.12,.32,.42,1]);draw(vp,3.5,2,-6,.22,2.2,.25,[.12,.32,.42,1]);draw(vp,0,4.1,-6,3.7,.22,.25,[.18,.48,.58,1]);
-for(let k=0;k<3;k++){const rad=2.1-k*.22;for(let j=0;j<28;j++){const a=Math.PI*j/27;draw(vp,Math.cos(a)*rad,1.9+Math.sin(a)*rad,-6,.065,.065,.16,k===0?[.13,.72,.82,1]:[.27,.34,.58,1],a-Math.PI/2);}}
-pts.forEach((p,i)=>{const col=i===q.selected?[.18,.88,.92,1]:[.35,.48,.76,1];draw(vp,p[0],.25,p[2],.52,.22,.52,[.09,.2,.3,1]);draw(vp,p[0],.78,p[2],.12,.38,.12,[.16,.42,.55,1]);draw(vp,p[0],1.42,p[2],.38,.38,.38,col,t*.00025+i*.4);draw(vp,p[0],2.05,p[2],.055,.24,.055,[.52,.72,.94,1]);});
-for(let i=-2;i<=2;i++){draw(vp,i*1.45,5.2,-3.4,.035,.035,4.4,[.12,.3,.42,1]);draw(vp,i*1.45,5.2,-3.4,.11,.11,.11,[.3,.75,.82,1]);}requestAnimationFrame(frame);}
-status.textContent='WEBGL · LIVE 3D / DEPTH + CAMERA + GEOMETRY';requestAnimationFrame(frame);window.addEventListener('resize',resize);
+/* Warehouse aisle: floor slab, long walls, overhead rails, six inventory bays. */
+draw(vp,0,-.22,-4,7.8,.22,10,[.035,.09,.14,1]);
+draw(vp,-4,2,-4,.18,2.25,10,[.075,.16,.22,1]);draw(vp,4,2,-4,.18,2.25,10,[.075,.16,.22,1]);
+draw(vp,0,4.25,-4,4.1,.16,10,[.08,.15,.21,1]);
+for(let side of [-1,1]){
+ const x=side*3.05;
+ for(let bay=0;bay<3;bay++){
+  const z=-1.4-bay*2.1;
+  for(let dz of [-.82,.82])draw(vp,x,1.65,z+dz,.075,1.65,.075,[.22,.48,.59,1]);
+  for(let level=0;level<4;level++){
+   const y=.35+level*.82;
+   draw(vp,x,y,z,.98,.055,.9,[.18,.34,.43,1]);
+   draw(vp,x-side*.25,y+.28,z,.48,.25,.68,level===3?[.22,.36,.58,1]:[.11,.27,.38,1]);
+   draw(vp,x+side*.27,y+.28,z,.42,.25,.68,[.13,.39,.48,1]);
+  }
+  draw(vp,x-side*.58,.12,z,.16,.12,.18,[.55,.42,.22,1]);
+ }
+}
+draw(vp,0,2,-9.1,4,2,.16,[.09,.2,.28,1]);
+for(let i=-3;i<=3;i++){draw(vp,i*1.1,4.05,-4,.035,.035,9,[.12,.3,.42,1]);draw(vp,i*1.1,4.05,-4,.11,.11,.11,[.3,.75,.82,1]);}
+draw(vp,0,1.8,-8.9,1.25,1.7,.08,[.08,.25,.34,1]);draw(vp,0,1.8,-8.78,1.05,1.5,.04,[.1,.44,.52,1]);
+pts.forEach((p,i)=>{const col=i===q.selected?[.18,.88,.92,1]:[.35,.48,.76,1];draw(vp,p[0],.18,p[2],.62,.08,.62,[.09,.2,.3,1]);draw(vp,p[0],.65,p[2],.09,.4,.09,[.16,.42,.55,1]);draw(vp,p[0],1.22,p[2],.34,.34,.34,col,t*.00025+i*.4);draw(vp,p[0],1.82,p[2],.045,.22,.045,[.52,.72,.94,1]);});
+for(let i=-3;i<=3;i++)draw(vp,i*.9,.006,-4,.008,.008,9,[.12,.3,.42,1]);
+requestAnimationFrame(frame);}
+status.textContent='WEBGL · OBSERVATORY WAREHOUSE / 6 LIVE BAYS';requestAnimationFrame(frame);window.addEventListener('resize',resize);
 })();</script>
 </body></html>
