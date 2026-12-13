@@ -72,6 +72,8 @@ jobs:
           grep -q "e.key.toLowerCase()==='w'" docs/site/index.html
           grep -q "e.key.toLowerCase()==='e'" docs/site/index.html
           grep -q 'id="tourInteract"' docs/site/index.html
+          grep -q 'tabindex="0" aria-label="Spatial observatory visitor environment' docs/site/index.html
+          grep -q 'stage.focus()' docs/site/index.html
           grep -q 'mouse to look' docs/site/index.html
           grep -q 'stage.addEventListener('\''click'\''' docs/site/index.html
           grep -q 'stage.addEventListener('\''pointermove'\''' docs/site/index.html
