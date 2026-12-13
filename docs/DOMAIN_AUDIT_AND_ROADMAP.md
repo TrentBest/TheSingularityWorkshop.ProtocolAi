@@ -129,3 +129,19 @@ Use **implemented** only when active source and tests support the claim; **indir
 </p>
 
 <p align="center"><em>The Singularity Workshop — Tools for the curious, the bold, and the systemically inclined.</em><br><strong>Because state shouldn't be a mess.</strong><br><em>And because static boundaries are invitations to cause trouble.</em></p>
+
+
+## Inspectable warehouse contract exhibits (2026-12-13)
+
+The six first-person stations now expose an inspectable contract trace rather than prose alone. Each station renders a concise implementation-shaped C# excerpt and links directly to its source file and a focused test file at the source revision used to author the exhibit (cde8297c195e13ef9c1cdb409f4dd9b00f15a527). The examples are pedagogical excerpts; the browser does not execute the .NET package.
+
+| Station | Implementation surface | Test evidence |
+|---|---|---|
+| Define | `ProtocolBuilder` → immutable `ProtocolDefinition` | `ProtocolDefinitionTests` |
+| Address | `ProtocolDefinition.Reference` → qualified `ProtocolReference` | `ProtocolDefinitionTests` |
+| Preserve | `ProtocolValue.FromLiteral` and literal resolution | `ProtocolResolutionTests` |
+| Reject | `ProtocolDefinition.Validate` checks payload ownership and symbol membership | `ProtocolResolutionTests` |
+| Correlate | `ProtocolTypedEventEnvelope.Create` binds typed payload and event kind; provenance remains a claim, not authentication | `ProtocolEventContractConformanceTests` |
+| Handoff | Event contracts stop short of producer authentication and host authorization/execution | `ProtocolEventEnvelopeTests` |
+
+The Pages workflow now statically asserts the presence of the contract-trace panel, source/test links, and representative API excerpts. This strengthens the evidence chain without presenting static snippets as live telemetry or runtime execution.
