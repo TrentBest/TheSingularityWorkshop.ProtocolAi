@@ -84,7 +84,7 @@ The event contracts are deliberately not a broker, CI evaluator, evidence verifi
 
 - [ ] A small cross-version compatibility checker if multiple real consumers need it.
 - [ ] A host-owned registry/allocator abstraction if dynamic registration is a real requirement across more than one consumer.
-- [x] Portable EventEnvelope v1 JSON fixtures with a versioned manifest and stable scenario IDs for independent consumers. Revision `1.2.0` contains 10 scenarios, including duplicate outer property, missing occurrence timestamp, and missing gate causal revision negatives. Vocabulary/payload golden fixtures remain a separate candidate only if a real second consumer needs them.
+- [x] Portable EventEnvelope v1 JSON fixtures with a versioned manifest and stable scenario IDs for independent consumers. Revision `1.3.0` contains 12 scenarios, including valid gate-transition and downstream-notification handoffs plus the existing malformed-envelope and causal-metadata negatives. Vocabulary/payload golden fixtures remain a separate candidate only if a real second consumer needs them.
 - [ ] A hosted executable browser playground so readers can try the .NET library without installing the SDK. The current GitHub Pages Observatory is a static, pedagogical fixture; it is not the executable playground, and no deployment is claimed.
 - [ ] Data-driven visualization where a sample state/payload feeds the UI directly, reducing duplicated hard-coded behavior between SVG and C#.
 - [ ] Measured comparisons for payload size or token usage only if a concrete application and repeatable baseline exist. Integer identities alone do not guarantee fewer tokens or better model behavior.
