@@ -164,7 +164,7 @@ jobs:
           path: ${{ runner.temp }}/protocolai-pages
 
   deploy:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy == true
+    if: github.ref == 'refs/heads/development' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy == true))
     needs: verify
     permissions:
       pages: write
