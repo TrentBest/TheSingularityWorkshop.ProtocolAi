@@ -52,7 +52,7 @@ Do not treat v1 as a universal event bus or add arbitrary domain lifecycle event
 
 ### Candidate provenance
 
-The provenance object keeps repository, candidate ref/SHA, event SHA, tested-checkout SHA, workflow-definition ref/SHA, workflow run/attempt, observed job identity, evidence reference, and SHA-256 evidence digest separate. Git object IDs must be full 40- or 64-character hexadecimal values; the digest must be 64 hexadecimal characters.
+The provenance object keeps repository, candidate ref/SHA, event SHA, tested-checkout SHA, workflow-definition ref/SHA, workflow run/attempt, observed job identity, evidence reference, and SHA-256 evidence digest separate. Repository identities use canonical GitHub owner/name syntax: owner names are 1–39 ASCII alphanumeric/hyphen characters, start and end alphanumeric, and cannot contain consecutive hyphens; repository names are at most 100 ASCII alphanumeric, hyphen, underscore, or period characters, cannot start or end with a period, and cannot contain whitespace or path separators. Git object IDs must be full 40- or 64-character hexadecimal values; the digest must be 64 hexadecimal characters.
 
 ### JSON boundary
 
