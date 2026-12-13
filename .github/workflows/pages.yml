@@ -72,6 +72,13 @@ jobs:
           grep -q "e.key.toLowerCase()==='w'" docs/site/index.html
           grep -q "e.key.toLowerCase()==='e'" docs/site/index.html
           grep -q 'id="tourInteract"' docs/site/index.html
+          grep -q 'mouse to look' docs/site/index.html
+          grep -q 'stage.addEventListener('\''click'\''' docs/site/index.html
+          grep -q 'stage.addEventListener('\''pointermove'\''' docs/site/index.html
+          grep -q 'data-near' docs/site/index.html
+          grep -q 'IN RANGE · CLICK OR E' docs/site/index.html
+          grep -q 'const world=' docs/site/index.html
+          grep -q 'Math.hypot(sx-x,sz-z)' docs/site/index.html
           grep -q 'prefers-reduced-motion:reduce' docs/site/index.html
           test "$(grep -o 'data-tour=' docs/site/index.html | wc -l)" -eq 6
           grep -q 'EventEnvelope v1' docs/site/index.html
