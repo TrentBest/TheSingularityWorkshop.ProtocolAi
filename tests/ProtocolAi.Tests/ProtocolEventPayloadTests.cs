@@ -331,6 +331,28 @@ public sealed class ProtocolEventPayloadTests
             """{"consumerRepository":"owner/repo","awaitId":"await","gateId":"gate","gateVersion":"1","state":"Satisfied","causalRevision":1,"gateTransitionMessageId":"m1","reason":"Reevaluate"}"""));
     }
 
+    [Theory]
+    [InlineData("owner--name/repo")]
+    [InlineData("owner---name/repo")]
+    public void Provenance_rejects_noncanonical_consecutive_owner_hyphens(string repository)
+    {
+        Assert.Throws<ArgumentException>(() => new ProtocolCandidateProvenance(
+            repository, "refs/heads/development", new string('a', 40), new string('b', 40),
+            new string('c', 40), "refs/heads/master", new string('d', 40), 42, 1,
+            "build-and-test", "https://example.invalid/evidence", new string('e', 64)));
+    }
+
+    [Fact]
+    public void Provenance_accepts_a_single_hyphen_in_the_repository_owner()
+    {
+        var provenance = new ProtocolCandidateProvenance(
+            "owner-name/repo", "refs/heads/development", new string('a', 40), new string('b', 40),
+            new string('c', 40), "refs/heads/master", new string('d', 40), 42, 1,
+            "build-and-test", "https://example.invalid/evidence", new string('e', 64));
+
+        Assert.Equal("owner-name/repo", provenance.Repository);
+    }
+
     private static ProtocolCandidateProvenance CreateProvenance() => new(
         "owner/repo", "refs/heads/development", new string('a', 40), new string('b', 40),
         new string('c', 40), "refs/heads/master", new string('d', 40), 42, 1,
