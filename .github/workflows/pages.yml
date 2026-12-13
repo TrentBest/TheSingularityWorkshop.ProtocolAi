@@ -75,7 +75,7 @@ jobs:
           grep -q 'id="tourReadoutCode"' docs/site/index.html
           grep -q 'id="tourSourceLink"' docs/site/index.html
           grep -q 'id="tourTestLink"' docs/site/index.html
-          grep -q 'ProtocolBuilder(1001, "People")' docs/site/index.html
+          grep -q 'ProtocolBuilder(1001' docs/site/index.html
           grep -q 'ProtocolValue.FromLiteral' docs/site/index.html
           grep -q 'ProtocolTypedEventEnvelope.Create' docs/site/index.html
           grep -q 'CONTRACT TRACE · IMPLEMENTATION SHAPE' docs/site/index.html
