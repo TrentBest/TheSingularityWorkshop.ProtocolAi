@@ -72,6 +72,13 @@ jobs:
           grep -q "e.key.toLowerCase()==='w'" docs/site/index.html
           grep -q "e.key.toLowerCase()==='e'" docs/site/index.html
           grep -q 'id="tourInteract"' docs/site/index.html
+          grep -q 'id="tourReadoutCode"' docs/site/index.html
+          grep -q 'id="tourSourceLink"' docs/site/index.html
+          grep -q 'id="tourTestLink"' docs/site/index.html
+          grep -q 'ProtocolBuilder(1001, "People")' docs/site/index.html
+          grep -q 'ProtocolValue.FromLiteral' docs/site/index.html
+          grep -q 'ProtocolTypedEventEnvelope.Create' docs/site/index.html
+          grep -q 'CONTRACT TRACE · IMPLEMENTATION SHAPE' docs/site/index.html
           grep -q 'tabindex="0" aria-label="Spatial observatory visitor environment' docs/site/index.html
           grep -q 'stage.focus()' docs/site/index.html
           grep -q 'mouse look' docs/site/index.html
