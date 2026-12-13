@@ -123,8 +123,11 @@ public sealed class PortableEventEnvelopeFixtureTests
             File.ReadAllText(Fixture("valid-gate-transition.json")));
 
         Assert.Equal(ProtocolEventKind.GateTransition, envelope.Kind);
+        Assert.Equal("fixture-work-001", envelope.CorrelationId);
+        Assert.Equal("fixture-observer-evaluation-001", envelope.CausationId);
         Assert.Equal(8, envelope.CausalRevision);
         Assert.Equal("fixture-gate-transition-007", envelope.SupersedesMessageId);
+        Assert.Equal(new string('a', 40), envelope.Provenance!.CandidateSha);
 
         var payload = ProtocolTypedEventEnvelope.DeserializePayload<ProtocolGateTransition>(envelope);
         Assert.Equal("CODE-RED", payload.GateId);
@@ -137,12 +140,16 @@ public sealed class PortableEventEnvelopeFixtureTests
     [Fact]
     public void Portable_downstream_notification_fixture_preserves_gate_handoff_correlation()
     {
+        var gateEnvelope = ProtocolEventEnvelopeJson.Deserialize(
+            File.ReadAllText(Fixture("valid-gate-transition.json")));
         var envelope = ProtocolEventEnvelopeJson.Deserialize(
             File.ReadAllText(Fixture("valid-downstream-notification.json")));
 
         Assert.Equal(ProtocolEventKind.DownstreamNotification, envelope.Kind);
-        Assert.Equal("fixture-gate-transition-001", envelope.CausationId);
-        Assert.Equal(8, envelope.CausalRevision);
+        Assert.Equal(gateEnvelope.CorrelationId, envelope.CorrelationId);
+        Assert.Equal(gateEnvelope.MessageId, envelope.CausationId);
+        Assert.Equal(gateEnvelope.CausalRevision, envelope.CausalRevision);
+        Assert.Equal(gateEnvelope.Provenance!.CandidateSha, envelope.Provenance!.CandidateSha);
 
         var payload = ProtocolTypedEventEnvelope.DeserializePayload<ProtocolDownstreamNotification>(envelope);
         Assert.Equal("owner/consumer", payload.ConsumerRepository);
@@ -150,7 +157,7 @@ public sealed class PortableEventEnvelopeFixtureTests
         Assert.Equal("CODE-RED", payload.GateId);
         Assert.Equal(ProtocolGateState.Satisfied, payload.State);
         Assert.Equal(8, payload.CausalRevision);
-        Assert.Equal(envelope.CausationId, payload.GateTransitionMessageId);
+        Assert.Equal(gateEnvelope.MessageId, payload.GateTransitionMessageId);
     }
 
 }
