@@ -108,12 +108,49 @@ public sealed class PortableEventEnvelopeFixtureTests
         Assert.Equal("TheSingularityWorkshop.ProtocolAi.EventEnvelope",
             root.GetProperty("fixtureSet").GetString());
         Assert.Equal(1, root.GetProperty("schemaVersion").GetInt32());
-        Assert.Equal("1.2.0", root.GetProperty("revision").GetString());
+        Assert.Equal("1.3.0", root.GetProperty("revision").GetString());
 
         var scenarios = root.GetProperty("scenarios").EnumerateArray().ToArray();
-        Assert.Equal(10, scenarios.Length);
-        Assert.Equal(10, scenarios.Select(x => x.GetProperty("id").GetString()).Distinct().Count());
+        Assert.Equal(12, scenarios.Length)
+        Assert.Equal(12, scenarios.Select(x => x.GetProperty("id").GetString()).Distinct().Count());
         foreach (var scenario in scenarios)
             Assert.True(File.Exists(Fixture(scenario.GetProperty("file").GetString()!)));
     }
+    [Fact]
+    public void Portable_gate_transition_fixture_preserves_revision_and_supersession()
+    {
+        var envelope = ProtocolEventEnvelopeJson.Deserialize(
+            File.ReadAllText(Fixture("valid-gate-transition.json")));
+
+        Assert.Equal(ProtocolEventKind.GateTransition, envelope.Kind);
+        Assert.Equal(8, envelope.CausalRevision);
+        Assert.Equal("fixture-gate-transition-007", envelope.SupersedesMessageId);
+
+        var payload = ProtocolTypedEventEnvelope.DeserializePayload<ProtocolGateTransition>(envelope);
+        Assert.Equal("CODE-RED", payload.GateId);
+        Assert.Equal(ProtocolGateState.Satisfied, payload.State);
+        Assert.Equal(8, payload.CausalRevision);
+        Assert.Equal("fixture-observer-evaluation-001", payload.SourceMessageId);
+        Assert.Equal(envelope.SupersedesMessageId, payload.SupersedesMessageId);
+    }
+
+    [Fact]
+    public void Portable_downstream_notification_fixture_preserves_gate_handoff_correlation()
+    {
+        var envelope = ProtocolEventEnvelopeJson.Deserialize(
+            File.ReadAllText(Fixture("valid-downstream-notification.json")));
+
+        Assert.Equal(ProtocolEventKind.DownstreamNotification, envelope.Kind);
+        Assert.Equal("fixture-gate-transition-001", envelope.CausationId);
+        Assert.Equal(8, envelope.CausalRevision);
+
+        var payload = ProtocolTypedEventEnvelope.DeserializePayload<ProtocolDownstreamNotification>(envelope);
+        Assert.Equal("owner/consumer", payload.ConsumerRepository);
+        Assert.Equal("await-code-red", payload.AwaitId);
+        Assert.Equal("CODE-RED", payload.GateId);
+        Assert.Equal(ProtocolGateState.Satisfied, payload.State);
+        Assert.Equal(8, payload.CausalRevision);
+        Assert.Equal(envelope.CausationId, payload.GateTransitionMessageId);
+    }
+
 }
