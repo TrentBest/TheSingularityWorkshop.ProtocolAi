@@ -53,6 +53,8 @@ jobs:
           test -s docs/site/index.html
           grep -q 'Unknown value' docs/site/index.html
           grep -q 'host authorization' docs/site/index.html
+          grep -q 'Identity is not authority' docs/site/index.html
+          grep -q 'pedagogical fixture' docs/site/index.html
           grep -q 'data-jazz-hands="true"' docs/site/index.html
           grep -q 'JAZZ HANDS' docs/site/index.html
           grep -q 'https://trentbest.github.io/StoryBuilder/' docs/site/index.html
