@@ -29,7 +29,7 @@ The `kind` property is required on the wire. Readers reject an omitted `kind`; t
 
 ## Exact-candidate provenance
 
-The provenance object keeps these identities separate: canonical repository owner/name; candidate ref and full candidate SHA; event SHA; tested checkout SHA; workflow-definition ref and workflow-definition SHA; workflow run ID and attempt; observed job identity; evidence reference; and evidence SHA-256 digest.
+The provenance object keeps these identities separate: canonical GitHub repository owner/name (the owner follows GitHub account-name rules, including no consecutive hyphens; the repository name uses the supported GitHub repository-name character set); candidate ref and full candidate SHA; event SHA; tested checkout SHA; workflow-definition ref and workflow-definition SHA; workflow run ID and attempt; observed job identity; evidence reference; and evidence SHA-256 digest.
 
 The Git SHA fields are validated as full 40- or 64-character hexadecimal object IDs; the evidence digest is exactly 64 hexadecimal characters. This is structural validation only. A receiver must independently authenticate the producer, retrieve the evidence, verify its digest and contents, and confirm that the evidence refers to the exact candidate and permitted workflow.
 
