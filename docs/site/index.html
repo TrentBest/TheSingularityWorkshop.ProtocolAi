@@ -165,7 +165,7 @@ dialog{width:min(680px,calc(100% - 28px));border:1px solid #42617a;border-radius
 
 <section class="field-tour" id="fieldTour" role="dialog" aria-modal="true" aria-labelledby="tourTitle" hidden>
  <div class="tour-head"><strong id="tourTitle">PROTOCOLAI / IDENTITY & EVENT OBSERVATORY</strong><button type="button" id="closeFieldTour">Exit field tour ✕</button></div>
- <div class="tour-stage" id="tourStage" aria-label="Spatial observatory visitor environment">
+ <div class="tour-stage" id="tourStage" tabindex="0" aria-label="Spatial observatory visitor environment. Focus here to navigate with WASD or arrow keys.">
   <div class="tour-stars" aria-hidden="true"></div><div class="tour-horizon" aria-hidden="true"></div><div class="tour-floor" aria-hidden="true"></div><div class="tour-gate" aria-hidden="true"></div>
   <div class="tour-hud"><strong>VISITOR LINK ESTABLISHED</strong><br><span id="tourPosition">Deck 01 · Entry threshold</span><br>WASD / arrows to move · mouse to look · click / E to inspect · Esc to exit</div>
   <nav class="tour-stations" aria-label="Observatory stations">
@@ -299,7 +299,7 @@ function updateWorld(){
  $('tourInteract').disabled=near<0&&distances[selected]>3.25;
  $('tourPosition').textContent='Deck 01 · X '+x.toFixed(1)+' / Z '+z.toFixed(1)+' · Bearing '+yaw+'° · '+(near>=0?'IN RANGE: '+String(near+1).padStart(2,'0'):'SCANNING');
 }
-function enter(){tour.hidden=false;document.querySelector('.shell').inert=true;open.setAttribute('aria-expanded','true');x=0;z=0;yaw=0;selected=0;render();updateWorld();close.focus()}
+function enter(){tour.hidden=false;document.querySelector('.shell').inert=true;open.setAttribute('aria-expanded','true');x=0;z=0;yaw=0;selected=0;render();updateWorld();stage.focus()}
 function leave(){tour.hidden=true;document.querySelector('.shell').inert=false;open.setAttribute('aria-expanded','false');open.focus()}
 open.addEventListener('click',enter);close.addEventListener('click',leave);
 stations.forEach((b,i)=>b.addEventListener('click',()=>{select(i);inspect()}));
@@ -307,7 +307,7 @@ $('tourPrev').addEventListener('click',()=>select(selected-1));$('tourNext').add
 stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();pointerX=e.clientX-r.left;pointerY=e.clientY-r.top;});
 stage.addEventListener('click',e=>{if(e.target.closest('button'))return;const r=stage.getBoundingClientRect(),cx=r.width/2,cy=r.height/2;let best=-1,dist=Infinity;stations.forEach((b,i)=>{const q=b.getBoundingClientRect(),bx=q.left+q.width/2-r.left,by=q.top+q.height/2-r.top,d=Math.hypot(bx-cx,by-cy);if(d<dist){dist=d;best=i}});if(best>=0&&dist<Math.min(r.width,r.height)*.28){select(best);inspect()}});
 stage.addEventListener('pointermove',e=>{if(tour.hidden||e.pointerType!=='mouse')return;const r=stage.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width-.5;yaw=clamp(nx*18,-18,18);updateWorld()});
-document.addEventListener('keydown',e=>{if(tour.hidden)return;if(e.key==='Escape'){e.preventDefault();leave();return}if(['INPUT','TEXTAREA','SELECT','BUTTON'].includes(e.target.tagName)&&!e.target.matches('[data-tour]'))return;const step=.35;let moved=true;if(e.key.toLowerCase()==='w'||e.key==='ArrowUp')z=clamp(z-step,-3.5,1);else if(e.key.toLowerCase()==='s'||e.key==='ArrowDown')z=clamp(z+step,-3.5,1);else if(e.key.toLowerCase()==='a')x=clamp(x-step,-2.5,2.5);else if(e.key.toLowerCase()==='d')x=clamp(x+step,-2.5,2.5);else if(e.key==='ArrowLeft')yaw=clamp(yaw-3,-18,18);else if(e.key==='ArrowRight')yaw=clamp(yaw+3,-18,18);else if(e.key.toLowerCase()==='e'||e.key==='Enter'){e.preventDefault();if(near>=0)select(near);inspect();return}else moved=false;if(moved){e.preventDefault();updateWorld()}});
+document.addEventListener('keydown',e=>{if(tour.hidden)return;if(e.key==='Escape'){e.preventDefault();leave();return}if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;const step=.35;let moved=true;if(e.key.toLowerCase()==='w'||e.key==='ArrowUp')z=clamp(z-step,-3.5,1);else if(e.key.toLowerCase()==='s'||e.key==='ArrowDown')z=clamp(z+step,-3.5,1);else if(e.key.toLowerCase()==='a')x=clamp(x-step,-2.5,2.5);else if(e.key.toLowerCase()==='d')x=clamp(x+step,-2.5,2.5);else if(e.key==='ArrowLeft')yaw=clamp(yaw-3,-18,18);else if(e.key==='ArrowRight')yaw=clamp(yaw+3,-18,18);else if(e.key.toLowerCase()==='e'||e.key==='Enter'){e.preventDefault();if(near>=0)select(near);inspect();return}else moved=false;if(moved){e.preventDefault();updateWorld()}});
 render();updateWorld();
 })();
 
