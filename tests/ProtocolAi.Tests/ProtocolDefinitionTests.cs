@@ -313,4 +313,29 @@ public sealed class ProtocolDefinitionTests
             });
     }
 
+    [Fact]
+    public void Encoding_and_reference_lookup_are_independent_of_current_culture()
+    {
+        var originalCulture = System.Globalization.CultureInfo.CurrentCulture;
+
+        try
+        {
+            System.Globalization.CultureInfo.CurrentCulture =
+                System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
+
+            var protocol = new ProtocolBuilder(1001, "Identifiers")
+                .Define(2001, "I", "I")
+                .Build();
+
+            Assert.True(protocol.Encode("I").IsReference);
+            Assert.True(protocol.Encode("ı").IsLiteral);
+            Assert.Equal((ulong)2001, protocol.Reference("I").SymbolId);
+            Assert.Throws<KeyNotFoundException>(() => protocol.Reference("ı"));
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentCulture = originalCulture;
+        }
+    }
+
 }
