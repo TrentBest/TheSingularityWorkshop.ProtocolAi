@@ -94,6 +94,25 @@ dialog{width:min(680px,calc(100% - 28px));border:1px solid #42617a;border-radius
 @media(max-width:680px){.tour-stations{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:8px}.tour-stations button{min-height:78px;padding:8px}.tour-stations button:nth-child(n){transform:none}.tour-readout{left:12px;right:12px;bottom:12px;width:auto}.tour-hud{max-width:calc(100% - 28px)}.tour-gate{top:24%;height:48%}.tour-foot>span{display:none}}
 @media(prefers-reduced-motion:reduce){.tour-stations button{transition:none}}
 
+
+/* Field Tour spatial pass: stations occupy a navigable observatory volume. */
+.tour-stage{perspective:1100px;perspective-origin:50% 52%;cursor:crosshair}
+.tour-stations{display:block;transform-style:preserve-3d;transition:transform .12s ease-out}
+.tour-stations button{position:absolute;width:clamp(150px,22%,250px);min-height:100px;transform-style:preserve-3d;transform:translate(-50%,-50%) translateZ(var(--depth,0px));transition:border-color .18s,box-shadow .18s,filter .18s}
+.tour-stations button:nth-child(1){left:17%;top:38%;--depth:-90px}
+.tour-stations button:nth-child(2){left:50%;top:30%;--depth:0px}
+.tour-stations button:nth-child(3){left:83%;top:38%;--depth:-90px}
+.tour-stations button:nth-child(4){left:17%;top:68%;--depth:-260px}
+.tour-stations button:nth-child(5){left:50%;top:72%;--depth:-320px}
+.tour-stations button:nth-child(6){left:83%;top:68%;--depth:-260px}
+.tour-stations button[aria-current="step"]{border-color:var(--cyan);box-shadow:0 0 0 2px #70e5ed55,0 0 34px #70e5ed33,0 20px 55px #0009;filter:brightness(1.2)}
+.tour-stations button[data-near="true"]:after{content:"IN RANGE · CLICK OR E";font:800 .58rem ui-monospace,monospace;letter-spacing:.1em;color:var(--green)}
+.tour-stage.is-near .tour-crosshair:before,.tour-stage.is-near .tour-crosshair:after{background:var(--green);box-shadow:0 0 8px var(--green)}
+.tour-hud #tourRange{color:var(--amber)}
+.tour-foot button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:680px){.tour-stations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:8px;padding:12px}.tour-stations button{position:relative;left:auto!important;top:auto!important;width:auto;min-height:70px;transform:none!important}.tour-readout{bottom:12px}}
+@media(prefers-reduced-motion:reduce){.tour-stations{transition:none}.tour-stations button{transition:none}}
+
 </style>
 </head>
 <body>
@@ -148,7 +167,7 @@ dialog{width:min(680px,calc(100% - 28px));border:1px solid #42617a;border-radius
  <div class="tour-head"><strong id="tourTitle">PROTOCOLAI / IDENTITY & EVENT OBSERVATORY</strong><button type="button" id="closeFieldTour">Exit field tour ✕</button></div>
  <div class="tour-stage" id="tourStage" aria-label="Spatial observatory visitor environment">
   <div class="tour-stars" aria-hidden="true"></div><div class="tour-horizon" aria-hidden="true"></div><div class="tour-floor" aria-hidden="true"></div><div class="tour-gate" aria-hidden="true"></div>
-  <div class="tour-hud"><strong>VISITOR LINK ESTABLISHED</strong><br><span id="tourPosition">Deck 01 · Entry threshold</span><br>WASD / arrows to move · E to inspect · Esc to exit</div>
+  <div class="tour-hud"><strong>VISITOR LINK ESTABLISHED</strong><br><span id="tourPosition">Deck 01 · Entry threshold</span><br>WASD / arrows to move · mouse to look · click / E to inspect · Esc to exit</div>
   <nav class="tour-stations" aria-label="Observatory stations">
    <button type="button" data-tour="0"><b>01 / DEFINE</b><span>Application-owned vocabulary</span></button>
    <button type="button" data-tour="1"><b>02 / ADDRESS</b><span>Stable qualified identity</span></button>
@@ -160,7 +179,7 @@ dialog{width:min(680px,calc(100% - 28px));border:1px solid #42617a;border-radius
   <div class="tour-crosshair" aria-hidden="true"></div>
   <aside class="tour-readout" aria-live="polite"><div class="kicker" id="tourReadoutKicker">FIELD NOTE / 01</div><h2 id="tourReadoutTitle">The application owns meaning.</h2><p id="tourReadoutText">Begin at the threshold. Select a station or move through the observatory and inspect its boundary.</p></aside>
  </div>
- <div class="tour-foot"><span>Accessible station buttons remain available; no pointer lock, audio, or motion is required.</span><div class="tour-controls"><button type="button" id="tourPrev">← Previous station</button><button type="button" class="primary" id="tourInteract">Inspect station · E</button><button type="button" id="tourNext">Next station →</button></div></div>
+ <div class="tour-foot"><span>Click a station or approach the crosshair target. Keyboard and accessible station controls remain available.</span><div class="tour-controls"><button type="button" id="tourPrev">← Previous station</button><button type="button" class="primary" id="tourInteract">Inspect station · E</button><button type="button" id="tourNext">Next station →</button></div></div>
 </section>
 
 <dialog id="evidenceDialog"><button class="control close" id="closeEvidence">Close ✕</button><div class="kicker">Evidence hatch / exact boundaries</div><h2>What this observatory proves—and what it does not.</h2><p>This browser instrument is a pedagogical fixture. It does not execute the .NET package, call a language model, invoke a provider, or authorize a command.</p><p><strong>Exact source:</strong> <a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/__SOURCE_SHA__">__SOURCE_SHA__</a>. The Pages artifact is assembled from this exact revision.</p><p><strong>Portable handoff fixtures:</strong> <a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/blob/development/tests/ProtocolAi.Tests/Fixtures/EventEnvelopeV1/manifest.json">EventEnvelope v1.3.0 · 12 scenarios</a> includes valid typed gate-transition and downstream-notification examples. These are local contract fixtures, not evidence of host delivery or authorization.</p><p><strong>Payload bound:</strong> the public typed-payload reader rejects JSON above 196,608 UTF-16 characters before parsing, matching the envelope limit.</p><p><strong>Pages evidence:</strong> this artifact was assembled and uploaded by <a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/__PAGES_RUN_ID__">Pages workflow run __PAGES_RUN_ID__</a>. Build, tests, package audit, clean-consumer verification, and Sith results are available in the <a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/__SOURCE_SHA__/checks">exact-SHA checks</a>. A Pages artifact build is not a deployment.</p><p><strong>Executable playground:</strong> <a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/tree/development/samples/ProtocolAi.Playground">inspect the .NET 10 sample source</a> and run it with the SDK for real library behavior.</p><p><strong>Boundary:</strong> ProtocolAi identifies. GrammarAi structures. The host validates context, authorizes, and decides what may execute.</p></dialog>
@@ -250,7 +269,8 @@ render();
 })();
 
 (()=>{'use strict';
-const tour=document.getElementById('fieldTour'),open=document.getElementById('openFieldTour'),close=document.getElementById('closeFieldTour');
+const $=id=>document.getElementById(id),tour=$('fieldTour'),stage=$('tourStage'),open=$('openFieldTour'),close=$('closeFieldTour');
+const stations=[...document.querySelectorAll('[data-tour]')];
 const notes=[
 ['01 / VOCABULARY','The application owns meaning.','Protocol and symbol definitions belong to the application. A model can suggest a candidate; it cannot mint a trusted identity.'],
 ['02 / ADDRESS','Known meaning receives a stable address.','A qualified pair—ProtocolId and SymbolId—identifies the application-owned symbol. The number is an address inside a vocabulary, not universal meaning.'],
@@ -259,18 +279,36 @@ const notes=[
 ['05 / EVENT EXCHANGE','Events carry typed identity and provenance.','EventEnvelope v1 provides a closed typed contract with message, correlation, causation, idempotency, and provenance claims. The receiving host verifies producer identity and evidence.'],
 ['06 / HOST HANDOFF','Structure is not permission.','ProtocolAi identifies. GrammarAi structures. The consuming host owns context, policy, authorization, approval, delivery, and execution.']
 ];
-let selected=0,x=0,z=0,yaw=0;const inspected=new Set();
-function render(){const n=notes[selected];document.getElementById('tourReadoutKicker').textContent=(inspected.has(selected)?'INSPECTED · ':'FIELD NOTE / ')+String(selected+1).padStart(2,'0');document.getElementById('tourReadoutTitle').textContent=n[1];document.getElementById('tourReadoutText').textContent=n[2];document.getElementById('tourPosition').textContent='Deck 01 · '+['Vocabulary Atrium','Address Chamber','Unknown Gallery','Validation Gate','Event Concourse','Host Boundary'][selected];document.querySelectorAll('[data-tour]').forEach((b,i)=>{if(i===selected)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})}
-function select(n){selected=(n+notes.length)%notes.length;render()}
-function enter(){tour.hidden=false;document.querySelector('.shell').inert=true;open.setAttribute('aria-expanded','true');close.focus();render()}
+const world=[[-2,-4],[0,-5],[2,-4],[-2,-8],[0,-9],[2,-8]];
+let selected=0,x=0,z=0,yaw=0,near=-1,inspected=new Set(),pointerX=0,pointerY=0;
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+function render(){const n=notes[selected];$('tourReadoutKicker').textContent=(inspected.has(selected)?'INSPECTED · ':'FIELD NOTE / ')+String(selected+1).padStart(2,'0');$('tourReadoutTitle').textContent=n[1];$('tourReadoutText').textContent=n[2];stations.forEach((b,i)=>{if(i===selected)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});}
+function select(n){selected=(n+notes.length)%notes.length;render();updateWorld()}
+function inspect(){if(near!==selected&&near!==-1){select(near)}inspected.add(selected);render();$('tourReadoutKicker').textContent='INSPECTED · STATION '+String(selected+1).padStart(2,'0')}
+function updateWorld(){
+ const dx=x*62,dz=z*74;
+ document.querySelector('.tour-stations').style.transform='translate3d('+(-dx)+'px,0,'+(-dz)+'px) rotateY('+(-yaw)+'deg)';
+ document.querySelector('.tour-gate').style.transform='translateX(-50%) translate3d('+(-dx*.2)+'px,0,'+(-dz*.2)+'px) rotateY('+(-yaw*.45)+'deg)';
+ document.querySelector('.tour-floor').style.backgroundPosition=(x*18)+'px '+(z*18)+'px, '+(x*18)+'px '+(z*18)+'px, 0 0';
+ document.querySelector('.tour-stars').style.backgroundPosition=(x*5)+'px '+(z*5)+'px, '+(42+x*4)+'px '+(27+z*4)+'px';
+ const distances=world.map(([sx,sz])=>Math.hypot(sx-x,sz-z));
+ near=distances.reduce((best,d,i)=>d<distances[best]?i:best,0);
+ if(distances[near]>2.25)near=-1;
+ stations.forEach((b,i)=>{if(i===near)b.dataset.near='true';else delete b.dataset.near});
+ stage.classList.toggle('is-near',near>=0);
+ $('tourInteract').disabled=near<0&&distances[selected]>3.25;
+ $('tourPosition').textContent='Deck 01 · X '+x.toFixed(1)+' / Z '+z.toFixed(1)+' · Bearing '+yaw+'° · '+(near>=0?'IN RANGE: '+String(near+1).padStart(2,'0'):'SCANNING');
+}
+function enter(){tour.hidden=false;document.querySelector('.shell').inert=true;open.setAttribute('aria-expanded','true');x=0;z=0;yaw=0;selected=0;render();updateWorld();close.focus()}
 function leave(){tour.hidden=true;document.querySelector('.shell').inert=false;open.setAttribute('aria-expanded','false');open.focus()}
 open.addEventListener('click',enter);close.addEventListener('click',leave);
-document.querySelectorAll('[data-tour]').forEach(b=>b.addEventListener('click',()=>select(Number(b.dataset.tour))));
-document.getElementById('tourPrev').addEventListener('click',()=>select(selected-1));
-document.getElementById('tourNext').addEventListener('click',()=>select(selected+1));
-function inspect(){inspected.add(selected);render();document.getElementById('tourReadoutKicker').textContent='INSPECTED · STATION '+String(selected+1).padStart(2,'0')}document.getElementById('tourInteract').addEventListener('click',inspect);
-document.addEventListener('keydown',e=>{if(tour.hidden)return;if(e.key==='Escape'){e.preventDefault();leave();return}if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;const step=24;if(e.key.toLowerCase()==='w'||e.key==='ArrowUp')z=Math.max(-120, z-step);else if(e.key.toLowerCase()==='s'||e.key==='ArrowDown')z=Math.min(120,z+step);else if(e.key.toLowerCase()==='a')x=Math.max(-120,x-step);else if(e.key.toLowerCase()==='d')x=Math.min(120,x+step);else if(e.key==='ArrowLeft')yaw=Math.max(-18,yaw-3);else if(e.key==='ArrowRight')yaw=Math.min(18,yaw+3);else if(e.key.toLowerCase()==='e'||e.key==='Enter'){inspect();return}else return;e.preventDefault();const stage=document.getElementById('tourStage');document.querySelector('.tour-stations').style.transform='translate3d('+(-x)+'px,0,'+(-z)+'px) rotateY('+(-yaw)+'deg)';document.querySelector('.tour-gate').style.transform='translateX(-50%) translate3d('+(-x*.22)+'px,0,'+(-z*.22)+'px) rotateY('+(-yaw*.5)+'deg)';document.querySelector('.tour-floor').style.backgroundPosition=(x*.25)+'px '+(z*.25)+'px, '+(x*.25)+'px '+(z*.25)+'px, 0 0';document.querySelector('.tour-stars').style.backgroundPosition=(x*.08)+'px '+(z*.08)+'px, '+(42+x*.06)+'px '+(27+z*.06)+'px';document.getElementById('tourPosition').textContent='Deck 01 · X '+x+' / Z '+z+' · Bearing '+yaw+'°';});
-render();
+stations.forEach((b,i)=>b.addEventListener('click',()=>{select(i);inspect()}));
+$('tourPrev').addEventListener('click',()=>select(selected-1));$('tourNext').addEventListener('click',()=>select(selected+1));$('tourInteract').addEventListener('click',inspect);
+stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();pointerX=e.clientX-r.left;pointerY=e.clientY-r.top;});
+stage.addEventListener('click',e=>{if(e.target.closest('button'))return;const r=stage.getBoundingClientRect(),cx=r.width/2,cy=r.height/2;let best=-1,dist=Infinity;stations.forEach((b,i)=>{const q=b.getBoundingClientRect(),bx=q.left+q.width/2-r.left,by=q.top+q.height/2-r.top,d=Math.hypot(bx-cx,by-cy);if(d<dist){dist=d;best=i}});if(best>=0&&dist<Math.min(r.width,r.height)*.28){select(best);inspect()}});
+stage.addEventListener('pointermove',e=>{if(tour.hidden||e.pointerType!=='mouse')return;const r=stage.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width-.5;yaw=clamp(nx*18,-18,18);updateWorld()});
+document.addEventListener('keydown',e=>{if(tour.hidden)return;if(e.key==='Escape'){e.preventDefault();leave();return}if(['INPUT','TEXTAREA','SELECT','BUTTON'].includes(e.target.tagName)&&!e.target.matches('[data-tour]'))return;const step=.45;let moved=true;if(e.key.toLowerCase()==='w'||e.key==='ArrowUp')z=clamp(z-step,-2,1);else if(e.key.toLowerCase()==='s'||e.key==='ArrowDown')z=clamp(z+step,-2,1);else if(e.key.toLowerCase()==='a')x=clamp(x-step,-3,3);else if(e.key.toLowerCase()==='d')x=clamp(x+step,-3,3);else if(e.key==='ArrowLeft')yaw=clamp(yaw-3,-18,18);else if(e.key==='ArrowRight')yaw=clamp(yaw+3,-18,18);else if(e.key.toLowerCase()==='e'||e.key==='Enter'){e.preventDefault();if(near>=0)select(near);inspect();return}else moved=false;if(moved){e.preventDefault();updateWorld()}});
+render();updateWorld();
 })();
 
 </script>
