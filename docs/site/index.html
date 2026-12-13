@@ -279,7 +279,7 @@ const notes=[
 ['05 / EVENT EXCHANGE','Events carry typed identity and provenance.','EventEnvelope v1 provides a closed typed contract with message, correlation, causation, idempotency, and provenance claims. The receiving host verifies producer identity and evidence.'],
 ['06 / HOST HANDOFF','Structure is not permission.','ProtocolAi identifies. GrammarAi structures. The consuming host owns context, policy, authorization, approval, delivery, and execution.']
 ];
-const world=[[-2,-4],[0,-5],[2,-4],[-2,-8],[0,-9],[2,-8]];
+const world=[[-1.5,-1.5],[0,-1.8],[1.5,-1.5],[-1.5,-3],[0,-3.2],[1.5,-3]];
 let selected=0,x=0,z=0,yaw=0,near=-1,inspected=new Set(),pointerX=0,pointerY=0;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 function render(){const n=notes[selected];$('tourReadoutKicker').textContent=(inspected.has(selected)?'INSPECTED · ':'FIELD NOTE / ')+String(selected+1).padStart(2,'0');$('tourReadoutTitle').textContent=n[1];$('tourReadoutText').textContent=n[2];stations.forEach((b,i)=>{if(i===selected)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});}
@@ -293,7 +293,7 @@ function updateWorld(){
  document.querySelector('.tour-stars').style.backgroundPosition=(x*5)+'px '+(z*5)+'px, '+(42+x*4)+'px '+(27+z*4)+'px';
  const distances=world.map(([sx,sz])=>Math.hypot(sx-x,sz-z));
  near=distances.reduce((best,d,i)=>d<distances[best]?i:best,0);
- if(distances[near]>2.25)near=-1;
+ if(distances[near]>1.15)near=-1;
  stations.forEach((b,i)=>{if(i===near)b.dataset.near='true';else delete b.dataset.near});
  stage.classList.toggle('is-near',near>=0);
  $('tourInteract').disabled=near<0&&distances[selected]>3.25;
@@ -307,7 +307,7 @@ $('tourPrev').addEventListener('click',()=>select(selected-1));$('tourNext').add
 stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();pointerX=e.clientX-r.left;pointerY=e.clientY-r.top;});
 stage.addEventListener('click',e=>{if(e.target.closest('button'))return;const r=stage.getBoundingClientRect(),cx=r.width/2,cy=r.height/2;let best=-1,dist=Infinity;stations.forEach((b,i)=>{const q=b.getBoundingClientRect(),bx=q.left+q.width/2-r.left,by=q.top+q.height/2-r.top,d=Math.hypot(bx-cx,by-cy);if(d<dist){dist=d;best=i}});if(best>=0&&dist<Math.min(r.width,r.height)*.28){select(best);inspect()}});
 stage.addEventListener('pointermove',e=>{if(tour.hidden||e.pointerType!=='mouse')return;const r=stage.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width-.5;yaw=clamp(nx*18,-18,18);updateWorld()});
-document.addEventListener('keydown',e=>{if(tour.hidden)return;if(e.key==='Escape'){e.preventDefault();leave();return}if(['INPUT','TEXTAREA','SELECT','BUTTON'].includes(e.target.tagName)&&!e.target.matches('[data-tour]'))return;const step=.45;let moved=true;if(e.key.toLowerCase()==='w'||e.key==='ArrowUp')z=clamp(z-step,-2,1);else if(e.key.toLowerCase()==='s'||e.key==='ArrowDown')z=clamp(z+step,-2,1);else if(e.key.toLowerCase()==='a')x=clamp(x-step,-3,3);else if(e.key.toLowerCase()==='d')x=clamp(x+step,-3,3);else if(e.key==='ArrowLeft')yaw=clamp(yaw-3,-18,18);else if(e.key==='ArrowRight')yaw=clamp(yaw+3,-18,18);else if(e.key.toLowerCase()==='e'||e.key==='Enter'){e.preventDefault();if(near>=0)select(near);inspect();return}else moved=false;if(moved){e.preventDefault();updateWorld()}});
+document.addEventListener('keydown',e=>{if(tour.hidden)return;if(e.key==='Escape'){e.preventDefault();leave();return}if(['INPUT','TEXTAREA','SELECT','BUTTON'].includes(e.target.tagName)&&!e.target.matches('[data-tour]'))return;const step=.35;let moved=true;if(e.key.toLowerCase()==='w'||e.key==='ArrowUp')z=clamp(z-step,-3.5,1);else if(e.key.toLowerCase()==='s'||e.key==='ArrowDown')z=clamp(z+step,-3.5,1);else if(e.key.toLowerCase()==='a')x=clamp(x-step,-2.5,2.5);else if(e.key.toLowerCase()==='d')x=clamp(x+step,-2.5,2.5);else if(e.key==='ArrowLeft')yaw=clamp(yaw-3,-18,18);else if(e.key==='ArrowRight')yaw=clamp(yaw+3,-18,18);else if(e.key.toLowerCase()==='e'||e.key==='Enter'){e.preventDefault();if(near>=0)select(near);inspect();return}else moved=false;if(moved){e.preventDefault();updateWorld()}});
 render();updateWorld();
 })();
 
