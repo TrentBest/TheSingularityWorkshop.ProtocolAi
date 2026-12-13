@@ -256,6 +256,8 @@ public static class ProtocolEventPayloadJson
     public static T Deserialize<T>(string json) where T : class
     {
         if (string.IsNullOrWhiteSpace(json)) throw new ArgumentException("Payload JSON is required.", nameof(json));
+        if (json.Length > ProtocolEventEnvelope.MaxPayloadCharacters)
+            throw new ArgumentException($"Typed event payload cannot exceed {ProtocolEventEnvelope.MaxPayloadCharacters} characters.", nameof(json));
         try
         {
             using var document = JsonDocument.Parse(json);
