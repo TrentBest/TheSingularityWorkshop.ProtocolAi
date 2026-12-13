@@ -58,6 +58,7 @@ jobs:
           grep -Fq '"revision": "1.3.0"' tests/ProtocolAi.Tests/Fixtures/EventEnvelopeV1/manifest.json
           grep -Fq '"id": "envelope.gate-transition.valid"' tests/ProtocolAi.Tests/Fixtures/EventEnvelopeV1/manifest.json
           grep -Fq '"id": "envelope.downstream-notification.valid"' tests/ProtocolAi.Tests/Fixtures/EventEnvelopeV1/manifest.json
+          grep -Fq '1.3.0 · 12 scenarios' docs/site/index.html
           grep -q 'data-jazz-hands="true"' docs/site/index.html
           grep -q 'JAZZ HANDS' docs/site/index.html
           grep -q 'https://trentbest.github.io/StoryBuilder/' docs/site/index.html
