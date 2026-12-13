@@ -1,7 +1,7 @@
 {
   "fixtureSet": "TheSingularityWorkshop.ProtocolAi.EventEnvelope",
   "schemaVersion": 1,
-  "revision": "1.2.0",
+  "revision": "1.3.0",
   "scenarios": [
     {
       "id": "envelope.source-event.valid",
@@ -52,6 +52,16 @@
       "id": "envelope.gate-transition.missing-causal-revision",
       "file": "gate-transition-missing-causal-revision.json",
       "expect": "reject-envelope"
+    },
+    {
+      "id": "envelope.gate-transition.valid",
+      "file": "valid-gate-transition.json",
+      "expect": "accept-envelope-and-typed-payload"
+    },
+    {
+      "id": "envelope.downstream-notification.valid",
+      "file": "valid-downstream-notification.json",
+      "expect": "accept-envelope-and-typed-payload"
     }
   ]
 }
