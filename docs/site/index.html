@@ -114,7 +114,7 @@ dialog{width:min(680px,calc(100% - 28px));border:1px solid #42617a;border-radius
 @media(prefers-reduced-motion:reduce){.tour-stations{transition:none}.tour-stations button{transition:none}}
 
 </style>
-</head>
+<style>#protocolaiWebgl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;background:#071321}.tour-stage>.tour-stars,.tour-stage>.tour-horizon,.tour-stage>.tour-floor,.tour-stage>.tour-gate{display:none!important}.tour-stations{z-index:3}.tour-hud,.tour-crosshair,.tour-readout{z-index:4}.tour-stations button{backdrop-filter:blur(12px);background:linear-gradient(145deg,#10283ddd,#081725e8)}#tourRenderStatus{position:absolute;left:14px;bottom:14px;z-index:4;padding:6px 9px;border:1px solid #42617a;border-radius:7px;background:#071321dd;color:#9ce6bc;font:700 .62rem ui-monospace,monospace;letter-spacing:.1em}@media(max-width:680px){#tourRenderStatus{display:none}}</style></head>
 <body>
 
 <section class="arrival" id="protocolArrival" data-protocolai-arrival="true" role="dialog" aria-modal="true" aria-labelledby="arrivalTitle" aria-describedby="arrivalCopy" hidden>
@@ -166,7 +166,7 @@ dialog{width:min(680px,calc(100% - 28px));border:1px solid #42617a;border-radius
 <section class="field-tour" id="fieldTour" role="dialog" aria-modal="true" aria-labelledby="tourTitle" hidden>
  <div class="tour-head"><strong id="tourTitle">PROTOCOLAI / IDENTITY & EVENT OBSERVATORY</strong><button type="button" id="closeFieldTour">Exit field tour ✕</button></div>
  <div class="tour-stage" id="tourStage" tabindex="0" aria-label="Spatial observatory visitor environment. Focus here to navigate with WASD or arrow keys.">
-  <div class="tour-stars" aria-hidden="true"></div><div class="tour-horizon" aria-hidden="true"></div><div class="tour-floor" aria-hidden="true"></div><div class="tour-gate" aria-hidden="true"></div>
+  <canvas id="protocolaiWebgl" aria-label="Live WebGL 3D observatory scene"></canvas><div id="tourRenderStatus">WEBGL · 3D SCENE ACTIVE</div><div class="tour-stars" aria-hidden="true"></div><div class="tour-horizon" aria-hidden="true"></div><div class="tour-floor" aria-hidden="true"></div><div class="tour-gate" aria-hidden="true"></div>
   <div class="tour-hud"><strong>VISITOR LINK ESTABLISHED</strong><br><span id="tourPosition">Deck 01 · Entry threshold</span><br>WASD / arrows to move · mouse to look · click / E to inspect · Esc to exit</div>
   <nav class="tour-stations" aria-label="Observatory stations">
    <button type="button" data-tour="0"><b>01 / DEFINE</b><span>Application-owned vocabulary</span></button>
@@ -285,7 +285,7 @@ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 function render(){const n=notes[selected];$('tourReadoutKicker').textContent=(inspected.has(selected)?'INSPECTED · ':'FIELD NOTE / ')+String(selected+1).padStart(2,'0');$('tourReadoutTitle').textContent=n[1];$('tourReadoutText').textContent=n[2];stations.forEach((b,i)=>{if(i===selected)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});}
 function select(n){selected=(n+notes.length)%notes.length;render();updateWorld()}
 function inspect(){if(near!==selected&&near!==-1){select(near)}inspected.add(selected);render();$('tourReadoutKicker').textContent='INSPECTED · STATION '+String(selected+1).padStart(2,'0')}
-function updateWorld(){
+function updateWorld(){window.__protocolAiPosition={x,z,yaw,selected};
  const dx=x*62,dz=z*74;
  document.querySelector('.tour-stations').style.transform='translate3d('+(-dx)+'px,0,'+(-dz)+'px) rotateY('+(-yaw)+'deg)';
  document.querySelector('.tour-gate').style.transform='translateX(-50%) translate3d('+(-dx*.2)+'px,0,'+(-dz*.2)+'px) rotateY('+(-yaw*.45)+'deg)';
@@ -311,5 +311,33 @@ document.addEventListener('keydown',e=>{if(tour.hidden)return;if(e.key==='Escape
 render();updateWorld();
 })();
 
-</script>
+(()=>{'use strict';
+const canvas=document.getElementById('protocolaiWebgl'),stage=document.getElementById('tourStage'),status=document.getElementById('tourRenderStatus');if(!canvas||!stage)return;
+const gl=canvas.getContext('webgl',{alpha:false,antialias:true,powerPreference:'high-performance'});if(!gl){status.textContent='3D UNAVAILABLE · ACCESSIBLE FIELD NOTES ACTIVE';return;}
+const vs='attribute vec3 p;attribute vec3 n;uniform mat4 mvp;uniform mat4 model;varying float light;void main(){vec3 N=normalize(mat3(model)*n);light=.38+.62*max(dot(N,normalize(vec3(-.4,.85,.3))),0.0);gl_Position=mvp*vec4(p,1.0);}';
+const fs='precision mediump float;uniform vec4 tint;varying float light;void main(){gl_FragColor=vec4(tint.rgb*light,tint.a);}';
+function sh(t,s){const q=gl.createShader(t);gl.shaderSource(q,s);gl.compileShader(q);if(!gl.getShaderParameter(q,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(q));return q;}
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);
+const L={p:gl.getAttribLocation(pr,'p'),n:gl.getAttribLocation(pr,'n'),m:gl.getUniformLocation(pr,'mvp'),model:gl.getUniformLocation(pr,'model'),c:gl.getUniformLocation(pr,'tint')};
+const faces=[[[0,0,1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],[[0,0,-1],[1,-1,-1],[-1,-1,-1],[-1,1,-1],[1,1,-1]],[[1,0,0],[1,-1,1],[1,-1,-1],[1,1,-1],[1,1,1]],[[-1,0,0],[-1,-1,-1],[-1,-1,1],[-1,1,1],[-1,1,-1]],[[0,1,0],[-1,1,1],[1,1,1],[1,1,-1],[-1,1,-1]],[[0,-1,0],[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1]]];
+const v=[],ix=[];for(const f of faces){const b=v.length/6;for(let i=1;i<=4;i++)v.push(...f[i],...f[0]);ix.push(b,b+1,b+2,b,b+2,b+3);}
+const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);
+gl.enableVertexAttribArray(L.p);gl.vertexAttribPointer(L.p,3,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(L.n);gl.vertexAttribPointer(L.n,3,gl.FLOAT,false,24,12);
+const g=[];for(let i=-12;i<=12;i++)g.push(-12,.004,i,12,.004,i,i,.004,-12,i,.004,12);const gb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,gb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g),gl.STATIC_DRAW);
+const pts=[[-1.8,1.15,-1.6],[0,1.15,-2],[1.8,1.15,-1.6],[-1.8,1.15,-4.1],[0,1.15,-4.6],[1.8,1.15,-4.1]];
+const ident=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+function mm(a,b){const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o;}
+function persp(f,a,n,F){const t=1/Math.tan(f/2),o=new Array(16).fill(0);o[0]=t/a;o[5]=t;o[10]=(F+n)/(n-F);o[11]=-1;o[14]=2*F*n/(n-F);return o;}
+function view(e,c){let z=e.map((v,i)=>v-c[i]),l=Math.hypot(...z);z=z.map(v=>v/l);let x=[z[2],0,-z[0]];l=Math.hypot(...x)||1;x=x.map(v=>v/l);const y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]];return [x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-x.reduce((s,v,i)=>s+v*e[i],0),-y.reduce((s,v,i)=>s+v*e[i],0),-z.reduce((s,v,i)=>s+v*e[i],0),1];}
+function mod(x,y,z,sx,sy,sz,r=0){const c=Math.cos(r),s=Math.sin(r);return [c*sx,0,-s*sx,0,0,sy,0,0,s*sz,0,c*sz,0,x,y,z,1];}
+function draw(vp,x,y,z,sx,sy,sz,col,r=0){const m=mod(x,y,z,sx,sy,sz,r);gl.uniformMatrix4fv(L.model,false,new Float32Array(m));gl.uniformMatrix4fv(L.m,false,new Float32Array(mm(vp,m)));gl.uniform4fv(L.c,col);gl.drawElements(gl.TRIANGLES,36,gl.UNSIGNED_SHORT,0);}
+function resize(){const r=stage.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.8),w=Math.max(1,Math.floor(r.width*d)),h=Math.max(1,Math.floor(r.height*d));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}}
+function frame(t){resize();const q=window.__protocolAiPosition||{x:0,z:0,yaw:0,selected:0},yaw=q.yaw*Math.PI/180,e=[q.x,1.65,q.z+3.5],c=[q.x+Math.sin(yaw),1.65,q.z+3.5-Math.cos(yaw)],vp=mm(persp(Math.PI/3,canvas.width/canvas.height,.1,80),view(e,c));gl.enable(gl.DEPTH_TEST);gl.clearColor(.018,.045,.078,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+gl.bindBuffer(gl.ARRAY_BUFFER,gb);gl.vertexAttribPointer(L.p,3,gl.FLOAT,false,0,0);gl.disableVertexAttribArray(L.n);gl.uniformMatrix4fv(L.model,false,new Float32Array(ident()));gl.uniformMatrix4fv(L.m,false,new Float32Array(vp));gl.uniform4fv(L.c,[.12,.48,.59,1]);gl.drawArrays(gl.LINES,0,g.length/3);gl.enableVertexAttribArray(L.n);gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.vertexAttribPointer(L.p,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(L.n,3,gl.FLOAT,false,24,12);
+draw(vp,0,-.22,-2.8,5.8,.22,5.8,[.035,.09,.14,1]);draw(vp,-3.5,2,-6,.22,2.2,.25,[.12,.32,.42,1]);draw(vp,3.5,2,-6,.22,2.2,.25,[.12,.32,.42,1]);draw(vp,0,4.1,-6,3.7,.22,.25,[.18,.48,.58,1]);
+for(let k=0;k<3;k++){const rad=2.1-k*.22;for(let j=0;j<28;j++){const a=Math.PI*j/27;draw(vp,Math.cos(a)*rad,1.9+Math.sin(a)*rad,-6,.065,.065,.16,k===0?[.13,.72,.82,1]:[.27,.34,.58,1],a-Math.PI/2);}}
+pts.forEach((p,i)=>{const col=i===q.selected?[.18,.88,.92,1]:[.35,.48,.76,1];draw(vp,p[0],.25,p[2],.52,.22,.52,[.09,.2,.3,1]);draw(vp,p[0],.78,p[2],.12,.38,.12,[.16,.42,.55,1]);draw(vp,p[0],1.42,p[2],.38,.38,.38,col,t*.00025+i*.4);draw(vp,p[0],2.05,p[2],.055,.24,.055,[.52,.72,.94,1]);});
+for(let i=-2;i<=2;i++){draw(vp,i*1.45,5.2,-3.4,.035,.035,4.4,[.12,.3,.42,1]);draw(vp,i*1.45,5.2,-3.4,.11,.11,.11,[.3,.75,.82,1]);}requestAnimationFrame(frame);}
+status.textContent='WEBGL · LIVE 3D / DEPTH + CAMERA + GEOMETRY';requestAnimationFrame(frame);window.addEventListener('resize',resize);
+})();</script>
 </body></html>
