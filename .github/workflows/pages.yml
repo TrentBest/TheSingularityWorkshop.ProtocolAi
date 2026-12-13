@@ -64,6 +64,15 @@ jobs:
           grep -q 'https://trentbest.github.io/StoryBuilder/' docs/site/index.html
           grep -q 'prefers-reduced-motion' docs/site/index.html
           grep -q 'data-protocolai-arrival="true"' docs/site/index.html
+          grep -q 'id="openFieldTour"' docs/site/index.html
+          grep -q 'id="fieldTour"' docs/site/index.html
+          grep -q 'aria-label="Observatory stations"' docs/site/index.html
+          grep -q 'WASD / arrows to move' docs/site/index.html
+          grep -q "e.key.toLowerCase()==='w'" docs/site/index.html
+          grep -q "e.key.toLowerCase()==='e'" docs/site/index.html
+          grep -q 'id="tourInteract"' docs/site/index.html
+          grep -q 'prefers-reduced-motion:reduce' docs/site/index.html
+          test "$(grep -o 'data-tour=' docs/site/index.html | wc -l)" -eq 6
           grep -q 'EventEnvelope v1' docs/site/index.html
           grep -q 'id="wrong"' docs/site/index.html
           grep -Fq "mode='wrong'" docs/site/index.html
