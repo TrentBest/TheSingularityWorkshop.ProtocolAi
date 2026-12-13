@@ -65,6 +65,35 @@ dialog{width:min(680px,calc(100% - 28px));border:1px solid #42617a;border-radius
 #replayArrival{border:1px solid #35536b;background:#122538;border-radius:7px;padding:5px 8px;font-size:.68rem;cursor:pointer;color:var(--muted)}
 @media(max-width:560px){.arrival{padding:12px}.arrival-panel{padding:20px;border-radius:16px}.arrival-title{margin:22px 0 12px}.arrival-copy{min-height:0;font-size:.96rem}.arrival-proof{margin:14px 0 18px}.arrival-silent{margin-left:0;width:100%}}\n@media(prefers-reduced-motion:reduce){.arrival-scene{animation:none}.arrival:before,.arrival:after{display:none}}
 
+
+.field-tour[hidden]{display:none}
+.field-tour{position:fixed;inset:0;z-index:40;background:radial-gradient(ellipse at 50% 28%,#1a3850,#07101d 72%);display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(12px,2vw,24px);gap:12px}
+.tour-head,.tour-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tour-head{border-bottom:1px solid #35536b;padding-bottom:10px}.tour-head strong{font:800 .72rem ui-monospace,monospace;letter-spacing:.18em;color:var(--cyan)}
+.tour-head button,.tour-foot button,.tour-stations button{border:1px solid #42617a;background:#14283a;color:var(--ink);border-radius:8px;padding:8px 11px;cursor:pointer}
+.tour-stage{position:relative;min-height:0;overflow:hidden;border:1px solid #35536b;border-radius:18px;background:linear-gradient(#081321 0 46%,#0d1d2b 46% 100%);perspective:900px;isolation:isolate}
+.tour-stars{position:absolute;inset:0;background-image:radial-gradient(#b9a1ff88 1px,transparent 1.5px),radial-gradient(#70e5ed66 1px,transparent 1.5px);background-size:83px 83px,127px 127px;background-position:0 0,42px 27px;opacity:.5}
+.tour-horizon{position:absolute;left:0;right:0;top:43%;height:2px;background:linear-gradient(90deg,transparent,#70e5edaa,transparent);box-shadow:0 0 35px #70e5ed66}
+.tour-floor{position:absolute;left:-30%;right:-30%;bottom:-48%;height:90%;transform:rotateX(68deg);transform-origin:top;background:linear-gradient(#70e5ed30 1px,transparent 1px),linear-gradient(90deg,#70e5ed30 1px,transparent 1px),linear-gradient(#0b1b2a,#10263a);background-size:48px 48px,48px 48px,100% 100%;border-top:1px solid #70e5ed55}
+.tour-gate{position:absolute;left:50%;top:18%;width:min(28vw,270px);height:55%;transform:translateX(-50%);border:2px solid #70e5ed88;border-bottom:0;border-radius:140px 140px 0 0;box-shadow:0 0 35px #70e5ed33,inset 0 0 35px #70e5ed18}
+.tour-gate:after{content:"";position:absolute;inset:12px 12px 0;border:1px dashed #b9a1ff66;border-bottom:0;border-radius:120px 120px 0 0}
+.tour-stations{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:clamp(8px,3vw,36px);padding:clamp(14px,5vw,64px);transform-style:preserve-3d}
+.tour-stations button{min-height:110px;align-self:center;background:linear-gradient(145deg,#132a40ed,#0b1726ed);box-shadow:0 16px 50px #0008;border-color:#70e5ed66;text-align:left;display:grid;align-content:center;gap:7px;transition:transform .2s,border-color .2s}
+.tour-stations button:nth-child(1),.tour-stations button:nth-child(3){transform:translateY(40px) scale(.9)}
+.tour-stations button:nth-child(2){transform:translateY(-12px) scale(1.08);border-color:#b9a1ff}
+.tour-stations button:nth-child(4),.tour-stations button:nth-child(6){transform:translateY(-24px) scale(.94)}
+.tour-stations button:hover,.tour-stations button:focus-visible{border-color:var(--cyan);outline:2px solid #70e5ed66;outline-offset:3px}
+.tour-stations b{font:800 .68rem ui-monospace,monospace;letter-spacing:.14em;color:var(--cyan)}
+.tour-stations span{font-size:clamp(.76rem,1.4vw,1rem)}
+.tour-hud{position:absolute;left:14px;top:14px;max-width:min(340px,60%);padding:10px 12px;border:1px solid #42617a;border-radius:10px;background:#071321d9;color:#c5d7e6;font-size:.72rem;backdrop-filter:blur(8px)}
+.tour-hud strong{color:var(--green)}.tour-crosshair{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);pointer-events:none;opacity:.7}.tour-crosshair:before,.tour-crosshair:after{content:"";position:absolute;background:#d8faff}.tour-crosshair:before{left:8px;top:0;width:1px;height:18px}.tour-crosshair:after{left:0;top:8px;width:18px;height:1px}
+.tour-readout{position:absolute;right:14px;bottom:14px;width:min(340px,48%);padding:14px;border:1px solid #42617a;border-radius:12px;background:#071321e8;backdrop-filter:blur(8px)}
+.tour-readout .kicker{margin-bottom:6px}.tour-readout h2{font-size:1.1rem;margin:0 0 6px}.tour-readout p{font-size:.8rem;color:var(--muted);margin:0}
+.tour-foot{color:var(--muted);font-size:.72rem}.tour-foot .tour-controls{display:flex;gap:7px;flex-wrap:wrap}
+.tour-foot button.primary{border-color:#39818a;background:#123641;color:#d4fbff}
+@media(max-width:680px){.tour-stations{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:8px}.tour-stations button{min-height:78px;padding:8px}.tour-stations button:nth-child(n){transform:none}.tour-readout{left:12px;right:12px;bottom:12px;width:auto}.tour-hud{max-width:calc(100% - 28px)}.tour-gate{top:24%;height:48%}.tour-foot>span{display:none}}
+@media(prefers-reduced-motion:reduce){.tour-stations button{transition:none}}
+
 </style>
 </head>
 <body>
@@ -87,7 +116,7 @@ dialog{width:min(680px,calc(100% - 28px));border:1px solid #42617a;border-radius
 </section>
 
 <div class="shell">
-<header><div class="mark">THE SINGULARITY WORKSHOP <b>/ PROTOCOLAI</b></div><nav class="toplinks"><a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi">SOURCE</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi">GRAMMARAI</a><a href="https://github.com/TrentBest/StoryBuilder">WORKSHOP ARCHIVE</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/blob/development/docs/EVENT_ENVELOPES.md">EVENT CONTRACT</a><button type="button" id="replayArrival">REPLAY ARRIVAL</button></nav></header>
+<header><div class="mark">THE SINGULARITY WORKSHOP <b>/ PROTOCOLAI</b></div><nav class="toplinks"><a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi">SOURCE</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi">GRAMMARAI</a><a href="https://github.com/TrentBest/StoryBuilder">WORKSHOP ARCHIVE</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/blob/development/docs/EVENT_ENVELOPES.md">EVENT CONTRACT</a><button type="button" id="replayArrival">REPLAY ARRIVAL</button><button type="button" id="openFieldTour">FIELD TOUR ↗</button></nav></header>
 <main>
 <section class="rail" aria-label="Observatory introduction">
 <div><div class="kicker">Identity Observatory · 01</div><h1>Meaning becomes <span>addressable.</span></h1><p class="intro">The model proposes. The application owns its vocabulary. ProtocolAi turns recognized meaning into stable addresses. Unknown values remain explicit; host authorization stays with the consuming application.</p></div>
@@ -114,6 +143,26 @@ dialog{width:min(680px,calc(100% - 28px));border:1px solid #42617a;border-radius
 </main>
 <footer><span>IDENTITY ≠ MEANING ≠ AUTHORITY</span><div class="evidence"><a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/tree/development">SOURCE / DEVELOPMENT</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/__SOURCE_SHA__">SOURCE / __SOURCE_SHORT_SHA__</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/__SOURCE_SHA__/checks">EXACT-SHA CHECKS</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/__PAGES_RUN_ID__">PAGES ARTIFACT / RUN __PAGES_RUN_ID__ ✓</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/workflows/pages.yml">PUBLICATION GATE</a><a class="jazz-hands" data-jazz-hands="true" aria-label="Jazz Hands — return to the StoryBuilder Workshop Archive" href="https://trentbest.github.io/StoryBuilder/"><span class="hands" aria-hidden="true">👐</span> JAZZ HANDS</a></div></footer>
 </div>
+
+<section class="field-tour" id="fieldTour" role="dialog" aria-modal="true" aria-labelledby="tourTitle" hidden>
+ <div class="tour-head"><strong id="tourTitle">PROTOCOLAI / IDENTITY & EVENT OBSERVATORY</strong><button type="button" id="closeFieldTour">Exit field tour ✕</button></div>
+ <div class="tour-stage" id="tourStage" aria-label="Spatial observatory visitor environment">
+  <div class="tour-stars" aria-hidden="true"></div><div class="tour-horizon" aria-hidden="true"></div><div class="tour-floor" aria-hidden="true"></div><div class="tour-gate" aria-hidden="true"></div>
+  <div class="tour-hud"><strong>VISITOR LINK ESTABLISHED</strong><br><span id="tourPosition">Deck 01 · Entry threshold</span><br>WASD / arrows to move · E to inspect · Esc to exit</div>
+  <nav class="tour-stations" aria-label="Observatory stations">
+   <button type="button" data-tour="0"><b>01 / DEFINE</b><span>Application-owned vocabulary</span></button>
+   <button type="button" data-tour="1"><b>02 / ADDRESS</b><span>Stable qualified identity</span></button>
+   <button type="button" data-tour="2"><b>03 / PRESERVE</b><span>Unknown remains literal</span></button>
+   <button type="button" data-tour="3"><b>04 / REJECT</b><span>Invalid reference boundary</span></button>
+   <button type="button" data-tour="4"><b>05 / CORRELATE</b><span>Typed event provenance</span></button>
+   <button type="button" data-tour="5"><b>06 / HANDOFF</b><span>Host retains authority</span></button>
+  </nav>
+  <div class="tour-crosshair" aria-hidden="true"></div>
+  <aside class="tour-readout" aria-live="polite"><div class="kicker" id="tourReadoutKicker">FIELD NOTE / 01</div><h2 id="tourReadoutTitle">The application owns meaning.</h2><p id="tourReadoutText">Begin at the threshold. Select a station or move through the observatory and inspect its boundary.</p></aside>
+ </div>
+ <div class="tour-foot"><span>Accessible station buttons remain available; no pointer lock, audio, or motion is required.</span><div class="tour-controls"><button type="button" id="tourPrev">← Previous station</button><button type="button" class="primary" id="tourInteract">Inspect station · E</button><button type="button" id="tourNext">Next station →</button></div></div>
+</section>
+
 <dialog id="evidenceDialog"><button class="control close" id="closeEvidence">Close ✕</button><div class="kicker">Evidence hatch / exact boundaries</div><h2>What this observatory proves—and what it does not.</h2><p>This browser instrument is a pedagogical fixture. It does not execute the .NET package, call a language model, invoke a provider, or authorize a command.</p><p><strong>Exact source:</strong> <a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/__SOURCE_SHA__">__SOURCE_SHA__</a>. The Pages artifact is assembled from this exact revision.</p><p><strong>Portable handoff fixtures:</strong> <a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/blob/development/tests/ProtocolAi.Tests/Fixtures/EventEnvelopeV1/manifest.json">EventEnvelope v1.3.0 · 12 scenarios</a> includes valid typed gate-transition and downstream-notification examples. These are local contract fixtures, not evidence of host delivery or authorization.</p><p><strong>Pages evidence:</strong> this artifact was assembled and uploaded by <a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/__PAGES_RUN_ID__">Pages workflow run __PAGES_RUN_ID__</a>. Build, tests, package audit, clean-consumer verification, and Sith results are available in the <a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/__SOURCE_SHA__/checks">exact-SHA checks</a>. A Pages artifact build is not a deployment.</p><p><strong>Executable playground:</strong> <a href="https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/tree/development/samples/ProtocolAi.Playground">inspect the .NET 10 sample source</a> and run it with the SDK for real library behavior.</p><p><strong>Boundary:</strong> ProtocolAi identifies. GrammarAi structures. The host validates context, authorizes, and decides what may execute.</p></dialog>
 <script>
 
@@ -199,5 +248,30 @@ $('evidence').addEventListener('click',()=>$('evidenceDialog').showModal());$('c
 document.addEventListener('keydown',e=>{if($('evidenceDialog').open)return;if(e.target===candidate)return;if(e.key==='ArrowRight')setStep(step+1);if(e.key==='ArrowLeft')setStep(step-1);if(e.key==='Home')setStep(0);if(e.key==='End')setStep(5)});
 render();
 })();
+
+(()=>{'use strict';
+const tour=document.getElementById('fieldTour'),open=document.getElementById('openFieldTour'),close=document.getElementById('closeFieldTour');
+const notes=[
+['01 / VOCABULARY','The application owns meaning.','Protocol and symbol definitions belong to the application. A model can suggest a candidate; it cannot mint a trusted identity.'],
+['02 / ADDRESS','Known meaning receives a stable address.','A qualified pair—ProtocolId and SymbolId—identifies the application-owned symbol. The number is an address inside a vocabulary, not universal meaning.'],
+['03 / UNKNOWN','Unknown values stay explicit.','An unrecognized non-empty value remains a literal. ProtocolAi does not silently allocate a symbol or mutate the immutable definition.'],
+['04 / VALIDATION','A plausible number is not a valid reference.','Undefined symbols and references scoped to the wrong protocol are rejected. Exact, ordinal matching preserves the host’s chosen vocabulary semantics.'],
+['05 / EVENT EXCHANGE','Events carry typed identity and provenance.','EventEnvelope v1 provides a closed typed contract with message, correlation, causation, idempotency, and provenance claims. The receiving host verifies producer identity and evidence.'],
+['06 / HOST HANDOFF','Structure is not permission.','ProtocolAi identifies. GrammarAi structures. The consuming host owns context, policy, authorization, approval, delivery, and execution.']
+];
+let selected=0,x=0,z=0,yaw=0;
+function render(){const n=notes[selected];document.getElementById('tourReadoutKicker').textContent='FIELD NOTE / '+String(selected+1).padStart(2,'0');document.getElementById('tourReadoutTitle').textContent=n[1];document.getElementById('tourReadoutText').textContent=n[2];document.getElementById('tourPosition').textContent='Deck 01 · '+['Vocabulary Atrium','Address Chamber','Unknown Gallery','Validation Gate','Event Concourse','Host Boundary'][selected];document.querySelectorAll('[data-tour]').forEach((b,i)=>{if(i===selected)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})}
+function select(n){selected=(n+notes.length)%notes.length;render()}
+function enter(){tour.hidden=false;document.querySelector('.shell').inert=true;open.setAttribute('aria-expanded','true');close.focus();render()}
+function leave(){tour.hidden=true;document.querySelector('.shell').inert=false;open.setAttribute('aria-expanded','false');open.focus()}
+open.addEventListener('click',enter);close.addEventListener('click',leave);
+document.querySelectorAll('[data-tour]').forEach(b=>b.addEventListener('click',()=>select(Number(b.dataset.tour))));
+document.getElementById('tourPrev').addEventListener('click',()=>select(selected-1));
+document.getElementById('tourNext').addEventListener('click',()=>select(selected+1));
+document.getElementById('tourInteract').addEventListener('click',()=>select(selected));
+document.addEventListener('keydown',e=>{if(tour.hidden)return;if(e.key==='Escape'){e.preventDefault();leave();return}if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;const step=24;if(e.key.toLowerCase()==='w'||e.key==='ArrowUp')z=Math.max(-120, z-step);else if(e.key.toLowerCase()==='s'||e.key==='ArrowDown')z=Math.min(120,z+step);else if(e.key.toLowerCase()==='a')x=Math.max(-120,x-step);else if(e.key.toLowerCase()==='d')x=Math.min(120,x+step);else if(e.key==='ArrowLeft')yaw=Math.max(-18,yaw-3);else if(e.key==='ArrowRight')yaw=Math.min(18,yaw+3);else if(e.key.toLowerCase()==='e'||e.key==='Enter'){select(selected+1);return}else return;document.getElementById('tourPosition').textContent='Deck 01 · X '+x+' / Z '+z+' · Bearing '+yaw+'°';document.getElementById('tourStage').style.backgroundPosition=(x*.35)+'px '+(z*.2)+'px';});
+render();
+})();
+
 </script>
 </body></html>
