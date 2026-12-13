@@ -1,0 +1,26 @@
+{
+  "schema": "TheSingularityWorkshop.ProtocolAi.EventEnvelope",
+  "schemaVersion": 1,
+  "messageId": "fixture-downstream-notification-001",
+  "correlationId": "fixture-work-001",
+  "causationId": "fixture-gate-transition-001",
+  "producerId": "CiAi.GateEvaluator",
+  "kind": "DownstreamNotification",
+  "occurredAt": "2026-12-12T00:00:01+00:00",
+  "payloadJson": "{\"notificationId\":\"fixture-notification-001\",\"consumerRepository\":\"owner/consumer\",\"awaitId\":\"await-code-red\",\"gateId\":\"CODE-RED\",\"gateVersion\":\"1\",\"state\":\"Satisfied\",\"causalRevision\":8,\"gateTransitionMessageId\":\"fixture-gate-transition-001\",\"reason\":\"Reevaluate local prerequisites against the current candidate.\"}",
+  "causalRevision": 8,
+  "provenance": {
+    "repository": "owner/provider",
+    "candidateRef": "refs/heads/development",
+    "candidateSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "eventSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "testedCheckoutSha": "cccccccccccccccccccccccccccccccccccccccc",
+    "workflowDefinitionRef": "refs/heads/master",
+    "workflowDefinitionSha": "dddddddddddddddddddddddddddddddddddddddd",
+    "workflowRunId": 123,
+    "workflowRunAttempt": 1,
+    "observedJobIdentity": "build-and-test/test",
+    "evidenceReference": "artifacts/evidence.json",
+    "evidenceSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+  }
+}
