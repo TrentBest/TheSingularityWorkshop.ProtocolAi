@@ -125,6 +125,8 @@ jobs:
           grep -q 'Warehouse aisle: floor slab, long walls, overhead rails, six inventory bays' docs/site/index.html
           grep -q 'window.__protocolAiEnter=enter' docs/site/index.html
           grep -q 'class="tour-exit"' docs/site/index.html
+          test "$(grep -o 'id="closeFieldTour"' docs/site/index.html | wc -l)" -eq 1
+          grep -q 'function close(){clear();overlay.hidden=true;if(window.__protocolAiEnter)' docs/site/index.html
           grep -q 'tour-exit' docs/site/index.html
           grep -q 'window.__protocolAiPosition={x,z,yaw,selected}' docs/site/index.html
 
