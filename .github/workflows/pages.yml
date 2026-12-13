@@ -68,13 +68,13 @@ jobs:
           grep -q 'id="openFieldTour"' docs/site/index.html
           grep -q 'id="fieldTour"' docs/site/index.html
           grep -q 'aria-label="Observatory stations"' docs/site/index.html
-          grep -q 'WASD / arrows to move' docs/site/index.html
+          grep -q 'WASD / arrows move aisle' docs/site/index.html
           grep -q "e.key.toLowerCase()==='w'" docs/site/index.html
           grep -q "e.key.toLowerCase()==='e'" docs/site/index.html
           grep -q 'id="tourInteract"' docs/site/index.html
           grep -q 'tabindex="0" aria-label="Spatial observatory visitor environment' docs/site/index.html
           grep -q 'stage.focus()' docs/site/index.html
-          grep -q 'mouse to look' docs/site/index.html
+          grep -q 'mouse look' docs/site/index.html
           grep -q 'stage.addEventListener('\''click'\''' docs/site/index.html
           grep -q 'stage.addEventListener('\''pointermove'\''' docs/site/index.html
           grep -q 'data-near' docs/site/index.html
@@ -120,7 +120,12 @@ jobs:
           grep -q 'gl.enable(gl.DEPTH_TEST)' docs/site/index.html
           grep -q 'function persp(' docs/site/index.html
           grep -q 'requestAnimationFrame(frame)' docs/site/index.html
-          grep -q 'WEBGL · LIVE 3D' docs/site/index.html
+          grep -q 'WEBGL · OBSERVATORY WAREHOUSE / 6 LIVE BAYS' docs/site/index.html
+          grep -q 'OBSERVATORY STORES / BAY 01–06' docs/site/index.html
+          grep -q 'Warehouse aisle: floor slab, long walls, overhead rails, six inventory bays' docs/site/index.html
+          grep -q 'window.__protocolAiEnter=enter' docs/site/index.html
+          grep -q 'class="tour-exit"' docs/site/index.html
+          grep -q 'tour-exit' docs/site/index.html
           grep -q 'window.__protocolAiPosition={x,z,yaw,selected}' docs/site/index.html
 
           grep -q 'Skip / Explore now' docs/site/index.html
