@@ -1,0 +1,27 @@
+{
+  "schema": "TheSingularityWorkshop.ProtocolAi.EventEnvelope",
+  "schemaVersion": 1,
+  "messageId": "fixture-gate-transition-001",
+  "correlationId": "fixture-work-001",
+  "causationId": "fixture-observer-evaluation-001",
+  "producerId": "CiAi.GateEvaluator",
+  "kind": "GateTransition",
+  "occurredAt": "2026-12-12T00:00:00+00:00",
+  "payloadJson": "{\"gateId\":\"CODE-RED\",\"gateVersion\":\"1\",\"state\":\"Satisfied\",\"causalRevision\":8,\"sourceMessageId\":\"fixture-observer-evaluation-001\",\"predicateId\":\"exact-candidate-build-and-test\",\"reason\":\"The exact candidate evidence satisfied the declared prerequisites.\",\"supersedesMessageId\":\"fixture-gate-transition-007\"}",
+  "causalRevision": 8,
+  "supersedesMessageId": "fixture-gate-transition-007",
+  "provenance": {
+    "repository": "owner/provider",
+    "candidateRef": "refs/heads/development",
+    "candidateSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "eventSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "testedCheckoutSha": "cccccccccccccccccccccccccccccccccccccccc",
+    "workflowDefinitionRef": "refs/heads/master",
+    "workflowDefinitionSha": "dddddddddddddddddddddddddddddddddddddddd",
+    "workflowRunId": 123,
+    "workflowRunAttempt": 1,
+    "observedJobIdentity": "build-and-test/test",
+    "evidenceReference": "artifacts/evidence.json",
+    "evidenceSha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+  }
+}
