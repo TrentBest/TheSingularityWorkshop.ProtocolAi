@@ -115,6 +115,13 @@ jobs:
           output.write_text(scripts[0], encoding="utf-8")
           PY
           node --check "$RUNNER_TEMP/protocolai-pages.js"
+          grep -q 'id="protocolaiWebgl"' docs/site/index.html
+          grep -q "getContext('webgl'" docs/site/index.html
+          grep -q 'gl.enable(gl.DEPTH_TEST)' docs/site/index.html
+          grep -q 'function persp(' docs/site/index.html
+          grep -q 'requestAnimationFrame(frame)' docs/site/index.html
+          grep -q 'WEBGL · LIVE 3D' docs/site/index.html
+          grep -q 'window.__protocolAiPosition={x,z,yaw,selected}' docs/site/index.html
 
           grep -q 'Skip / Explore now' docs/site/index.html
           grep -q '__SOURCE_SHA__' docs/site/index.html
