@@ -7,59 +7,65 @@
 
 # Branch Reconciliation Ledger
 
-**Review date:** 2026-11-21 UTC  
-**Canonical branch inventory:** exactly `master` and `development` (both search pages checked; second page empty).  
-**Development audit baseline:** `c3826982afe2bac6b064d70e137c21075586ee1a`.  
-**Master audit baseline:** `657b3980f1f234cfcd71d65f3aff3af213e632b1`.  
-**Compare at audit:** development 508 commits ahead and 26 behind master.  
-**Disposition:** preserve both branches. No branch deletion, merge, reset, cherry-pick, release, deployment, or package publication was performed.
+**Review date:** 2026-12-14 UTC  
+**Audited development head:** [`1aeb6d0a3e87ebe375840b4a233c14f385a53886`](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/1aeb6d0a3e87ebe375840b4a233c14f385a53886)  
+**Live master head:** [`096393ef0aca574c653a152951925debb96acc55`](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/096393ef0aca574c653a152951925debb96acc55)  
+**Branch inventory:** exactly `development` and `master`; no noncanonical branch exists.  
+**Open pull requests:** none.  
+**Compare:** `development` is 723 commits ahead and 48 behind `master` (`master...development`, GitHub compare API, 2026-12-14).  
+**Disposition:** preserve both branches. No merge, reset, force-push, branch deletion, release, Pages deployment, or package publication was performed for this audit.
 
-## Branch inventory and policy
+## Current branch inventory
 
-The permanent Sith target is exactly two branches:
-
-| Branch | Audit baseline | Meaning | Disposition |
+| Branch | Live tip at audit | Meaning | Disposition |
 |---|---|---|---|
-| `development` | `c3826982afe2bac6b064d70e137c21075586ee1a` | Active source and next candidate | Preserve; continue work here |
-| `master` | `657b3980f1f234cfcd71d65f3aff3af213e632b1` | Published-package history / release baseline | Preserve; do not move to current development |
+| `development` | `1aeb6d0a3e87ebe375840b4a233c14f385a53886` | Active implementation, documentation, tests, and next candidate | Preserve; continue work here |
+| `master` | `096393ef0aca574c653a152951925debb96acc55` | Published-package history / release baseline | Preserve; do not move to current development |
 
-These SHAs are the live branch tips verified on 2026-11-21 UTC. The exact branch inventory was fetched from GitHub and contains only these two refs.
+The permanent Sith target remains exactly these two refs. The current inventory was fetched from GitHub's branches endpoint and independently passed the exact-development-head Sith workflow [#49225523447](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49225523447).
 
-The compare endpoint reports the histories are diverged: development is 508 commits ahead and 26 behind master. This divergence is not a cleanup defect. Do not merge, reset, force-push, or rewrite master to make the graph look simpler.
+The histories are intentionally diverged. Do not merge, reset, force-push, or rewrite `master` to make the graph appear simpler. The ahead/behind counts describe Git ancestry, not work quality, package provenance, or a recommendation to reconcile the histories.
 
 ## Published package and source provenance
 
-NuGet lists `TheSingularityWorkshop.ProtocolAi` version `0.1.0-alpha.2` as a published prerelease. The current development project declares `0.1.0-alpha.3`.
+The [NuGet Gallery](https://www.nuget.org/packages/TheSingularityWorkshop.ProtocolAi) currently lists `0.1.0-alpha.2` as the latest published prerelease (last updated 2026-09-29 in the gallery profile). The published package page reports .NET 8 compatibility. Current development targets .NET 10 only; do not infer that the published package and current development have the same target frameworks or API surface.
 
-The repository contains release-named commit [`3a0bcc6f7b6c010d1e9598bd09f17ffd6c4e02de`](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/3a0bcc6f7b6c010d1e9598bd09f17ffd6c4e02de), titled `release: ProtocolAI 0.1.0-alpha.2 with controlled publication`. Both master and development descend from that commit:
-- master is 34 commits beyond it;
-- development is 459 commits beyond it.
+The repository contains release-named commit [`3a0bcc6f7b6c010d1e9598bd09f17ffd6c4e02de`](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/3a0bcc6f7b6c010d1e9598bd09f17ffd6c4e02de), titled `release: ProtocolAI 0.1.0-alpha.2 with controlled publication`. Its presence in branch history is not sufficient proof that the exact published `.nupkg` was built from that SHA. The package's source SHA and artifact digest remain unverified from the evidence inspected for this audit. Recover them from authoritative publication workflow/artifact provenance before making any stronger source-to-package claim.
 
-This proves that the release-named commit is retained in both histories. It does **not** prove that the exact published `.nupkg` was built from that SHA. The package's source SHA and artifact digest must be recovered from authoritative publish workflow/artifact provenance before any branch reconciliation is considered.
+The previous ledger's historical November snapshot is superseded by this audit. Its old branch tips, ancestry counts, and candidate CI runs must not be presented as current facts.
 
-The previous ledger statement “No package was published” was incorrect and is superseded by the NuGet publication evidence. Do not repeat it.
+## Exact-head verification
 
-## Sith and build evidence
+The current audited development head [`1aeb6d0a3e87ebe375840b4a233c14f385a53886`](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/1aeb6d0a3e87ebe375840b4a233c14f385a53886) passed:
 
-The current candidate [`c3826982afe2bac6b064d70e137c21075586ee1a`](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/c3826982afe2bac6b064d70e137c21075586ee1a) passed exact-head [build/test/package workflow #44845893139](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/44845893139) and [Sith policy workflow #44845893149](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/44845893149). The package contains `net8.0` and `net10.0`; 166 tests passed on each target, and the exact packed artifact installed and built in clean consumers for both. The previous candidate `2ea06ef...` was `net10.0`-only and is superseded. The current live inventory is exactly `master` and `development`; do not infer that passing policy means the histories should be reconciled.
+- [Build, test, and package workflow #49225523400](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49225523400): restore, Release build, .NET 10 solution tests with coverage, pack, packaged-documentation checks, API-guide checks, and clean-consumer install/build all succeeded.
+- [Sith policy workflow #49225523447](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49225523447): permanent branch-policy evaluation succeeded.
 
-The live Sith gate independently checks the remote branch inventory and fresh master-hosted evidence. Its evidence is time-bound. Re-run the gate on the exact candidate before any future CiAi release operation; this ledger is not a substitute for live verification.
+The `publish_nuget` job was skipped. A successful pack is a CI artifact, not a publication. NuGet publication remains disabled/owner-controlled and requires explicit authorization for the specific package/version.
 
-The NuGet publication path remains disabled in the ProtocolAi workflow. Future publication is intended to be orchestrated through CiAi when explicitly directed by the owner. A successful build or Sith compliance result is not publication authorization.
+The live Sith gate is time-bound. Re-run it against the exact candidate before any future governed release operation; this ledger is not a substitute for live verification.
 
-## Event interoperability
+## Pages and StoryBuilder coordination
 
-ProtocolAi's typed v1 envelope and payload contracts are implemented and documented in [EVENT_ENVELOPES.md](EVENT_ENVELOPES.md). ProtocolAi does not own producer authentication, evidence verification, durable inbox/outbox storage, delivery, retries, deduplication, replay, authorization, or workflow execution.
+ProtocolAi's specialist destination is the [Identity & Event Observatory](https://trentbest.github.io/TheSingularityWorkshop.ProtocolAi/), a first-person WebGL warehouse teaching six actual contract concerns: Define, Address, Preserve, Reject, Correlate, and Handoff. Its C# exhibits and links are pedagogical/source-linked evidence, not browser-executed .NET, live registry state, event telemetry, or an operational event broker.
 
-The remaining host-side interoperability work is tracked in [Issue #13](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/issues/13) and [CROSS_REPOSITORY_EVENT_CONFORMANCE.md](CROSS_REPOSITORY_EVENT_CONFORMANCE.md). ProtocolAi may provide shared fixtures and contract guidance; implementation and operational proof belong in CommandAi, GrammarAi, CiAi, and the host repositories.
+The latest Pages source recorded by the domain audit is [`e58550944230b6232d9ba511a8dbe7c72611c605`](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/e58550944230b6232d9ba511a8dbe7c72611c605), deployed by [Pages run #49193625686](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49193625686). The subsequent `ProtocolValue` default-state correction and this ledger refresh do not themselves establish a new Pages deployment. No human desktop/mobile visual acceptance is claimed.
+
+StoryBuilder's shared-universe coordination is tracked in [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21). ProtocolAi supplies technical truth and its specialist destination; StoryBuilder owns shared narrative canon/continuity; CiAi owns governed Pages deployment. StoryBuilder's own branch-policy blocker remains separate and must not be bypassed by this repository.
+
+## Event interoperability and ownership
+
+ProtocolAi owns application-defined vocabulary identities and the typed, versioned EventEnvelope v1 contract. It does not own producer authentication, evidence verification, durable inbox/outbox storage, transport delivery/retries, deduplication, replay, authorization, policy, or workflow execution.
+
+The remaining host-side interoperability work is tracked in [ProtocolAi #13](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/issues/13) and [CROSS_REPOSITORY_EVENT_CONFORMANCE.md](CROSS_REPOSITORY_EVENT_CONFORMANCE.md). ProtocolAi may provide shared fixtures and contract guidance; implementation and operational proof belong to the consuming hosts and their domain owners.
 
 ## Owner deletion readiness
 
 - **READY FOR OWNER DELETION:** None.
-- **Preserve:** `TrentBest/TheSingularityWorkshop.ProtocolAi:master` and `TrentBest/TheSingularityWorkshop.ProtocolAi:development`.
-- No noncanonical branches were found in the complete two-page branch inventory.
+- **Preserve:** `TrentBest/TheSingularityWorkshop.ProtocolAi:development` and `TrentBest/TheSingularityWorkshop.ProtocolAi:master`.
+- No noncanonical branches or open pull requests were found in this audit.
 
-No branch deletion is requested or required. This ledger is evidence and recommendation, not authorization to delete branches, merge histories, publish packages, or release.
+No branch deletion is requested or required. This ledger is evidence and recommendation, not authorization to delete branches, merge histories, publish packages, release, or deploy.
 
 ---
 
@@ -78,8 +84,3 @@ No branch deletion is requested or required. This ledger is evidence and recomme
 </p>
 
 <p align="center"><em>The Singularity Workshop — Tools for the curious, the bold, and the systemically inclined.</em><br><strong>Because state shouldn't be a mess.</strong><br><em>And because static boundaries are invitations to cause trouble.</em></p>
-
-
-## Superseding target-framework decision — 2026-11-21
-
-The dual-target package evidence above is retained as historical evidence for the previous candidate. It is superseded for active development by the owner's ecosystem-wide .NET 10 baseline. The active ProtocolAi candidate is being aligned to `net10.0` only. Do not interpret the historical `net8.0` test/package results as validation of the new candidate; record fresh exact-head CI and package evidence after the target change. The published alpha.2 package and the `master` branch remain untouched.
