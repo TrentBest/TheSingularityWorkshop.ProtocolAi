@@ -21,6 +21,12 @@ public sealed class ProtocolValueTests
     }
 
     [Fact]
+    public void ToString_rejects_default_uninitialized_value()
+    {
+        Assert.Throws<InvalidOperationException>(() => default(ProtocolValue).ToString());
+    }
+
+    [Fact]
     public void Payload_rejects_default_uninitialized_value()
     {
         Assert.Throws<ArgumentException>(() =>
