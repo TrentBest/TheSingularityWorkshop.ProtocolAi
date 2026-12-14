@@ -283,7 +283,7 @@ const notes=[
 const world=[[-1.7,-1.4],[1.7,-1.4],[-1.7,-3.5],[1.7,-3.5],[-1.7,-5.6],[1.7,-5.6]];
 let selected=0,x=0,z=0,yaw=0,near=-1,inspected=new Set(),pointerX=0,pointerY=0;const lookButton=$('mouseLookToggle');
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
-function render(){const n=notes[selected];$('tourReadoutKicker').textContent=(inspected.has(selected)?'INSPECTED · ':'FIELD NOTE / ')+String(selected+1).padStart(2,'0');$('tourReadoutTitle').textContent=n[1];$('tourReadoutText').textContent=n[2];$('tourReadoutCode').textContent=n[3];$('tourSourceLink').href='https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/blob/cde8297c195e13ef9c1cdb409f4dd9b00f15a527/'+n[4];$('tourTestLink').href='https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/blob/cde8297c195e13ef9c1cdb409f4dd9b00f15a527/'+n[5];stations.forEach((b,i)=>{if(i===selected)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});}
+function render(){const n=notes[selected];$('tourReadoutKicker').textContent=(inspected.has(selected)?'INSPECTED · ':'FIELD NOTE / ')+String(selected+1).padStart(2,'0');$('tourReadoutTitle').textContent=n[1];$('tourReadoutText').textContent=n[2];$('tourReadoutCode').textContent=n[3];$('tourSourceLink').href='https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/blob/__SOURCE_SHA__/'+n[4];$('tourTestLink').href='https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/blob/__SOURCE_SHA__/'+n[5];stations.forEach((b,i)=>{if(i===selected)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});}
 function select(n){selected=(n+notes.length)%notes.length;render();updateWorld()}
 function inspect(){if(near!==selected&&near!==-1){select(near)}inspected.add(selected);render();$('tourReadoutKicker').textContent='INSPECTED · STATION '+String(selected+1).padStart(2,'0')}
 function updateWorld(){window.__protocolAiPosition={x,z,yaw,selected};
@@ -326,7 +326,7 @@ const v=[],ix=[];for(const f of faces){const b=v.length/6;for(let i=1;i<=4;i++)v
 const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);
 gl.enableVertexAttribArray(L.p);gl.vertexAttribPointer(L.p,3,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(L.n);gl.vertexAttribPointer(L.n,3,gl.FLOAT,false,24,12);
 const g=[];for(let i=-12;i<=12;i++)g.push(-12,.004,i,12,.004,i,i,.004,-12,i,.004,12);const gb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,gb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g),gl.STATIC_DRAW);
-const pts=[[-3.05,1.15,-1.4],[3.05,1.15,-1.4],[-3.05,1.15,-3.5],[3.05,1.15,-3.5],[-3.05,1.15,-5.6],[3.05,1.15,-5.6]];
+const pts=[[-1.7,1.15,-1.4],[1.7,1.15,-1.4],[-1.7,1.15,-3.5],[1.7,1.15,-3.5],[-1.7,1.15,-5.6],[1.7,1.15,-5.6]];
 const ident=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
 function mm(a,b){const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o;}
 function persp(f,a,n,F){const t=1/Math.tan(f/2),o=new Array(16).fill(0);o[0]=t/a;o[5]=t;o[10]=(F+n)/(n-F);o[11]=-1;o[14]=2*F*n/(n-F);return o;}
@@ -357,7 +357,60 @@ for(let side of [-1,1]){
 draw(vp,0,2,-9.1,4,2,.16,[.09,.2,.28,1]);
 for(let i=-3;i<=3;i++){draw(vp,i*1.1,4.05,-4,.035,.035,9,[.12,.3,.42,1]);draw(vp,i*1.1,4.05,-4,.11,.11,.11,[.3,.75,.82,1]);}
 draw(vp,0,1.8,-8.9,1.25,1.7,.08,[.08,.25,.34,1]);draw(vp,0,1.8,-8.78,1.05,1.5,.04,[.1,.44,.52,1]);
-pts.forEach((p,i)=>{const col=i===q.selected?[.18,.88,.92,1]:[.35,.48,.76,1];draw(vp,p[0],.18,p[2],.62,.08,.62,[.09,.2,.3,1]);draw(vp,p[0],.65,p[2],.09,.4,.09,[.16,.42,.55,1]);draw(vp,p[0],1.22,p[2],.34,.34,.34,col,t*.00025+i*.4);draw(vp,p[0],1.82,p[2],.045,.22,.045,[.52,.72,.94,1]);});
+/* Six domain-specific diegetic exhibits: each rack bay has its own physical contract metaphor. */
+pts.forEach((p,i)=>{
+ const x=p[0],z=p[2],active=i===q.selected;
+ const cyan=active?[.18,.88,.92,1]:[.22,.58,.68,1];
+ const violet=[.42,.34,.72,1],amber=[.78,.53,.22,1],red=[.72,.22,.29,1],green=[.2,.62,.43,1];
+ draw(vp,x,.12,z,.62,.12,.62,[.055,.13,.19,1]);
+ draw(vp,x,.27,z,.5,.035,.5,active?[.12,.38,.46,1]:[.09,.22,.3,1]);
+ switch(i){
+  case 0: /* DEFINE · an application-owned vocabulary ledger */
+   draw(vp,x,.63,z,.34,.28,.28,violet);
+   for(let row=0;row<3;row++)draw(vp,x,.48+row*.16,z+.19,.22,.025,.025,cyan);
+   draw(vp,x-.22,.95,z,.08,.12,.25,[.24,.42,.62,1]);
+   draw(vp,x,.95,z,.08,.12,.25,[.24,.42,.62,1]);
+   draw(vp,x+.22,.95,z,.08,.12,.25,[.24,.42,.62,1]);
+   break;
+  case 1: /* ADDRESS · protocol and symbol identity joined by a qualified edge */
+   draw(vp,x-.2,.7,z,.14,.38,.14,violet);
+   draw(vp,x+.2,.7,z,.14,.38,.14,cyan);
+   draw(vp,x,.96,z,.36,.045,.07,[.62,.76,.9,1]);
+   draw(vp,x-.2,1.12,z,.19,.045,.19,[.3,.27,.5,1]);
+   draw(vp,x+.2,1.12,z,.19,.045,.19,[.12,.4,.48,1]);
+   break;
+  case 2: /* PRESERVE · unknown literal held intact, not assigned an identity */
+   draw(vp,x,.72,z,.3,.28,.3,amber);
+   draw(vp,x-.39,.67,z,.045,.42,.045,[.38,.3,.2,1]);
+   draw(vp,x+.39,.67,z,.045,.42,.045,[.38,.3,.2,1]);
+   draw(vp,x,.67,z-.39,.39,.42,.045,[.38,.3,.2,1]);
+   draw(vp,x,.67,z+.39,.39,.42,.045,[.38,.3,.2,1]);
+   draw(vp,x,.72,z,.1,.34,.1,[.95,.76,.39,1]);
+   break;
+  case 3: /* REJECT · invalid references quarantined at the boundary */
+   draw(vp,x,.76,z,.48,.045,.12,red);
+   draw(vp,x,.76,z,.12,.045,.48,red);
+   draw(vp,x-.28,.42,z,.07,.22,.07,[.48,.17,.24,1]);
+   draw(vp,x+.28,.42,z,.07,.22,.07,[.48,.17,.24,1]);
+   break;
+  case 4: /* CORRELATE · causation and idempotency carried across event envelopes */
+   for(let link=0;link<3;link++){
+    const bx=x-.3+link*.3;
+    draw(vp,bx,.73,z,.11,.13,.18,link===1?violet:cyan);
+    if(link<2)draw(vp,bx+.15,.73,z,.09,.025,.035,[.58,.72,.83,1]);
+   }
+   draw(vp,x,.99,z,.38,.035,.045,[.3,.48,.66,1]);
+   break;
+  default: /* HANDOFF · the host authority boundary remains outside the contract */
+   draw(vp,x-.34,.82,z,.07,.62,.09,green);
+   draw(vp,x+.34,.82,z,.07,.62,.09,green);
+   draw(vp,x,1.14,z,.41,.07,.09,green);
+   draw(vp,x,.72,z,.19,.25,.07,[.12,.34,.27,1]);
+   draw(vp,x,.72,z-.13,.08,.08,.045,[.58,.84,.68,1]);
+   break;
+ }
+ draw(vp,x,1.48,z,.045,.16,.045,[.52,.72,.94,1]);
+});
 for(let i=-3;i<=3;i++)draw(vp,i*.9,.006,-4,.008,.008,9,[.12,.3,.42,1]);
 requestAnimationFrame(frame);}
 status.textContent='WEBGL · OBSERVATORY WAREHOUSE / 6 LIVE BAYS';requestAnimationFrame(frame);window.addEventListener('resize',resize);
