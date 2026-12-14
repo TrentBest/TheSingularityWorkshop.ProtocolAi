@@ -131,7 +131,12 @@ jobs:
           grep -q "getContext('webgl'" docs/site/index.html
           grep -q 'gl.enable(gl.DEPTH_TEST)' docs/site/index.html
           grep -q 'function persp(' docs/site/index.html
-          grep -q 'requestAnimationFrame(frame)' docs/site/index.html
+          grep -q 'function scheduleRender()' docs/site/index.html
+          grep -q 'requestAnimationFrame(()=>{pendingFrame=0;render();})' docs/site/index.html
+          grep -q 'pixelBudget=2200000' docs/site/index.html
+          grep -q 'antialias:false' docs/site/index.html
+          grep -q 'window.__protocolAiRender=scheduleRender' docs/site/index.html
+          if grep -q 'requestAnimationFrame(frame)' docs/site/index.html; then echo 'Continuous WebGL frame loop must remain absent' >&2; exit 1; fi
           grep -q 'WEBGL · OBSERVATORY WAREHOUSE / 6 LIVE BAYS' docs/site/index.html
           grep -q 'OBSERVATORY STORES / BAY 01–06' docs/site/index.html
           grep -q 'Warehouse aisle: floor slab, long walls, overhead rails, six inventory bays' docs/site/index.html
