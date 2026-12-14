@@ -416,9 +416,10 @@ FSM_UserIO is already a good demonstration of why this works: it can carry a pro
 1. Keep FSM_UserIO's ProtocolId primitive and dependency-free.
 2. Document the ProtocolAI to FSM_UserIO relationship here.
 3. Treat GrammarAI as the primary structural companion, without forcing a package dependency yet.
-4. Expand the existing AnyApp ProtocolAI + GrammarAI + FSM_UserIO vertical slice with a protocol-known but grammar-unadmitted symbol test, and keep the host authorization boundary explicit.
-5. Revisit FSM_REST, GUI, Experiences, and MicroBundles only when an actual semantic use case appears.
-6. Keep FSM_COS neutral: it carries and composes; it does not become the AI semantics layer.
+4. Maintain AnyApp's existing consumer conformance tests for known/admitted, known-but-unadmitted, unknown, and foreign intents; keep the distinction between structural admission and host authorization explicit.
+5. Keep AnyApp's current integration scoped to vocabulary identity and manifest intent validation. Add EventEnvelope/ProtocolPayloadJson coverage only when a concrete cross-process consumer and event contract exist.
+6. Revisit FSM_REST, GUI, Experiences, and MicroBundles only when an actual semantic use case appears.
+7. Keep FSM_COS neutral: it carries and composes; it does not become the AI semantics layer.
 
 ---
 
