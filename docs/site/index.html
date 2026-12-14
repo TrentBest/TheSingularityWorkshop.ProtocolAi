@@ -421,7 +421,7 @@ window.__protocolAiRender=scheduleRender;
 window.addEventListener('resize',scheduleRender,{passive:true});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleRender();});
 canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();if(pendingFrame)cancelAnimationFrame(pendingFrame);pendingFrame=0;status.textContent='3D PAUSED · RESTORING GRAPHICS CONTEXT';});
-canvas.addEventListener('webglcontextrestored',()=>{status.textContent='WEBGL · GRAPHICS CONTEXT RESTORED';scheduleRender();});
+canvas.addEventListener('webglcontextrestored',()=>{status.textContent='GRAPHICS CONTEXT RESTORED · RELOADING';window.location.reload();});
 scheduleRender();
 })();</script>
 </body></html>
