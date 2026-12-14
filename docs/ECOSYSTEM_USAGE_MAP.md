@@ -30,7 +30,7 @@ For the domain questions and ordered remaining work, see [Domain Audit and Roadm
 
 **Source path:** [WorkshopSemanticExchange.cs](https://github.com/TrentBest/AnyApp/blob/development/WorkshopSemanticExchange.cs)  
 **Package reference:** [AnyApp.csproj](https://github.com/TrentBest/AnyApp/blob/development/AnyApp.csproj)  
-**Test coverage:** [AnyAppRuntimeTests.cs](https://github.com/TrentBest/AnyApp/blob/development/tests/TheSingularityWorkshop.AnyApp.Tests/AnyAppRuntimeTests.cs) includes assertions around resolved protocol/symbol IDs and manifest-carried SemanticIntent.  
+**Test coverage:** [AnyAppRuntimeTests.cs](https://github.com/TrentBest/AnyApp/blob/development/tests/TheSingularityWorkshop.AnyApp.Tests/AnyAppRuntimeTests.cs) exercises `SemanticExchange_ResolvesIntentThroughProtocolAndGrammar`, `SemanticExchange_ResolvesProtocolKnownSymbolThatGrammarDoesNotAdmit`, `SemanticExchange_IsAllowedReturnsFalseForUnknownOrForeignIntents`, `SemanticExchange_ResolveRejectsUnknownOrForeignIntents`, and manifest rejection/admission plus JSON round-trip. These prove qualified `(ProtocolId, SymbolId)` resolution, the distinction between vocabulary existence and grammar admission, and fail-closed handling of unknown/foreign values.  
 **Host overview:** [AnyApp README — Semantic intent exchange](https://github.com/TrentBest/AnyApp#semantic-intent-exchange)
 
 The host defines its own protocol and symbols; GrammarAi defines which symbol references are admitted; FSM_UserIO carries the resulting intent. The foundation packages do not need to depend on the host or on each other.
@@ -49,6 +49,8 @@ public static SemanticIntent OpenForgeIntent { get; } =
 **Why ProtocolAi belongs here:** open.forge is a host-owned concept with an explicit, stable identity. ProtocolAi defines that vocabulary; it does not decide whether the user is allowed to open Forge or execute the transition.
 
 **Boundary reminder:** IsAllowed in this host sample means structurally admitted by its GrammarAi rules. It is not user authorization.
+
+**Event-envelope scope:** AnyApp currently consumes ProtocolAi vocabulary identity at its manifest/intent boundary; source inspection found no `EventEnvelope` or `ProtocolPayloadJson` consumer. Do not describe AnyApp as an event-envelope integration until a real cross-process event contract is introduced and tested.
 
 ### 2. GrammarAi — implemented protocol-reference integration
 
