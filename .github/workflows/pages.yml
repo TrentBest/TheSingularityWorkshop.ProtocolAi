@@ -135,6 +135,14 @@ jobs:
           grep -q 'WEBGL · OBSERVATORY WAREHOUSE / 6 LIVE BAYS' docs/site/index.html
           grep -q 'OBSERVATORY STORES / BAY 01–06' docs/site/index.html
           grep -q 'Warehouse aisle: floor slab, long walls, overhead rails, six inventory bays' docs/site/index.html
+          grep -q 'Six domain-specific diegetic exhibits' docs/site/index.html
+          grep -q 'DEFINE · an application-owned vocabulary ledger' docs/site/index.html
+          grep -q 'ADDRESS · protocol and symbol identity joined by a qualified edge' docs/site/index.html
+          grep -q 'PRESERVE · unknown literal held intact' docs/site/index.html
+          grep -q 'REJECT · invalid references quarantined' docs/site/index.html
+          grep -q 'CORRELATE · causation and idempotency' docs/site/index.html
+          grep -q 'HANDOFF · the host authority boundary' docs/site/index.html
+          grep -q "blob/__SOURCE_SHA__/" docs/site/index.html
           grep -q 'window.__protocolAiEnter=enter' docs/site/index.html
           grep -q 'class="tour-exit"' docs/site/index.html
           test "$(grep -o 'id="closeFieldTour"' docs/site/index.html | wc -l)" -eq 1
