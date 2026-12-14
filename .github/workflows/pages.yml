@@ -84,6 +84,10 @@ jobs:
           grep -q 'mouse look' docs/site/index.html
           grep -q 'stage.addEventListener('\''click'\''' docs/site/index.html
           grep -q 'stage.addEventListener('\''pointermove'\''' docs/site/index.html
+          grep -q 'function scheduleWorldUpdate()' docs/site/index.html
+          grep -q 'worldFrame=requestAnimationFrame' docs/site/index.html
+          grep -q 'scheduleWorldUpdate()' docs/site/index.html
+          if grep -q 'pointerX=\|pointerY=' docs/site/index.html; then echo 'Unused raw pointer tracking must remain absent' >&2; exit 1; fi
           grep -q 'id="mouseLookToggle"' docs/site/index.html
           grep -q 'stage.requestPointerLock()' docs/site/index.html
           grep -q 'document.addEventListener('\''pointerlockchange'\''' docs/site/index.html
