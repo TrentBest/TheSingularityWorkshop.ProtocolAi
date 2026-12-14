@@ -13,6 +13,24 @@
 
 This is an evidence-based decision record, not a mandate to add a package reference to every repository. Each repository remains the owner of its domain semantics and implementation.
 
+
+## Current source-evidence refresh — 2026-12-14
+
+The following snapshot is tied to inspected development sources, not inferred from package names or repository descriptions.
+
+### AnyApp — verified vocabulary identity integration
+
+- Inspected AnyApp development head: [\`482ba8f689363fb1a592778a8e8b90463309254f\`](https://github.com/TrentBest/AnyApp/commit/482ba8f689363fb1a592778a8e8b90463309254f).
+- [\`WorkshopSemanticExchange.cs\`](https://github.com/TrentBest/AnyApp/blob/482ba8f689363fb1a592778a8e8b90463309254f/WorkshopSemanticExchange.cs) imports ProtocolAi and defines the host-owned `WorkshopExperienceIntents` vocabulary with stable protocol/symbol IDs, resolves `SemanticIntent` values, and explicitly rejects foreign protocol identities. It also distinguishes grammar admission from authorization.
+- [\`AnyApp.csproj\`](https://github.com/TrentBest/AnyApp/blob/482ba8f689363fb1a592778a8e8b90463309254f/AnyApp.csproj) pins package mode to ProtocolAi `0.1.0-alpha.2` and switches to a sibling ProtocolAi `ProjectReference` in repository-source mode. ProtocolAi development currently builds `0.1.0-alpha.3`; that candidate is not evidence of an alpha.3 publication. Keep the package/source distinction explicit until an owner-authorized release changes the package pin.
+- The inspected AnyApp test tree did not expose a dedicated `WorkshopSemanticExchange` test file. Treat the implementation as source-verified integration, but keep focused positive/negative resolver and grammar-admission tests as a consumer-side proof gap rather than claiming end-to-end conformance.
+
+### Event-envelope interoperability — still an open host obligation
+
+- ProtocolAi's local fixture manifest remains revision `1.3.0` with 12 scenarios, and its own .NET suite verifies local envelope/payload behavior.
+- The [Cross-Repository Event Conformance Plan](CROSS_REPOSITORY_EVENT_CONFORMANCE.md) remains an integration plan. It explicitly requires each host to report its own exact commit, CI run, fixture revision, scenario IDs, and host-owned pass/fail evidence.
+- No current ProtocolAi evidence ledger entry closes the CiAi, GrammarAi, CommandAi, or FSM_Execution host-side event-delivery/conformance matrix. Do not convert source-pinned vocabulary use, a shared fixture file, or successful ProtocolAi unit tests into a claim of durable delivery, deduplication, replay, producer authentication, authorization, or execution.
+
 ## The adoption rule
 
 Use ProtocolAi when stable, application-owned meaning must cross a repository, process, host, or durable message boundary.
