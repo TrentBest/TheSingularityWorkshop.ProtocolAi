@@ -38,5 +38,8 @@ public readonly record struct ProtocolValue
     }
 
     /// <summary>Returns the symbol identity or literal value in a compact diagnostic representation.</summary>
-    public override string ToString() => IsReference ? $"[{SymbolId}]" : Literal!;
+    /// <exception cref="InvalidOperationException">The value is the default, uninitialized struct value.</exception>
+    public override string ToString() => IsReference
+        ? $"[{SymbolId}]"
+        : Literal ?? throw new InvalidOperationException("An uninitialized protocol value has no textual representation.");
 }
