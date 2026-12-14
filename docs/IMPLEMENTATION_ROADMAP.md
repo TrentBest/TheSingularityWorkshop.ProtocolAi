@@ -38,7 +38,7 @@ Provider SDKs and model calls; prompt orchestration; grammar composition; comman
 
 ### Evidence still required
 
-1. Consumer-side positive and negative tests for AnyApp's `WorkshopSemanticExchange` integration (source use is verified; a dedicated focused test was not found in the inspected AnyApp tree).
+1. [x] Consumer-side positive and negative tests for AnyApp's `WorkshopSemanticExchange` integration are present in `AnyAppRuntimeTests.cs`: known symbol resolution, known-but-unadmitted symbol, unknown/foreign intents, manifest admission/rejection, and JSON round-trip. This closes the vocabulary/grammar consumer-test gap, not host-side event-envelope conformance.
 2. Version-pinned host conformance evidence for event-envelope consumption in CiAi, GrammarAi, CommandAi, and the actual FSM_Execution/host boundary. ProtocolAi's local fixture tests do not prove delivery, deduplication, replay, causal ordering, producer trust, authorization, or execution.
 3. Human desktop/mobile browser acceptance of the live warehouse: visual composition, lighting, camera/movement, station targeting, responsive behavior, keyboard and screen-reader usability. Automated syntax/static checks are not visual acceptance.
 4. A deliberate release review of public API compatibility, package version, published-feed state, and owner-controlled release authorization. A passing pack/consumer workflow does not authorize NuGet publication.
