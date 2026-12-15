@@ -41,6 +41,8 @@ ProtocolAi should publish source-controlled, deterministic JSON fixtures (or equ
 
 Fixtures must be version-pinned, deterministic, and safe to reuse across repositories. Each host records the ProtocolAi contract version and fixture-set revision it tested.
 
+**Current shared fixture pack:** revision `1.4.0`, 17 manifest scenarios. It now includes valid portable typed examples for all nine v1 event kinds (the three command outcome kinds are separate fixtures), alongside malformed-envelope, malformed-payload, metadata, and schema-version rejection cases. The test suite verifies each newly added valid fixture against its exact typed payload contract. The pack proves ProtocolAi parsing and kind/payload pairing only; it does not prove producer trust, evidence authenticity, delivery, deduplication, replay, or host authorization.
+
 ## Host integration matrix
 
 | Host | Producer/consumer path | Required proof | Owning responsibility |

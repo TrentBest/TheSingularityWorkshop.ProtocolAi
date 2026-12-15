@@ -111,8 +111,8 @@ public sealed class PortableEventEnvelopeFixtureTests
         Assert.Equal("1.3.0", root.GetProperty("revision").GetString());
 
         var scenarios = root.GetProperty("scenarios").EnumerateArray().ToArray();
-        Assert.Equal(12, scenarios.Length);
-        Assert.Equal(12, scenarios.Select(x => x.GetProperty("id").GetString()).Distinct().Count());
+        Assert.Equal(17, scenarios.Length);
+        Assert.Equal(17, scenarios.Select(x => x.GetProperty("id").GetString()).Distinct().Count());
         foreach (var scenario in scenarios)
             Assert.True(File.Exists(Fixture(scenario.GetProperty("file").GetString()!)));
     }
