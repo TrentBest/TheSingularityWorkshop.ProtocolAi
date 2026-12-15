@@ -7,7 +7,7 @@
 
 # Cross-Repository Event Conformance Plan
 
-**Status:** Integration plan; host-side interoperability evidence is still outstanding.  
+**Status:** Integration plan; a partial CiAi producer-side typed-envelope exercise exists, while exact-pinned consumer and host-side interoperability evidence remain outstanding.  
 **Protocol baseline:** ProtocolAi event envelope schema v1 and typed payload contracts.
 
 ## Purpose and ownership
@@ -129,10 +129,19 @@ The fixture set is a portable baseline, not the complete negative/edge-case inve
 
 For the operational-vocabulary decision and the explicit handler/execution boundary, see [Operational Vocabulary and Execution Boundary](OPERATIONAL_VOCABULARY_AND_EXECUTION_BOUNDARY.md).
 
+## Current consumer evidence — 2026-12-15
+
+CiAi has a bounded producer-side exercise at inspected development head `2804f39596fd3a937ef5c0be040c073e714c6809`. Its `GitHubActionsProtocolSourceEventMapper` maps one selected GitHub Actions run attempt/job observation to a typed ProtocolAi source-event envelope with candidate provenance. Cog Ecosystem Integration [#1165](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/actions/runs/49211092758) passed round-trip/provenance checks, including negative cases for a mismatched tested-checkout SHA and a missing evidence digest.
+
+**Exact-pin limitation:** the CiAi integration contract-test project compiles against a separate sibling ProtocolAi checkout fetched from mutable `development`, while the main project and workflow verify the `external/ProtocolAi` gitlink at `13e86c23c8eab6a33f3f124342b54598748e8756`. The passing mapper exercise therefore does not yet prove compilation/conformance against that exact verified submodule pin. See [CiAi issue #59](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/59) for the pin-reconciliation handoff.
+
+This is producer-side contract evidence only. It does not establish producer authentication, independent retrieval or verification of evidence bytes, durable delivery, deduplication, replay, causal ordering, host authorization, or execution. GrammarAi, CommandAi, and the FSM_Execution/host consumer boundary still need their own exact-revision evidence.
+
 ## Current acceptance state
 
 - ProtocolAi v1 schema, typed payload contracts, and local validation/conformance tests: implemented and documented.
-- Real CommandAi/GrammarAi/CiAi interoperability: not yet evidenced.
+- CiAi producer-side typed source-event mapping: partially exercised by Cog Ecosystem Integration #1165, but not exact-pinned to its verified ProtocolAi submodule; this is not end-to-end host interoperability.
+- GrammarAi, CommandAi, and FSM_Execution/host consumer interoperability: not yet evidenced.
 - Host durable inbox/outbox, deduplication, replay, causal-gap buffering, and delivery guarantees: specified by ProtocolAi, but implementation evidence must come from the owning hosts.
 - No release or package publication is implied or authorized.
 
