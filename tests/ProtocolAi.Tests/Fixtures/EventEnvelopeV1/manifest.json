@@ -1,7 +1,7 @@
 {
   "fixtureSet": "TheSingularityWorkshop.ProtocolAi.EventEnvelope",
   "schemaVersion": 1,
-  "revision": "1.3.0",
+  "revision": "1.4.0",
   "scenarios": [
     {
       "id": "envelope.source-event.valid",
@@ -61,6 +61,31 @@
     {
       "id": "envelope.downstream-notification.valid",
       "file": "valid-downstream-notification.json",
+      "expect": "accept-envelope-and-typed-payload"
+    },
+    {
+      "id": "envelope.observer.registration.request",
+      "file": "valid-observer-registration-request.json",
+      "expect": "accept-envelope-and-typed-payload"
+    },
+    {
+      "id": "envelope.observer.registration.acknowledgement",
+      "file": "valid-observer-registration-acknowledgement.json",
+      "expect": "accept-envelope-and-typed-payload"
+    },
+    {
+      "id": "envelope.observer.evaluation",
+      "file": "valid-observer-evaluation.json",
+      "expect": "accept-envelope-and-typed-payload"
+    },
+    {
+      "id": "envelope.command.accepted",
+      "file": "valid-command-accepted.json",
+      "expect": "accept-envelope-and-typed-payload"
+    },
+    {
+      "id": "envelope.command.rejected",
+      "file": "valid-command-rejected.json",
       "expect": "accept-envelope-and-typed-payload"
     }
   ]

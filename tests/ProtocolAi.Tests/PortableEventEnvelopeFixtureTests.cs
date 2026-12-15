@@ -160,4 +160,44 @@ public sealed class PortableEventEnvelopeFixtureTests
         Assert.Equal(gateEnvelope.MessageId, payload.GateTransitionMessageId);
     }
 
+
+    [Theory]
+    [InlineData("valid-observer-registration-request.json", ProtocolEventKind.ObserverRegistrationRequested)]
+    [InlineData("valid-observer-registration-acknowledgement.json", ProtocolEventKind.ObserverRegistrationAcknowledged)]
+    [InlineData("valid-observer-evaluation.json", ProtocolEventKind.ObserverEvaluation)]
+    [InlineData("valid-command-accepted.json", ProtocolEventKind.CommandAccepted)]
+    [InlineData("valid-command-rejected.json", ProtocolEventKind.CommandRejected)]
+    public void Portable_valid_fixture_for_each_remaining_event_kind_is_typed(
+        string fileName, ProtocolEventKind expectedKind)
+    {
+        var envelope = ProtocolEventEnvelopeJson.Deserialize(File.ReadAllText(Fixture(fileName)));
+
+        Assert.Equal(expectedKind, envelope.Kind);
+        switch (expectedKind)
+        {
+            case ProtocolEventKind.ObserverRegistrationRequested:
+                Assert.Equal("observer-001",
+                    ProtocolTypedEventEnvelope.DeserializePayload<ProtocolObserverRegistrationRequest>(envelope).ObserverId);
+                break;
+            case ProtocolEventKind.ObserverRegistrationAcknowledged:
+                Assert.Equal(ProtocolObserverRegistrationStatus.Accepted,
+                    ProtocolTypedEventEnvelope.DeserializePayload<ProtocolObserverRegistrationAcknowledgement>(envelope).Status);
+                break;
+            case ProtocolEventKind.ObserverEvaluation:
+                Assert.Equal(ProtocolEvaluationState.True,
+                    ProtocolTypedEventEnvelope.DeserializePayload<ProtocolObserverEvaluation>(envelope).State);
+                break;
+            case ProtocolEventKind.CommandAccepted:
+                Assert.Equal(ProtocolCommandOutcomeKind.Accepted,
+                    ProtocolTypedEventEnvelope.DeserializePayload<ProtocolCommandOutcome>(envelope).Outcome);
+                break;
+            case ProtocolEventKind.CommandRejected:
+                Assert.Equal(ProtocolCommandOutcomeKind.Rejected,
+                    ProtocolTypedEventEnvelope.DeserializePayload<ProtocolCommandOutcome>(envelope).Outcome);
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(expectedKind), expectedKind, null);
+        }
+    }
+
 }

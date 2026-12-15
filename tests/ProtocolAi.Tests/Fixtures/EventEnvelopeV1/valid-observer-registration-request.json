@@ -1,0 +1,10 @@
+{
+  "schema": "TheSingularityWorkshop.ProtocolAi.EventEnvelope",
+  "schemaVersion": 1,
+  "messageId": "fixture-registration-request-001",
+  "correlationId": "fixture-work-001",
+  "producerId": "ProtocolAi.Conformance",
+  "kind": "ObserverRegistrationRequested",
+  "occurredAt": "2026-12-14T00:00:00+00:00",
+  "payloadJson": "{\"observerId\":\"observer-001\",\"scope\":\"repository:owner/repository:development\",\"protocolVersion\":\"1.0\",\"requestedLifecycle\":\"Active\"}"
+}

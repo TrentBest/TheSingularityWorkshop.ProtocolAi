@@ -1,0 +1,11 @@
+{
+  "schema": "TheSingularityWorkshop.ProtocolAi.EventEnvelope",
+  "schemaVersion": 1,
+  "messageId": "fixture-command-accepted-001",
+  "correlationId": "fixture-work-001",
+  "producerId": "ProtocolAi.Conformance",
+  "kind": "CommandAccepted",
+  "occurredAt": "2026-12-14T00:00:00+00:00",
+  "idempotencyKey": "fixture-idempotency-accepted-001",
+  "payloadJson": "{\"outcome\":\"Accepted\",\"proposalId\":\"proposal-001\",\"commandId\":\"command-001\"}"
+}
