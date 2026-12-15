@@ -27,7 +27,7 @@ The following snapshot is tied to inspected development sources, not inferred fr
 
 ### Event-envelope interoperability — still an open host obligation
 
-- ProtocolAi's local fixture manifest remains revision `1.3.0` with 12 scenarios, and its own .NET suite verifies local envelope/payload behavior.
+- ProtocolAi's current development fixture manifest is revision `1.4.0` with 17 scenarios, including valid typed examples for all nine v1 event kinds. Exact-head build/test/package workflow [#799](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49442595255) and Sith Policy [#452](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49442595227) passed at `8945514e2290923afb438383c1f452c3320a0984`; NuGet publication was skipped. The deployed Pages readout remains 1.3.0 / 12 until a separately authorized site refresh. This is still ProtocolAi-local contract evidence, not host interoperability proof.
 - The [Cross-Repository Event Conformance Plan](CROSS_REPOSITORY_EVENT_CONFORMANCE.md) remains an integration plan. It explicitly requires each host to report its own exact commit, CI run, fixture revision, scenario IDs, and host-owned pass/fail evidence.
 - No current ProtocolAi evidence ledger entry closes the CiAi, GrammarAi, CommandAi, or FSM_Execution host-side event-delivery/conformance matrix. Do not convert source-pinned vocabulary use, a shared fixture file, or successful ProtocolAi unit tests into a claim of durable delivery, deduplication, replay, producer authentication, authorization, or execution.
 
