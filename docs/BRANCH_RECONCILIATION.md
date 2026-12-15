@@ -7,22 +7,23 @@
 
 # Branch Reconciliation Ledger
 
-**Review date:** 2026-12-14 UTC  
-**Audited development head:** [`b4f4f592cbe447cec07305a2c001bb7ddb413bf1`](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/b4f4f592cbe447cec07305a2c001bb7ddb413bf1)  
-**Live master head:** [`096393ef0aca574c653a152951925debb96acc55`](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/096393ef0aca574c653a152951925debb96acc55)  
+**Review date:** 2026-12-15 UTC  
+**Audited development head:** [`f5a9cb053dec62c98bb79e0524bee54cc464a00f`](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/f5a9cb053dec62c98bb79e0524bee54cc464a00f)  
+**Live master head:** [`5fde0b16608adc2a8b0eb7a9de7c10ab32a60c0a`](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/5fde0b16608adc2a8b0eb7a9de7c10ab32a60c0a)  
 **Branch inventory:** exactly `development` and `master`; no noncanonical branch exists.  
 **Open pull requests:** none.  
-**Compare:** `development` is 726 commits ahead and 48 behind `master` (`master...development`, GitHub compare API, 2026-12-14; refreshed after the audit/documentation commits).  
-**Disposition:** preserve both branches. No merge, reset, force-push, branch deletion, release, Pages deployment, or package publication was performed for this audit.
+**Compare:** `development` is 754 commits ahead and 49 behind `master` (`master...development`, live GitHub compare API, 2026-12-15).  
+**Exact-head checks:** build/test/package [#819](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49478962117) is queued and Sith [#472](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49478962153) is pending; neither is yet a pass. The immediately preceding head `279431f` passed #817 and #470.  
+**Disposition:** preserve both branches. The histories are intentionally diverged; no merge, reset, force-push, branch deletion, release, or NuGet publication is authorized by this audit. Pages candidate verification #59 passed and its governed deployment job is queued; see the Pages section below.
 
 ## Current branch inventory
 
 | Branch | Live tip at audit | Meaning | Disposition |
 |---|---|---|---|
-| `development` | `b4f4f592cbe447cec07305a2c001bb7ddb413bf1` | Active implementation, documentation, tests, and next candidate | Preserve; continue work here |
-| `master` | `096393ef0aca574c653a152951925debb96acc55` | Published-package history / release baseline | Preserve; do not move to current development |
+| `development` | `f5a9cb053dec62c98bb79e0524bee54cc464a00f` | Active implementation, documentation, tests, and next candidate | Preserve; continue work here |
+| `master` | `5fde0b16608adc2a8b0eb7a9de7c10ab32a60c0a` | Published-package history / release baseline | Preserve; do not move to current development |
 
-The permanent Sith target remains exactly these two refs. The current inventory was fetched from GitHub's branches endpoint. The last completed exact-head Sith check is [#49226944887](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49226944887) on `c3fdc6a`; the current audit-only tip `b4f4f59` has new exact-head checks queued and is not yet claimed verified.
+The permanent Sith target remains exactly these two refs. The current inventory was fetched from GitHub's branches endpoint. The immediately preceding development head `279431f` passed exact-head build/test/package [#49472041370](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49472041370) and Sith [#49472041363](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49472041363). The current documentation-only tip `f5a9cb0` has exact-head build/test/package [#49478962117](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49478962117) queued and Sith [#49478962153](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49478962153) pending; do not claim those checks passed until completed.
 
 The histories are intentionally diverged. Do not merge, reset, force-push, or rewrite `master` to make the graph appear simpler. The ahead/behind counts describe Git ancestry, not work quality, package provenance, or a recommendation to reconcile the histories.
 
@@ -41,7 +42,7 @@ The latest fully verified development/documentation head before the current audi
 - [Build, test, and package workflow #49226944931](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49226944931): restore, Release build, .NET 10 solution tests with coverage, Codecov upload, pack, packaged-documentation checks, API-guide checks, and clean-consumer install/build all succeeded.
 - [Sith policy workflow #49226944887](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49226944887): permanent branch-policy evaluation succeeded.
 
-The follow-up documentation-only commit [`b4f4f592cbe447cec07305a2c001bb7ddb413bf1`](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/b4f4f592cbe447cec07305a2c001bb7ddb413bf1) refreshes the branch compare and audit status; its exact-head build/test/package and Sith checks are queued, so it is not yet certified.
+The follow-up documentation commits refresh the current audit and implementation evidence. The latest exact-head checks are tracked above and remain pending until GitHub reports completion.
 
 The `publish_nuget` job was skipped. A successful pack is a CI artifact, not a publication. NuGet publication remains disabled/owner-controlled and requires explicit authorization for the specific package/version.
 
@@ -51,7 +52,7 @@ The live Sith gate is time-bound. Re-run it against the exact candidate before a
 
 ProtocolAi's specialist destination is the [Identity & Event Observatory](https://trentbest.github.io/TheSingularityWorkshop.ProtocolAi/), a first-person WebGL warehouse teaching six actual contract concerns: Define, Address, Preserve, Reject, Correlate, and Handoff. Its C# exhibits and links are pedagogical/source-linked evidence, not browser-executed .NET, live registry state, event telemetry, or an operational event broker.
 
-The latest Pages source recorded by the domain audit is [`e58550944230b6232d9ba511a8dbe7c72611c605`](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/e58550944230b6232d9ba511a8dbe7c72611c605), deployed by [Pages run #49193625686](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49193625686). The subsequent `ProtocolValue` default-state correction and this ledger refresh do not themselves establish a new Pages deployment. No human desktop/mobile visual acceptance is claimed.
+The last confirmed public Pages deployment is source [`e58550944230b6232d9ba511a8dbe7c72611c605`](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/e58550944230b6232d9ba511a8dbe7c72611c605), deployed by [Pages run #49193625686](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49193625686). The next site candidate [`6848c9e12d20552ea8ba4eaedac4a68c0b7d2eee`](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/6848c9e12d20552ea8ba4eaedac4a68c0b7d2eee) passed Pages verification [#59](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49470464245), including .NET build/tests, static domain/scene assertions, inline JavaScript syntax, exact-source provenance stamping, and artifact upload. Artifact [16850825328](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49470464245/artifacts/16850825328), 18,367 bytes, SHA-256 `ea4d295e4e589802f329e23b46fd4efa4be5a4808b31110dbdfc5ec449ceb1bd`. Its governed deployment job is queued, not complete; the live site remains on the prior deployment until that job succeeds. No human desktop/mobile visual acceptance is claimed.
 
 StoryBuilder's shared-universe coordination is tracked in [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21). ProtocolAi supplies technical truth and its specialist destination; StoryBuilder owns shared narrative canon/continuity; CiAi owns governed Pages deployment. StoryBuilder's own branch-policy blocker remains separate and must not be bypassed by this repository.
 
