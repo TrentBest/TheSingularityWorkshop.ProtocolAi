@@ -14,7 +14,7 @@
 This is an evidence-based decision record, not a mandate to add a package reference to every repository. Each repository remains the owner of its domain semantics and implementation.
 
 
-## Current source-evidence refresh — 2026-12-14
+## Current source-evidence refresh — 2026-12-15
 
 The following snapshot is tied to inspected development sources, not inferred from package names or repository descriptions.
 
@@ -74,14 +74,16 @@ Do not add ProtocolAi merely because a repository uses integers, enums, JSON, ev
 
 **Required proof:** keep tests separating protocol resolution, grammar admission, host authorization, and execution. A successful `IsAllowed` result is a structural grammar result, not user permission.
 
-### CiAi — source-pinned semantic-stack integration and event-contract consumer
+### CiAi — source-pinned ProtocolAi vocabulary integration; event-envelope conformance outstanding
 
-**Status: source-pinned**
+**Status: vocabulary integration implemented and source-pinned; ProtocolAi EventEnvelope host integration not evidenced**
 
-**Evidence**
-- The CiAi README records immutable ProtocolAi source pin `13e86c23c8eab6a33f3f124342b54598748e8756` alongside a GrammarAi source pin.
-- The same README assigns ProtocolAi stable category/member identity primitives, GrammarAi typed workflow/evidence graph structure, and CiAi the CI vocabulary and workflow semantics.
-- ProtocolAi [Issue #13](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/issues/13) tracks real host-side event conformance and replay/delivery proof.
+**Evidence — inspected CiAi `development` head `2804f39596fd3a937ef5c0be040c073e714c6809` (2026-12-15)**
+- CiAi's `external/ProtocolAi` Git submodule is pinned to `13e86c23c8eab6a33f3f124342b54598748e8756`; `src/TheSingularityWorkshop.CiAi.csproj` has a direct project reference to that source checkout.
+- `CiWorkflowProtocolCatalog` defines nine CiAi-owned semantic categories with qualified protocol/member identities. `CiWorkflowSemanticStackContractTests` exercises category identity, colliding local member IDs, known references versus unknown literals, GrammarAi terminal resolution, and rejection of foreign/unknown references.
+- CiAi's `docs/CI_SEMANTIC_STACK.md` describes this as an initial semantic-stack slice and explicitly says complete recipe-instance translation, serialized recipe validation, and CI-specific CommandAi proposal construction remain subsequent work.
+- The open CiAi [#59](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/59) describes the earlier absence of GrammarAi wiring; its original audit statement is superseded by the inspected current source. The current source proves vocabulary/grammar composition, not completion of the broader issue's full workflow-modeling acceptance criteria.
+- This source inspection does **not** show CiAi consuming ProtocolAi's typed EventEnvelope v1 contracts for its event/evidence host path. ProtocolAi [Issue #13](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/issues/13) therefore remains open for real host-side event conformance and replay/delivery proof.
 - CiAi [#56](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/56) remains the priority self-development vertical slice; [#58](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/58) is supporting semantic-stack composition.
 
 **How to use the boundary**
