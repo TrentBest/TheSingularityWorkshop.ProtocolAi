@@ -124,6 +124,8 @@ Do not add ProtocolAi merely because a repository uses integers, enums, JSON, ev
 
 **Do not:** add ProtocolAi as a dependency just to encode a local proposal; claim durable idempotency from an idempotency field; authorize or execute a command from envelope validity.
 
+**Current outcome-correlation audit (2026-12-15):** The live CommandAi/ProtocolAi source comparison has found an unresolved wire-identity decision. ProtocolAi outcomes require `proposalId`; Accepted and Completed require `commandId`, while Rejected currently permits it to be absent. CommandAi enriched instructions use a non-empty GUID command identity, but `CommandProposal` has no proposal-level identity; ProtocolAi's portable examples currently use string-shaped command IDs. Do not silently coerce IDs or alter either model. CommandAi must decide command-vs-proposal rejection scope and multi-command correlation (including whether proposal identity is host-assigned); then ProtocolAi can align its portable payload/fixtures to that agreed contract. See [CommandAi #1](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/issues/1) and [ProtocolAi #13](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/issues/13). This remains a consumer conformance gap, not a reason to add a ProtocolAi runtime dependency or host behavior.
+
 ### HeadlessAi — optional semantic bridge, never a core dependency
 
 **Status: planned optional bridge**
