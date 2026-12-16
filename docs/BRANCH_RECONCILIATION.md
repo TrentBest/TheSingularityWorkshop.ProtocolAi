@@ -1,32 +1,31 @@
 <!-- The Singularity Workshop moniker -->
 <p align="center">
   <a href="https://github.com/TrentBest">
-    <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated moniker" width="720" />
+    <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop animated workshop moniker" width="720" />
   </a>
 </p>
 
 # Branch Reconciliation Ledger
 
-**Review date:** 2026-12-15 UTC  
-**Audited development head:** [`dd5e95845735a4dc65cc9e355c1edbfef2e53180`](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/dd5e95845735a4dc65cc9e355c1edbfef2e53180)  
-**Live master head:** [`5fde0b16608adc2a8b0eb7a9de7c10ab32a60c0a`](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/5fde0b16608adc2a8b0eb7a9de7c10ab32a60c0a)  
+**Review date:** 2026-12-16 UTC  
+**Audited development head:** [`7b6e38af6ef4d2ec72a07f98b715980017ca2761`](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/7b6e38af6ef4d2ec72a07f98b715980017ca2761)  
+**Live master head:** [`ea985d08874390efcd4807bf5d377bc928fdabe2`](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/ea985d08874390efcd4807bf5d377bc928fdabe2)  
 **Branch inventory:** exactly `development` and `master`; no noncanonical branch exists.  
-**Open pull requests:** none.  
-**Compare:** `development` is 755 commits ahead and 49 behind `master` (`master...development`, live GitHub compare API, 2026-12-15).  
-**Exact-head checks:** build/test/package [#820](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49479277477) and Sith [#473](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49479277674) both passed on `dd5e958`.  
-**Disposition:** preserve both branches. The histories are intentionally diverged; no merge, reset, force-push, branch deletion, release, or NuGet publication is authorized by this audit. Pages candidate verification #59 passed and its governed deployment job is queued; see the Pages section below.
+**Open pull requests:** none, confirmed by the current GitHub open-PR query.  
+**Compare:** `development` is 769 commits ahead and 50 behind `master` (`master...development`, live GitHub compare API, 2026-12-16).  
+**Exact-head checks:** Build/Test/Package [#834](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49694898075) and Sith Policy [#488](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49694898101) both passed on `7b6e38a`.  
+**Disposition:** preserve both branches. Histories remain intentionally diverged; no merge, reset, force-push, branch deletion, release, or NuGet publication is authorized by this audit. Pages remains separately deployed from `6848c9e` / run #59.
 
 ## Current branch inventory
 
 | Branch | Live tip at audit | Meaning | Disposition |
 |---|---|---|---|
-| `development` | `dd5e95845735a4dc65cc9e355c1edbfef2e53180` | Active implementation, documentation, tests, and next candidate | Preserve; continue work here |
-| `master` | `5fde0b16608adc2a8b0eb7a9de7c10ab32a60c0a` | Published-package history / release baseline | Preserve; do not move to current development |
+| `development` | `7b6e38af6ef4d2ec72a07f98b715980017ca2761` | Active implementation, documentation, tests, and next candidate | Preserve; continue work here |
+| `master` | `ea985d08874390efcd4807bf5d377bc928fdabe2` | Published-package history / release baseline | Preserve; do not move to current development |
 
-The permanent Sith target remains exactly these two refs. The current inventory was fetched from GitHub's branches endpoint. Exact-head build/test/package [#49479277477](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49479277477) and Sith [#49479277674](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49479277674) both passed on `dd5e958`.
+The permanent Sith target remains exactly these two refs. The current inventory was fetched from GitHub's branches endpoint. Exact-head Build/Test/Package #834 and Sith #488 both passed on `7b6e38a`.
 
 The histories are intentionally diverged. Do not merge, reset, force-push, or rewrite `master` to make the graph appear simpler. The ahead/behind counts describe Git ancestry, not work quality, package provenance, or a recommendation to reconcile the histories.
-
 ## Published package and source provenance
 
 The [NuGet Gallery](https://www.nuget.org/packages/TheSingularityWorkshop.ProtocolAi) currently lists `0.1.0-alpha.2` as the latest published prerelease (last updated 2026-09-29 in the gallery profile). The published package page reports .NET 8 compatibility. Current development targets .NET 10 only; do not infer that the published package and current development have the same target frameworks or API surface.
@@ -37,14 +36,13 @@ The previous ledger's historical November snapshot is superseded by this audit. 
 
 ## Exact-head verification
 
-The current development head [`dd5e95845735a4dc65cc9e355c1edbfef2e53180`](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/dd5e95845735a4dc65cc9e355c1edbfef2e53180) passed both exact-head gates:
+The current development head [`7b6e38af6ef4d2ec72a07f98b715980017ca2761`](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/7b6e38af6ef4d2ec72a07f98b715980017ca2761) passed both exact-head gates:
 
-- [Build, test, and package workflow #820](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49479277477): .NET 10 restore, Release build, solution tests with coverage, package creation, packaged-documentation/API-guide checks, and clean-consumer install/build succeeded.
-- [Sith policy workflow #473](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49479277674): live two-branch policy verification succeeded.
+- [Build, test, and package workflow #834](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49694898075): completed successfully.
+- [Sith policy workflow #488](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49694898101): completed successfully and confirmed the two-branch policy.
 
-The `publish_nuget` job was skipped. A successful pack is a CI artifact, not a publication. NuGet publication remains owner-controlled and requires explicit authorization for the specific package/version.
+The package workflow's successful result is CI evidence only. NuGet publication remains owner-controlled and is not implied. Re-run the live Sith gate against any future governed release candidate.
 
-The live Sith gate is time-bound. Re-run it against the exact candidate before any future governed release operation; this ledger is not a substitute for live verification.
 
 ## Pages and StoryBuilder coordination
 
