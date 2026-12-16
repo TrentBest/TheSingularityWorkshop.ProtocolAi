@@ -8,13 +8,13 @@
 # Branch Reconciliation Ledger
 
 **Review date:** 2026-12-16 UTC  
-**Audited development head:** [`7b6e38af6ef4d2ec72a07f98b715980017ca2761`](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/7b6e38af6ef4d2ec72a07f98b715980017ca2761)  
-**Live master head:** [`ea985d08874390efcd4807bf5d377bc928fdabe2`](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/ea985d08874390efcd4807bf5d377bc928fdabe2)  
+**Audited development checkpoint:** [f7ef813419bd04f434890d291d26d723c4874d63](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/f7ef813419bd04f434890d291d26d723c4874d63)  
+**Live master head:** [ea985d08874390efcd4807bf5d377bc928fdabe2](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/ea985d08874390efcd4807bf5d377bc928fdabe2)  
 **Branch inventory:** exactly `development` and `master`; no noncanonical branch exists.  
-**Open pull requests:** none, confirmed by the current GitHub open-PR query.  
-**Compare:** `development` is 769 commits ahead and 50 behind `master` (`master...development`, live GitHub compare API, 2026-12-16).  
-**Exact-head checks:** Build/Test/Package [#834](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49694898075) and Sith Policy [#488](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49694898101) both passed on `7b6e38a`.  
-**Disposition:** preserve both branches. Histories remain intentionally diverged; no merge, reset, force-push, branch deletion, release, or NuGet publication is authorized by this audit. Pages remains separately deployed from `6848c9e` / run #59.
+**Open pull requests:** none at the time of this audit.  
+**Compare:** `development` is 773 commits ahead and 50 behind `master` (`master...development`, GitHub compare API, 2026-12-16).  
+**Exact-head checks:** Build/Test/Package [#838](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49716465918) and Sith Policy [#492](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49716465913) are queued on the audited checkpoint; the prior checkpoint 7b6e38a passed #834/#488.  
+**Disposition:** preserve both branches. Histories remain intentionally diverged; no merge, reset, force-push, branch deletion, release, or NuGet publication is authorized by this audit. Pages remains separately deployed from 6848c9e / run #59.
 
 ## Current branch inventory
 
