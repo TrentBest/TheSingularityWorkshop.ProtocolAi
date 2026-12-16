@@ -137,6 +137,18 @@ CiAi has a bounded producer-side exercise at inspected development head `2804f39
 
 This is producer-side contract evidence only. It does not establish producer authentication, independent retrieval or verification of evidence bytes, durable delivery, deduplication, replay, causal ordering, host authorization, or execution. GrammarAi, CommandAi, and the FSM_Execution/host consumer boundary still need their own exact-revision evidence.
 
+## CommandAi outcome identity audit — 2026-12-15
+
+A source comparison of the current ProtocolAi and CommandAi `development` branches found a concrete representation gap that must be resolved before claiming CommandAi consumer conformance:
+
+- ProtocolAi `ProtocolCommandOutcome` requires a `proposalId`. It requires `commandId` for Accepted and Completed; Rejected currently requires a reason but permits `commandId` to be absent.
+- CommandAi's enriched `CommandInstruction.CommandId` is a non-empty `Guid`. A `CommandProposal` is an ordered collection of instructions and currently has no proposal-level identity.
+- The ProtocolAi fixture examples currently use string-shaped command IDs (for example `command-001`), not GUID-compatible values. The Rejected fixture omits `commandId`.
+
+This is a contract decision, not a conversion ProtocolAi should guess. Before fixture or payload changes, the owners must settle whether each outcome identifies one atomic command or may reject an entire proposal before command assignment; how a multi-command proposal is correlated; whether proposal identity is carried by CommandAi or assigned/preserved by the host; and whether a rejection after assignment identifies the affected command. The follow-up is tracked in [CommandAi #1](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/issues/1) and [ProtocolAi #13](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/issues/13).
+
+After that decision, CommandAi owns its proposal/command identity semantics and consumer tests; ProtocolAi owns alignment of the portable event payload and fixture examples with the agreed wire contract. Host-side idempotency enforcement, durable delivery/replay, producer trust, authorization, and execution remain host responsibilities. No package dependency is implied.
+
 ## Current acceptance state
 
 - ProtocolAi v1 schema, typed payload contracts, and local validation/conformance tests: implemented and documented.
