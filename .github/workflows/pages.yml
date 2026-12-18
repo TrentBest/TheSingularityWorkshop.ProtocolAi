@@ -100,7 +100,7 @@ jobs:
           grep -q 'scheduleWorldUpdate()' docs/site/index.html
           if grep -q 'pointerX=\|pointerY=' docs/site/index.html; then echo 'Unused raw pointer tracking must remain absent' >&2; exit 1; fi
           grep -q 'aria-label="Touch navigation controls"' docs/site/index.html
-          test "$(grep -o 'data-drive=' docs/site/index.html | wc -l)" -eq 5
+          test "$(grep -o '<button type="button" data-drive=' docs/site/index.html | wc -l)" -eq 5
           grep -q 'function drive(key)' docs/site/index.html
           grep -q 'id="mouseLookToggle"' docs/site/index.html
           grep -q 'stage.requestPointerLock()' docs/site/index.html
