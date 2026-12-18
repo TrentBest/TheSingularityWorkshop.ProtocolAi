@@ -79,7 +79,7 @@ jobs:
           grep -q 'id="openFieldTour"' docs/site/index.html
           grep -q 'id="fieldTour"' docs/site/index.html
           grep -q 'aria-label="Observatory stations"' docs/site/index.html
-          grep -q 'WASD / arrows move · click MOUSE LOOK to capture pointer' docs/site/index.html
+          grep -q 'Touch pad / WASD / arrows move · click MOUSE LOOK to capture pointer' docs/site/index.html
           grep -q "key.toLowerCase()==='w'" docs/site/index.html
           grep -q "key.toLowerCase()==='e'" docs/site/index.html
           grep -q 'id="tourInteract"' docs/site/index.html
