@@ -79,7 +79,7 @@ jobs:
           grep -q 'id="openFieldTour"' docs/site/index.html
           grep -q 'id="fieldTour"' docs/site/index.html
           grep -q 'aria-label="Observatory stations"' docs/site/index.html
-          grep -q 'Touch pad / WASD / arrows move · click MOUSE LOOK to capture pointer' docs/site/index.html
+          grep -q 'Touch pad / WASD move · drag to look on touch · click MOUSE LOOK for mouse' docs/site/index.html
           grep -q "key.toLowerCase()==='w'" docs/site/index.html
           grep -q "key.toLowerCase()==='e'" docs/site/index.html
           grep -q 'id="tourInteract"' docs/site/index.html
@@ -100,19 +100,25 @@ jobs:
           grep -q 'scheduleWorldUpdate()' docs/site/index.html
           if grep -q 'pointerX=\|pointerY=' docs/site/index.html; then echo 'Unused raw pointer tracking must remain absent' >&2; exit 1; fi
           grep -q 'aria-label="Touch navigation controls"' docs/site/index.html
-          test "$(grep -o '<button type="button" data-drive=' docs/site/index.html | wc -l)" -eq 5
+          test "$(grep -o '<button type="button" data-drive=' docs/site/index.html | wc -l)" -eq 7
           grep -q 'function drive(key)' docs/site/index.html
           grep -q 'id="mouseLookToggle"' docs/site/index.html
           grep -q 'stage.requestPointerLock()' docs/site/index.html
           grep -q 'document.addEventListener('\''pointerlockchange'\''' docs/site/index.html
           grep -q 'e.movementX' docs/site/index.html
+          grep -q 'e.movementY' docs/site/index.html
+          grep -q 'wrapDegrees' docs/site/index.html
+          grep -q 'pitch=clamp' docs/site/index.html
+          grep -q 'Deck 02 · Event Exchange Chamber' docs/site/index.html
+          grep -q 'Typed events cross the threshold' docs/site/index.html
+          grep -q 'const world=\[\[-1.7,-1.4\].*\[0,-18\]\]' docs/site/index.html
           grep -q 'Esc releases pointer, Esc again exits' docs/site/index.html
           grep -q 'data-near' docs/site/index.html
           grep -q 'IN RANGE · CLICK OR E' docs/site/index.html
           grep -q 'const world=' docs/site/index.html
           grep -q 'Math.hypot(sx-x,sz-z)' docs/site/index.html
           grep -q 'prefers-reduced-motion:reduce' docs/site/index.html
-          test "$(grep -o 'data-tour=' docs/site/index.html | wc -l)" -eq 6
+          test "$(grep -o 'data-tour=' docs/site/index.html | wc -l)" -eq 7
           grep -q 'EventEnvelope v1' docs/site/index.html
           grep -q 'id="wrong"' docs/site/index.html
           grep -Fq "mode='wrong'" docs/site/index.html
