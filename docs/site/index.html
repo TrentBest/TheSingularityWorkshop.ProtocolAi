@@ -121,6 +121,7 @@ dialog{width:min(680px,calc(100% - 28px));border:1px solid #42617a;border-radius
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .arrival[hidden]{display:none!important}
 .arrival{position:fixed;inset:0;z-index:60;display:block;overflow:hidden;padding:0;background:#030812;isolation:isolate}
+.arrival:before,.arrival:after{display:none}
 .arrival-cosmos,.arrival-vignette{position:absolute;inset:0;pointer-events:none}
 .arrival-cosmos{background:radial-gradient(ellipse at 50% 48%,#19364b 0,#0a1728 36%,#030812 78%);animation:cosmos-breathe 9s ease-in-out infinite alternate}
 .arrival-cosmos:before,.arrival-cosmos:after{content:"";position:absolute;inset:-30%;background-image:radial-gradient(#d5faff 1px,transparent 1.7px),radial-gradient(#b9a1ff 1px,transparent 1.8px);background-size:97px 97px,151px 151px;background-position:0 0,42px 29px;opacity:.35;animation:star-drift 90s linear infinite}
@@ -132,7 +133,8 @@ dialog{width:min(680px,calc(100% - 28px));border:1px solid #42617a;border-radius
 .arrival-art[data-current="0"] [data-scene="0"],.arrival-art[data-current="1"] [data-scene="1"],.arrival-art[data-current="2"] [data-scene="2"],.arrival-art[data-current="3"] [data-scene="3"],.arrival-art[data-current="4"] [data-scene="4"]{opacity:1;visibility:visible;transform:scale(1) rotateX(0);transition-delay:0s}
 .arrival-scene-glyph path,.arrival-scene-glyph ellipse,.arrival-scene-glyph circle{vector-effect:non-scaling-stroke}
 .arrival-orbit ellipse{fill:none;stroke:#70e5ed55;stroke-width:1.5;stroke-dasharray:2 12;transform-origin:600px 360px;animation:orbit-spin 24s linear infinite}
-.arrival-particles circle{fill:#c5faff;filter:url(#arrivalBloom);animation:particle-gather 4.8s ease-in-out infinite alternate;transform-origin:600px 350px}
+.arrival-particles circle{fill:#c5faff;filter:url(#arrivalBloom);animation:particle-gather 4.8s cubic-bezier(.2,.7,.2,1) infinite alternate;transform-box:fill-box;transform-origin:center}
+.arrival-particles circle:nth-child(1){--dx:425px;--dy:160px}.arrival-particles circle:nth-child(2){--dx:320px;--dy:-190px}.arrival-particles circle:nth-child(3){--dx:190px;--dy:235px}.arrival-particles circle:nth-child(4){--dx:-220px;--dy:200px}.arrival-particles circle:nth-child(5){--dx:-410px;--dy:65px}.arrival-particles circle:nth-child(6){--dx:-330px;--dy:-220px}.arrival-particles circle:nth-child(7){--dx:-50px;--dy:-285px}.arrival-particles circle:nth-child(8){--dx:470px;--dy:-40px}.arrival-particles circle:nth-child(9){--dx:-480px;--dy:-100px}.arrival-particles circle:nth-child(10){--dx:120px;--dy:-260px}.arrival-particles circle:nth-child(11){--dx:-140px;--dy:270px}.arrival-particles circle:nth-child(12){--dx:250px;--dy:30px}.arrival-particles circle:nth-child(13){--dx:-250px;--dy:-60px}.arrival-particles circle:nth-child(14){--dx:80px;--dy:110px}
 .arrival-converge path{fill:none;stroke:#a8f7ff;stroke-width:2;stroke-linejoin:round;opacity:.7;animation:glyph-form 5s ease-in-out infinite alternate}
 .arrival-core{fill:#e9ffff;filter:url(#arrivalBloom);animation:core-pulse 3.8s ease-in-out infinite}
 .arrival-ray{stroke:#70e5ed55;stroke-width:1;stroke-dasharray:2 16}
@@ -173,7 +175,7 @@ dialog{width:min(680px,calc(100% - 28px));border:1px solid #42617a;border-radius
 @keyframes cosmos-breathe{to{filter:brightness(1.35);transform:scale(1.04)}}
 @keyframes star-drift{to{transform:translate3d(6%,3%,0) rotate(8deg)}}
 @keyframes orbit-spin{to{transform:rotate(360deg)}}
-@keyframes particle-gather{to{transform:translate(calc((600px - var(--x,0px))*.04),0) scale(.55);opacity:.4}}
+@keyframes particle-gather{to{transform:translate(var(--dx),var(--dy)) scale(.35);opacity:.8}}
 @keyframes glyph-form{to{transform:rotate(8deg) scale(.9);opacity:1}}
 @keyframes core-pulse{50%{transform:scale(1.3);opacity:.65}}
 @keyframes thread-flow{to{stroke-dashoffset:-80}}
