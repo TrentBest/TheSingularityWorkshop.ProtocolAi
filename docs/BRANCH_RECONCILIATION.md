@@ -8,7 +8,7 @@
 # Branch Reconciliation Ledger
 
 **Review date:** 2026-12-19 UTC  
-**Audited development checkpoint:** [85c84188e362f539716836c08bc6fb8eeac7fcea](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/85c84188e362f539716836c08bc6fb8eeac7fcea)  
+**Audited development checkpoint:** [2363321ebaaef852600965107a461c511761ae25](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/2363321ebaaef852600965107a461c511761ae25)  
 **Live master head:** [a231db804becc94985eea594acbc8ebfd8f11fad](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/a231db804becc94985eea594acbc8ebfd8f11fad)  
 **Branch inventory:** exactly `development` and `master`; no noncanonical branch exists.  
 **Open pull requests:** none at the time of this audit.  
@@ -20,10 +20,10 @@
 
 | Branch | Live tip at audit | Meaning | Disposition |
 |---|---|---|---|
-| `development` | `85c84188e362f539716836c08bc6fb8eeac7fcea` | Active implementation, documentation, tests, and next candidate | Preserve; continue work here |
+| `development` | `2363321ebaaef852600965107a461c511761ae25` | Active implementation, documentation, tests, and next candidate | Preserve; continue work here |
 | `master` | `a231db804becc94985eea594acbc8ebfd8f11fad` | Published-package history / release baseline | Preserve; do not move to current development |
 
-The permanent Sith target remains exactly these two refs. The live GitHub branch inventory contains only `development` and `master`. The latest completed exact-head Build/Test/Package #898 and Sith #556 passed on `333890ac`. Documentation-only commits `bbe53f2`, `1e7cf9d`, and `85c8418` also passed their exact-head Build/Test/Package and Sith checks (#899/#557, #900/#558, and #901/#559 respectively). This ledger snapshot is audited at `2363321`; its Build/Test/Package #902 is still in progress and Sith #560 passed.
+The permanent Sith target remains exactly these two refs. The live GitHub branch inventory contains only `development` and `master`. Documentation-only commits `bbe53f2`, `1e7cf9d`, and `85c8418` passed exact-head Build/Test/Package and Sith checks. The audited checkpoint `2363321` also passed Build/Test/Package #902 and Sith #560. The subsequent ledger refresh `1044612` has Build/Test/Package #903 queued and Sith #561 in progress; no result is claimed for that newer ledger commit.
 
 The histories are intentionally diverged. Do not merge, reset, force-push, or rewrite `master` to make the graph appear simpler. The ahead/behind counts describe Git ancestry, not work quality, package provenance, or a recommendation to reconcile the histories.
 
@@ -37,7 +37,7 @@ The previous ledger's historical November snapshot is superseded by this audit. 
 
 ## Exact-head verification
 
-The latest completed implementation/Pages checkpoint [333890ac582fdd9a1cbc42b524e2926f7d04c7cb](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/333890ac582fdd9a1cbc42b524e2926f7d04c7cb) passed [Build/Test/Package #898](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/50541975784), [Sith Policy #556](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/50541975673), and [Pages #85](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/50541975986). Subsequent documentation-only commits `bbe53f2`, `1e7cf9d`, and `85c8418` passed exact-head Build/Test/Package and Sith checks. This ledger snapshot is audited at `2363321`; Build/Test/Package #902 remains in progress and Sith #560 passed.
+The latest completed implementation/Pages checkpoint [333890ac582fdd9a1cbc42b524e2926f7d04c7cb](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/333890ac582fdd9a1cbc42b524e2926f7d04c7cb) passed [Build/Test/Package #898](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/50541975784), [Sith Policy #556](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/50541975673), and [Pages #85](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/50541975986). Documentation-only commits `bbe53f2`, `1e7cf9d`, `85c8418`, and `2363321` also passed their exact-head Build/Test/Package and Sith checks. This ledger refresh commit `1044612` has Build/Test/Package #903 queued and Sith #561 in progress.
 
 The library source/runtime checkpoint remains [5ec1c15](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/5ec1c15ba0f12e2e41394b5c753b2a6eaf05bb39); subsequent changes in this workstream are Observatory site/controller, Pages workflow, and documentation changes, not library wire-contract changes. The latest follow-on documentation commits are running their own exact-head checks; this ledger edit is not yet validated. The `publish_nuget` job was skipped. Cross-repository EventEnvelope conformance and human device acceptance remain open.
 
