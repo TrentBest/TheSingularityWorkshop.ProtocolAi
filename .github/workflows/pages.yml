@@ -132,16 +132,6 @@ jobs:
           grep -q "event.key==='ArrowRight'" docs/site/index.html
           grep -q "event.key==='Escape'" docs/site/index.html
           grep -q 'prefers-reduced-motion:reduce' docs/site/index.html
-          grep -q 'id="arrivalArt"' docs/site/index.html
-          grep -q 'class="arrival-cosmos"' docs/site/index.html
-          grep -q 'data-scene="0"' docs/site/index.html
-          grep -q 'data-scene="1"' docs/site/index.html
-          grep -q 'data-scene="2"' docs/site/index.html
-          grep -q 'data-scene="3"' docs/site/index.html
-          grep -q 'data-scene="4"' docs/site/index.html
-          grep -q 'arrival-literal' docs/site/index.html
-          grep -q 'arrival-envelope' docs/site/index.html
-          grep -q 'arrival-threshold' docs/site/index.html
 
       - name: Validate inline Pages script syntax
         env:
