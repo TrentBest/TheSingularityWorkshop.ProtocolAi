@@ -64,7 +64,7 @@ jobs:
           required_html = [
               "Unknown value",
               "host authorization",
-              "Identity is not authority",
+              "AUTHORITY · IDENTITY IS NOT PERMISSION",
               "pedagogical fixture",
               "all nine v1 event kinds",
               "CiAi has exercised a bounded mapper",
