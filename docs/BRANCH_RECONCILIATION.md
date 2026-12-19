@@ -7,23 +7,23 @@
 
 # Branch Reconciliation Ledger
 
-**Review date:** 2026-12-18 UTC  
-**Audited development checkpoint:** [684bcb3a4b8655b29e0dbe7f3dddede8c0ddfbe6](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/684bcb3a4b8655b29e0dbe7f3dddede8c0ddfbe6)  
-**Live master head:** [66ed4cea875781d213a7b19217d5703382cd7991](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/66ed4cea875781d213a7b19217d5703382cd7991)  
+**Review date:** 2026-12-19 UTC  
+**Audited development checkpoint:** [85c84188e362f539716836c08bc6fb8eeac7fcea](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/85c84188e362f539716836c08bc6fb8eeac7fcea)  
+**Live master head:** [a231db804becc94985eea594acbc8ebfd8f11fad](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/a231db804becc94985eea594acbc8ebfd8f11fad)  
 **Branch inventory:** exactly `development` and `master`; no noncanonical branch exists.  
 **Open pull requests:** none at the time of this audit.  
-**Compare:** `development` is 811 commits ahead and 53 behind `master` (`master...development`, GitHub compare API, 2026-12-18).  
-**Latest completed exact-head checks:** Build/Test/Package [#870](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/50421298477), Sith Policy [#527](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/50421298431), and Pages [#69](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/50421298798) passed on source [61bf3bc](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/61bf3bc40fa157b5900cd0c08471d3f776fa793f). Current documentation-only head `684bcb3` has Build/Test/Package #876 and Sith #533 pending; no result is claimed for those runs.  
-**Disposition:** preserve both branches. Histories remain intentionally diverged; no merge, reset, force-push, branch deletion, release, or NuGet publication is authorized by this audit. Pages' latest completed deployment is [61bf3bc](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/61bf3bc40fa157b5900cd0c08471f3f776fa793f) / run [#69](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/50421298798); Build/Test/Package #870 and Sith #527 passed on that same source.
+**Compare:** `development` is 833 commits ahead and 54 behind `master` (`master...development`, GitHub compare API, 2026-12-19).  
+**Latest completed implementation/deployment checks:** Build/Test/Package [#898](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/50541975784), Sith Policy [#556](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/50541975673), and Pages [#85](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/50541975986) passed on source [333890ac](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/333890ac582fdd9a1cbc42b524e2926f7d04c7cb). Subsequent documentation-only commits are not represented as exact-head verified here; their checks remain separate.  
+**Disposition:** preserve both branches. Histories remain intentionally diverged; no merge, reset, force-push, branch deletion, release, or NuGet publication is authorized by this audit. Pages' latest completed deployment is [333890ac](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/333890ac582fdd9a1cbc42b524e2926f7d04c7cb) / run [#85](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/50541975986); Build/Test/Package #898 and Sith #556 passed on that same source.
 
 ## Current branch inventory
 
 | Branch | Live tip at audit | Meaning | Disposition |
 |---|---|---|---|
-| `development` | `684bcb3a4b8655b29e0dbe7f3dddede8c0ddfbe6` | Active implementation, documentation, tests, and next candidate | Preserve; continue work here |
-| `master` | `66ed4cea875781d213a7b19217d5703382cd7991` | Published-package history / release baseline | Preserve; do not move to current development |
+| `development` | `85c84188e362f539716836c08bc6fb8eeac7fcea` | Active implementation, documentation, tests, and next candidate | Preserve; continue work here |
+| `master` | `a231db804becc94985eea594acbc8ebfd8f11fad` | Published-package history / release baseline | Preserve; do not move to current development |
 
-The permanent Sith target remains exactly these two refs. The live GitHub branch inventory contains only `development` and `master`. The latest completed exact-head Build/Test/Package #870 and Sith #527 passed on `61bf3bc`; the latest documentation-only checkpoint `684bcb3` has Build/Test/Package #876 and Sith #533 pending.
+The permanent Sith target remains exactly these two refs. The live GitHub branch inventory contains only `development` and `master`. The latest completed exact-head Build/Test/Package #898 and Sith #556 passed on `333890ac`; subsequent documentation-only commits `bbe53f2`, `1e7cf9d`, and `85c8418` require their own exact-head checks.
 
 The histories are intentionally diverged. Do not merge, reset, force-push, or rewrite `master` to make the graph appear simpler. The ahead/behind counts describe Git ancestry, not work quality, package provenance, or a recommendation to reconcile the histories.
 
@@ -37,7 +37,7 @@ The previous ledger's historical November snapshot is superseded by this audit. 
 
 ## Exact-head verification
 
-The latest completed implementation/Pages checkpoint [61bf3bc40fa157b5900cd0c08471d3f776fa793f](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/61bf3bc40fa157b5900cd0c08471d3f776fa793f) passed [Build/Test/Package #870](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/50421298477), [Sith Policy #527](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/50421298431), and [Pages #69](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/50421298798). The latest documentation-only checkpoint `684bcb3` has Build/Test/Package #876 and Sith #533 pending.
+The latest completed implementation/Pages checkpoint [333890ac582fdd9a1cbc42b524e2926f7d04c7cb](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/333890ac582fdd9a1cbc42b524e2926f7d04c7cb) passed [Build/Test/Package #898](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/50541975784), [Sith Policy #556](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/50541975673), and [Pages #85](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/50541975986). Subsequent documentation-only commits `bbe53f2`, `1e7cf9d`, and `85c8418` have their own exact-head checks pending; no result is claimed for them.
 
 The library source/runtime checkpoint remains [5ec1c15](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/5ec1c15ba0f12e2e41394b5c753b2a6eaf05bb39); subsequent changes in this workstream are Observatory site/controller, Pages workflow, and documentation changes, not library wire-contract changes. The latest follow-on documentation commits are running their own exact-head checks; this ledger edit is not yet validated. The `publish_nuget` job was skipped. Cross-repository EventEnvelope conformance and human device acceptance remain open.
 
@@ -46,7 +46,7 @@ The package workflow's successful result is CI evidence only. NuGet publication 
 
 ProtocolAi's specialist destination is the [Identity & Event Observatory](https://trentbest.github.io/TheSingularityWorkshop.ProtocolAi/), a first-person WebGL warehouse teaching six actual contract concerns: Define, Address, Preserve, Reject, Correlate, and Handoff. Its C# exhibits and links are pedagogical/source-linked evidence, not browser-executed .NET, live registry state, event telemetry, or an operational event broker.
 
-The latest public Pages deployment is source [61bf3bc40fa157b5900cd0c08471d3f776fa793f](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/61bf3bc40fa157b5900cd0c08471d3f776fa793f), deployed successfully by [Pages run #69](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/50421298798). Both verification and deployment jobs succeeded. The deployed artifact is `17281847858`, SHA-256 `b6542205aa1099acf929c224fb045b33adc0ad347f705d4fb973c81ee34dfee0`. It includes full-range yaw, bounded vertical look, heading-relative movement, touch drag look, seven touch controls, camera-aligned station proximity, and a connected Event Exchange Chamber. Independent human desktop/mobile visual acceptance remains outstanding.
+The latest public Pages deployment is source [333890ac582fdd9a1cbc42b524e2926f7d04c7cb](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/333890ac582fdd9a1cbc42b524e2926f7d04c7cb), deployed successfully by [Pages run #85](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/50541975986). Both verification and deployment jobs succeeded. The deployed artifact is `17330803505`, SHA-256 `e3c578bcf4aeaca6305f968e95bbb9dbef01e46cb16d76a1030774c1dabbd4a2`. It includes the five-scene semantic-glyph arrival and the existing first-person two-deck Observatory. Independent human desktop/mobile visual acceptance remains outstanding.
 
 StoryBuilder's shared-universe coordination is tracked in [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21). ProtocolAi supplies technical truth and its specialist destination; StoryBuilder owns shared narrative canon/continuity; CiAi owns governed Pages deployment. The ProtocolAi handoff requests canonical destination/route/scene/beat assignments; the inspected thread has no StoryBuilder-authored assignment yet. ProtocolAi must consume StoryBuilder's canonical IDs rather than mint a parallel narrative model.
 ## Event interoperability and ownership
