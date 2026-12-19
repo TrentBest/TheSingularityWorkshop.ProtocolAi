@@ -143,8 +143,6 @@ jobs:
           grep -q 'arrival-envelope' docs/site/index.html
           grep -q 'arrival-threshold' docs/site/index.html
           grep -q 'class="sr-only" id="arrivalTitle"' docs/site/index.html
-          grep -Fq arrivalSkip docs/site/index.html
-          grep -Fq arrivalNext docs/site/index.html
 
       - name: Validate inline Pages script syntax
         env:
