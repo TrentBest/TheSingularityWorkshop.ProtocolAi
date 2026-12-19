@@ -116,7 +116,8 @@ jobs:
           grep -q 'data-near' docs/site/index.html
           grep -q 'IN RANGE · CLICK OR E' docs/site/index.html
           grep -q 'const world=' docs/site/index.html
-          grep -q 'Math.hypot(sx-x,sz-z)' docs/site/index.html
+          grep -q 'const cameraZ=z+3.5' docs/site/index.html
+          grep -q 'Math.hypot(sx-x,sz-cameraZ)' docs/site/index.html
           grep -q 'prefers-reduced-motion:reduce' docs/site/index.html
           test "$(grep -o 'data-tour=' docs/site/index.html | wc -l)" -eq 7
           grep -q 'EventEnvelope v1' docs/site/index.html
