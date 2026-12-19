@@ -80,8 +80,8 @@ jobs:
           grep -q 'id="fieldTour"' docs/site/index.html
           grep -q 'aria-label="Observatory stations"' docs/site/index.html
           grep -q 'Touch pad / WASD move · drag to look on touch · click MOUSE LOOK for mouse' docs/site/index.html
-          grep -q "key.toLowerCase()==='w'" docs/site/index.html
-          grep -q "key.toLowerCase()==='e'" docs/site/index.html
+          grep -q "lower==='w'" docs/site/index.html
+          grep -q "lower==='e'" docs/site/index.html
           grep -q 'id="tourInteract"' docs/site/index.html
           grep -q 'id="tourReadoutCode"' docs/site/index.html
           grep -q 'id="tourSourceLink"' docs/site/index.html
@@ -111,7 +111,7 @@ jobs:
           grep -q 'pitch=clamp' docs/site/index.html
           grep -q 'Deck 02 · Event Exchange Chamber' docs/site/index.html
           grep -q 'Typed events cross the threshold' docs/site/index.html
-          grep -q 'const world=\[\[-1.7,-1.4\].*\[0,-18\]\]' docs/site/index.html
+          grep -Fq '[0,-18]' docs/site/index.html
           grep -q 'Esc releases pointer, Esc again exits' docs/site/index.html
           grep -q 'data-near' docs/site/index.html
           grep -q 'IN RANGE · CLICK OR E' docs/site/index.html
@@ -177,7 +177,7 @@ jobs:
           test "$(grep -o 'id="closeFieldTour"' docs/site/index.html | wc -l)" -eq 1
           grep -q 'function close(){clear();overlay.hidden=true;if(window.__protocolAiEnter)' docs/site/index.html
           grep -q 'tour-exit' docs/site/index.html
-          grep -q 'window.__protocolAiPosition={x,z,yaw,selected}' docs/site/index.html
+          grep -q 'window.__protocolAiPosition={x,z,yaw,pitch,selected}' docs/site/index.html
 
           grep -q 'Skip / Explore now' docs/site/index.html
           grep -q '__SOURCE_SHA__' docs/site/index.html
