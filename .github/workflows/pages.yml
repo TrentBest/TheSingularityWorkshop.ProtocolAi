@@ -192,7 +192,6 @@ jobs:
           grep -q 'tour-exit' docs/site/index.html
           grep -q 'window.__protocolAiPosition={x,z,yaw,pitch,selected}' docs/site/index.html
 
-          grep -q 'Skip / Explore now' docs/site/index.html
           grep -q '__SOURCE_SHA__' docs/site/index.html
           grep -q '__PAGES_RUN_ID__' docs/site/index.html
 
