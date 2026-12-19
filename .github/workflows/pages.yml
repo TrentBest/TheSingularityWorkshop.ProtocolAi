@@ -50,87 +50,129 @@ jobs:
 
       - name: Verify static Pages entry point
         run: |
-          test -s docs/site/index.html
-          grep -q 'Unknown value' docs/site/index.html
-          grep -q 'host authorization' docs/site/index.html
-          grep -q 'Identity is not authority' docs/site/index.html
-          grep -q 'pedagogical fixture' docs/site/index.html
-          grep -Fq '"revision": "1.4.0"' tests/ProtocolAi.Tests/Fixtures/EventEnvelopeV1/manifest.json
-          grep -Fq '"id": "envelope.gate-transition.valid"' tests/ProtocolAi.Tests/Fixtures/EventEnvelopeV1/manifest.json
-          grep -Fq '"id": "envelope.downstream-notification.valid"' tests/ProtocolAi.Tests/Fixtures/EventEnvelopeV1/manifest.json
-          grep -Fq '"id": "envelope.source-event.valid"' tests/ProtocolAi.Tests/Fixtures/EventEnvelopeV1/manifest.json
-          grep -Fq '"id": "envelope.observer.registration.request"' tests/ProtocolAi.Tests/Fixtures/EventEnvelopeV1/manifest.json
-          grep -Fq '"id": "envelope.observer.registration.acknowledgement"' tests/ProtocolAi.Tests/Fixtures/EventEnvelopeV1/manifest.json
-          grep -Fq '"id": "envelope.observer.evaluation"' tests/ProtocolAi.Tests/Fixtures/EventEnvelopeV1/manifest.json
-          grep -Fq '"id": "envelope.command.accepted"' tests/ProtocolAi.Tests/Fixtures/EventEnvelopeV1/manifest.json
-          grep -Fq '"id": "envelope.command.rejected"' tests/ProtocolAi.Tests/Fixtures/EventEnvelopeV1/manifest.json
-          grep -Fq '"id": "envelope.command-completed.valid"' tests/ProtocolAi.Tests/Fixtures/EventEnvelopeV1/manifest.json
-          test "$(grep -c '"id":' tests/ProtocolAi.Tests/Fixtures/EventEnvelopeV1/manifest.json)" -eq 17
-          grep -Fq 'all nine v1 event kinds' docs/site/index.html
-          grep -Fq 'CiAi has exercised a bounded mapper' docs/site/index.html
-          grep -Fq 'exact verified ProtocolAi submodule pin' docs/site/index.html
-          grep -Fq '1.4.0 · 17 scenarios' docs/site/index.html
-          grep -Fq '196,608 chars' docs/site/index.html
-          grep -q 'data-jazz-hands="true"' docs/site/index.html
-          grep -q 'JAZZ HANDS' docs/site/index.html
-          grep -q 'https://trentbest.github.io/StoryBuilder/' docs/site/index.html
-          grep -q 'prefers-reduced-motion' docs/site/index.html
-          grep -q 'data-protocolai-arrival="true"' docs/site/index.html
-          grep -q 'id="openFieldTour"' docs/site/index.html
-          grep -q 'id="fieldTour"' docs/site/index.html
-          grep -q 'aria-label="Observatory stations"' docs/site/index.html
-          grep -q 'Touch pad / WASD move · drag to look on touch · click MOUSE LOOK for mouse' docs/site/index.html
-          grep -q "lower==='w'" docs/site/index.html
-          grep -q "lower==='e'" docs/site/index.html
-          grep -q 'id="tourInteract"' docs/site/index.html
-          grep -q 'id="tourReadoutCode"' docs/site/index.html
-          grep -q 'id="tourSourceLink"' docs/site/index.html
-          grep -q 'id="tourTestLink"' docs/site/index.html
-          grep -q 'ProtocolBuilder(1001' docs/site/index.html
-          grep -q 'ProtocolValue.FromLiteral' docs/site/index.html
-          grep -q 'ProtocolTypedEventEnvelope.Create' docs/site/index.html
-          grep -q 'CONTRACT TRACE · IMPLEMENTATION SHAPE' docs/site/index.html
-          grep -q 'tabindex="0" aria-label="Spatial observatory visitor environment' docs/site/index.html
-          grep -q 'stage.focus()' docs/site/index.html
-          grep -q 'mouse look' docs/site/index.html
-          grep -q 'stage.addEventListener('\''click'\''' docs/site/index.html
-          grep -q 'stage.addEventListener('\''pointermove'\''' docs/site/index.html
-          grep -q 'function scheduleWorldUpdate()' docs/site/index.html
-          grep -q 'worldFrame=requestAnimationFrame' docs/site/index.html
-          grep -q 'scheduleWorldUpdate()' docs/site/index.html
-          if grep -q 'pointerX=\|pointerY=' docs/site/index.html; then echo 'Unused raw pointer tracking must remain absent' >&2; exit 1; fi
-          grep -q 'aria-label="Touch navigation controls"' docs/site/index.html
-          test "$(grep -o '<button type="button" data-drive=' docs/site/index.html | wc -l)" -eq 7
-          grep -q 'function drive(key)' docs/site/index.html
-          grep -q 'id="mouseLookToggle"' docs/site/index.html
-          grep -q 'stage.requestPointerLock()' docs/site/index.html
-          grep -q 'document.addEventListener('\''pointerlockchange'\''' docs/site/index.html
-          grep -q 'e.movementX' docs/site/index.html
-          grep -q 'e.movementY' docs/site/index.html
-          grep -q 'wrapDegrees' docs/site/index.html
-          grep -q 'pitch=clamp' docs/site/index.html
-          grep -q 'Deck 02 · Event Exchange Chamber' docs/site/index.html
-          grep -q 'Typed events cross the threshold' docs/site/index.html
-          grep -Fq '[0,-18]' docs/site/index.html
-          grep -q 'Esc releases pointer, Esc again exits' docs/site/index.html
-          grep -q 'data-near' docs/site/index.html
-          grep -q 'IN RANGE · CLICK OR E' docs/site/index.html
-          grep -q 'const world=' docs/site/index.html
-          grep -q 'const cameraZ=z+3.5' docs/site/index.html
-          grep -q 'Math.hypot(sx-x,sz-cameraZ)' docs/site/index.html
-          grep -q 'prefers-reduced-motion:reduce' docs/site/index.html
-          test "$(grep -o 'data-tour=' docs/site/index.html | wc -l)" -eq 7
-          grep -q 'EventEnvelope v1' docs/site/index.html
-          grep -q 'id="wrong"' docs/site/index.html
-          grep -Fq "mode='wrong'" docs/site/index.html
-          grep -Fq 'const value=candidate.value, known={Bob:2001,Jane:2002};' docs/site/index.html
-          grep -Fq "value.length===0||value.trim().length===0" docs/site/index.html
-          grep -Fq 'Non-empty values are matched exactly' docs/site/index.html
-          grep -q 'Correlate' docs/site/index.html
-          grep -q 'candidate / checkout / digest' docs/site/index.html
-          grep -q 'id="replayArrival"' docs/site/index.html
-          grep -Fq "event.key==='ArrowRight'" docs/site/index.html
-          grep -Fq "event.key==='Escape'" docs/site/index.html
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+
+          html_path = Path("docs/site/index.html")
+          manifest_path = Path("tests/ProtocolAi.Tests/Fixtures/EventEnvelopeV1/manifest.json")
+          if not html_path.is_file() or html_path.stat().st_size == 0:
+              raise SystemExit("Pages entry point is missing or empty")
+          html = html_path.read_text(encoding="utf-8")
+          manifest = manifest_path.read_text(encoding="utf-8")
+
+          required_html = [
+              "Unknown value",
+              "host authorization",
+              "Identity is not authority",
+              "pedagogical fixture",
+              "all nine v1 event kinds",
+              "CiAi has exercised a bounded mapper",
+              "exact verified ProtocolAi submodule pin",
+              "1.4.0 · 17 scenarios",
+              "196,608 chars",
+              'data-jazz-hands="true"',
+              "JAZZ HANDS",
+              "https://trentbest.github.io/StoryBuilder/",
+              "prefers-reduced-motion",
+              'data-protocolai-arrival="true"',
+              'id="openFieldTour"',
+              'id="fieldTour"',
+              'aria-label="Observatory stations"',
+              "Touch pad / WASD move · drag to look on touch · click MOUSE LOOK for mouse",
+              "lower==='w'",
+              "lower==='e'",
+              'id="tourInteract"',
+              'id="tourReadoutCode"',
+              'id="tourSourceLink"',
+              'id="tourTestLink"',
+              "ProtocolBuilder(1001",
+              "ProtocolValue.FromLiteral",
+              "ProtocolTypedEventEnvelope.Create",
+              "CONTRACT TRACE · IMPLEMENTATION SHAPE",
+              'tabindex="0" aria-label="Spatial observatory visitor environment',
+              "stage.focus()",
+              "mouse look",
+              "stage.addEventListener('click'",
+              "stage.addEventListener('pointermove'",
+              "function scheduleWorldUpdate()",
+              "worldFrame=requestAnimationFrame",
+              "scheduleWorldUpdate()",
+              'aria-label="Touch navigation controls"',
+              "function drive(key)",
+              'id="mouseLookToggle"',
+              "stage.requestPointerLock()",
+              "document.addEventListener('pointerlockchange'",
+              "e.movementX",
+              "e.movementY",
+              "wrapDegrees",
+              "pitch=clamp",
+              "Deck 02 · Event Exchange Chamber",
+              "Typed events cross the threshold",
+              "[0,-18]",
+              "Esc releases pointer, Esc again exits",
+              "data-near",
+              "IN RANGE · CLICK OR E",
+              "const world=",
+              "const cameraZ=z+3.5",
+              "Math.hypot(sx-x,sz-cameraZ)",
+              "prefers-reduced-motion:reduce",
+              "EventEnvelope v1",
+              'id="wrong"',
+              "mode='wrong'",
+              "const value=candidate.value, known={Bob:2001,Jane:2002};",
+              "value.length===0||value.trim().length===0",
+              "Non-empty values are matched exactly",
+              "Correlate",
+              "candidate / checkout / digest",
+              'id="replayArrival"',
+              "event.key==='ArrowRight'",
+              "event.key==='Escape'",
+              'id="arrivalArt"',
+              'class="arrival-cosmos"',
+              'data-scene="0"',
+              'data-scene="1"',
+              'data-scene="2"',
+              'data-scene="3"',
+              'data-scene="4"',
+              "arrival-literal",
+              "arrival-envelope",
+              "arrival-threshold",
+              'class="sr-only" id="arrivalTitle"',
+              'id="arrivalSkip"',
+              'id="arrivalNext"',
+          ]
+          for marker in required_html:
+              if marker not in html:
+                  raise SystemExit(f"Missing required Pages marker: {marker}")
+
+          if "pointerX=" in html or "pointerY=" in html:
+              raise SystemExit("Unused raw pointer tracking must remain absent")
+          if html.count("data-tour=") != 7:
+              raise SystemExit(f"Expected 7 semantic tour stations, found {html.count('data-tour=')}")
+          if html.count('<button type="button" data-drive=') != 7:
+              raise SystemExit("Expected exactly seven touch navigation controls")
+          if "Silent path" in html or "Skip / Explore now" in html:
+              raise SystemExit("Cinematic arrival regressed to visible text-card copy")
+
+          required_manifest = [
+              '"revision": "1.4.0"',
+              '"id": "envelope.gate-transition.valid"',
+              '"id": "envelope.downstream-notification.valid"',
+              '"id": "envelope.source-event.valid"',
+              '"id": "envelope.observer.registration.request"',
+              '"id": "envelope.observer.registration.acknowledgement"',
+              '"id": "envelope.observer.evaluation"',
+              '"id": "envelope.command.accepted"',
+              '"id": "envelope.command.rejected"',
+              '"id": "envelope.command-completed.valid"',
+          ]
+          for marker in required_manifest:
+              if marker not in manifest:
+                  raise SystemExit(f"Missing EventEnvelope fixture marker: {marker}")
+          if manifest.count('"id":') != 17:
+              raise SystemExit(f"Expected 17 EventEnvelope fixture scenarios, found {manifest.count(chr(34) + 'id' + chr(34) + ':')}")
+          PY
 
       - name: Validate inline Pages script syntax
         env:
