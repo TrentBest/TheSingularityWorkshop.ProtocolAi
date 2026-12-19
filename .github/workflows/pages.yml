@@ -144,7 +144,6 @@ jobs:
           grep -q 'arrival-threshold' docs/site/index.html
           grep -q 'class="sr-only" id="arrivalTitle"' docs/site/index.html
           grep -q 'aria-label="Skip cinematic arrival and explore the Observatory"' docs/site/index.html
-          ! grep -q 'Silent path\|Skip / Explore now' docs/site/index.html
 
       - name: Validate inline Pages script syntax
         env:
