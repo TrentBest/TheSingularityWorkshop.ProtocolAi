@@ -129,8 +129,8 @@ jobs:
           grep -q 'Correlate' docs/site/index.html
           grep -q 'candidate / checkout / digest' docs/site/index.html
           grep -q 'id="replayArrival"' docs/site/index.html
-          grep -q "event.key==='ArrowRight'" docs/site/index.html
-          grep -q "event.key==='Escape'" docs/site/index.html
+          grep -Fq "event.key==='ArrowRight'" docs/site/index.html
+          grep -Fq "event.key==='Escape'" docs/site/index.html
 
       - name: Validate inline Pages script syntax
         env:
