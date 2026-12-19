@@ -306,7 +306,7 @@ function updateWorld(){window.__protocolAiPosition={x,z,yaw,pitch,selected};
  document.querySelector('.tour-gate').style.transform='translateX(-50%) translate3d('+(-dx*.2)+'px,0,'+(-dz*.2)+'px) rotateY('+(-yaw*.45)+'deg)';
  document.querySelector('.tour-floor').style.backgroundPosition=(x*18)+'px '+(z*18)+'px, '+(x*18)+'px '+(z*18)+'px, 0 0';
  document.querySelector('.tour-stars').style.backgroundPosition=(x*5)+'px '+(z*5)+'px, '+(42+x*4)+'px '+(27+z*4)+'px';
- const distances=world.map(([sx,sz])=>Math.hypot(sx-x,sz-z));
+ const cameraZ=z+3.5;const distances=world.map(([sx,sz])=>Math.hypot(sx-x,sz-cameraZ));
  near=distances.reduce((best,d,i)=>d<distances[best]?i:best,0);
  if(distances[near]>1.15)near=-1;
  stations.forEach((b,i)=>{if(i===near)b.dataset.near='true';else delete b.dataset.near});
