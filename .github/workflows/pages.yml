@@ -132,7 +132,19 @@ jobs:
           grep -q "event.key==='ArrowRight'" docs/site/index.html
           grep -q "event.key==='Escape'" docs/site/index.html
           grep -q 'prefers-reduced-motion:reduce' docs/site/index.html
-          grep -q 'Silent path' docs/site/index.html
+          grep -q 'id="arrivalArt"' docs/site/index.html
+          grep -q 'class="arrival-cosmos"' docs/site/index.html
+          grep -q 'data-scene="0"' docs/site/index.html
+          grep -q 'data-scene="1"' docs/site/index.html
+          grep -q 'data-scene="2"' docs/site/index.html
+          grep -q 'data-scene="3"' docs/site/index.html
+          grep -q 'data-scene="4"' docs/site/index.html
+          grep -q 'arrival-literal' docs/site/index.html
+          grep -q 'arrival-envelope' docs/site/index.html
+          grep -q 'arrival-threshold' docs/site/index.html
+          grep -q 'class="sr-only" id="arrivalTitle"' docs/site/index.html
+          grep -q 'aria-label="Skip cinematic arrival and explore the Observatory"' docs/site/index.html
+          if grep -q 'Silent path\|Skip / Explore now\|arrival-title' docs/site/index.html; then echo 'Cinematic arrival must not regress to a text card' >&2; exit 1; fi
 
       - name: Validate inline Pages script syntax
         env:
