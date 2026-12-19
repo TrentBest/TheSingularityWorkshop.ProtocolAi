@@ -116,24 +116,146 @@ dialog{width:min(680px,calc(100% - 28px));border:1px solid #42617a;border-radius
 .touch-drive{display:none;position:absolute;left:14px;bottom:14px;z-index:9;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,42px);gap:5px;touch-action:none}.touch-drive button{min-width:44px;min-height:42px;padding:4px;border:1px solid #70e5ed88;border-radius:9px;background:#071b2be8;color:#d8faff;font:800 1rem ui-monospace,monospace;box-shadow:0 5px 18px #0008;touch-action:manipulation}.touch-drive button:active{background:#16445a;border-color:#a2f4ff}.touch-drive button:focus-visible{outline:2px solid #a2f4ff;outline-offset:3px}.touch-drive button[data-drive="ArrowUp"]{grid-column:2;grid-row:1}.touch-drive button[data-drive="ArrowLeft"]{grid-column:1;grid-row:2}.touch-drive button[data-drive="Enter"]{grid-column:2;grid-row:2}.touch-drive button[data-drive="ArrowRight"]{grid-column:3;grid-row:2}.touch-drive button[data-drive="ArrowDown"]{grid-column:2;grid-row:3}@media(max-width:680px){.touch-drive{display:grid}.tour-readout{right:10px;bottom:14px;width:min(310px,calc(100% - 190px));max-height:38vh;padding:11px}.tour-readout h2{font-size:.95rem}.tour-readout p{font-size:.72rem}.tour-record-code{font-size:.65rem}.tour-hud{left:10px;top:56px;max-width:calc(100% - 20px);font-size:.64rem}.tour-stations{padding:12px;gap:8px}.tour-stations button{min-height:74px;padding:9px;font-size:.68rem}.tour-stations button span{font-size:.58rem}}
 
 </style>
-<style>#protocolaiWebgl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;background:#071321}.tour-stage>.tour-stars,.tour-stage>.tour-horizon,.tour-stage>.tour-floor,.tour-stage>.tour-gate{display:none!important}.tour-stations{z-index:3}.tour-hud,.tour-crosshair,.tour-readout{z-index:4}.tour-stations button{backdrop-filter:blur(12px);background:linear-gradient(145deg,#10283ddd,#081725e8)}#tourRenderStatus{position:absolute;left:14px;bottom:14px;z-index:4;padding:6px 9px;border:1px solid #42617a;border-radius:7px;background:#071321dd;color:#9ce6bc;font:700 .62rem ui-monospace,monospace;letter-spacing:.1em}@media(max-width:680px){#tourRenderStatus{display:none}}</style></head>
+<style>#protocolaiWebgl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;background:#071321}.tour-stage>.tour-stars,.tour-stage>.tour-horizon,.tour-stage>.tour-floor,.tour-stage>.tour-gate{display:none!important}.tour-stations{z-index:3}.tour-hud,.tour-crosshair,.tour-readout{z-index:4}.tour-stations button{backdrop-filter:blur(12px);background:linear-gradient(145deg,#10283ddd,#081725e8)}#tourRenderStatus{position:absolute;left:14px;bottom:14px;z-index:4;padding:6px 9px;border:1px solid #42617a;border-radius:7px;background:#071321dd;color:#9ce6bc;font:700 .62rem ui-monospace,monospace;letter-spacing:.1em}@media(max-width:680px){#tourRenderStatus{display:none}}</style>
+<style id="cinematic-arrival">
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.arrival[hidden]{display:none!important}
+.arrival{position:fixed;inset:0;z-index:60;display:block;overflow:hidden;padding:0;background:#030812;isolation:isolate}
+.arrival-cosmos,.arrival-vignette{position:absolute;inset:0;pointer-events:none}
+.arrival-cosmos{background:radial-gradient(ellipse at 50% 48%,#19364b 0,#0a1728 36%,#030812 78%);animation:cosmos-breathe 9s ease-in-out infinite alternate}
+.arrival-cosmos:before,.arrival-cosmos:after{content:"";position:absolute;inset:-30%;background-image:radial-gradient(#d5faff 1px,transparent 1.7px),radial-gradient(#b9a1ff 1px,transparent 1.8px);background-size:97px 97px,151px 151px;background-position:0 0,42px 29px;opacity:.35;animation:star-drift 90s linear infinite}
+.arrival-cosmos:after{transform:scale(1.3);opacity:.15;animation-direction:reverse}
+.arrival-vignette{z-index:2;background:radial-gradient(ellipse at center,transparent 28%,#02050bc9 100%)}
+.arrival-art{position:absolute;inset:0;display:grid;place-items:center;perspective:1200px;z-index:1}
+.arrival-art svg{width:100%;height:100%;max-width:1600px;overflow:visible}
+.arrival-scene-glyph{opacity:0;visibility:hidden;transform:scale(.84) rotateX(7deg);transform-origin:center;transition:opacity 1.2s ease,transform 1.8s cubic-bezier(.2,.8,.2,1),visibility 0s linear 1.8s}
+.arrival-art[data-current="0"] [data-scene="0"],.arrival-art[data-current="1"] [data-scene="1"],.arrival-art[data-current="2"] [data-scene="2"],.arrival-art[data-current="3"] [data-scene="3"],.arrival-art[data-current="4"] [data-scene="4"]{opacity:1;visibility:visible;transform:scale(1) rotateX(0);transition-delay:0s}
+.arrival-scene-glyph path,.arrival-scene-glyph ellipse,.arrival-scene-glyph circle{vector-effect:non-scaling-stroke}
+.arrival-orbit ellipse{fill:none;stroke:#70e5ed55;stroke-width:1.5;stroke-dasharray:2 12;transform-origin:600px 360px;animation:orbit-spin 24s linear infinite}
+.arrival-particles circle{fill:#c5faff;filter:url(#arrivalBloom);animation:particle-gather 4.8s ease-in-out infinite alternate;transform-origin:600px 350px}
+.arrival-converge path{fill:none;stroke:#a8f7ff;stroke-width:2;stroke-linejoin:round;opacity:.7;animation:glyph-form 5s ease-in-out infinite alternate}
+.arrival-core{fill:#e9ffff;filter:url(#arrivalBloom);animation:core-pulse 3.8s ease-in-out infinite}
+.arrival-ray{stroke:#70e5ed55;stroke-width:1;stroke-dasharray:2 16}
+.arrival-halo{filter:url(#arrivalBlur);opacity:.5}
+.arrival-gridlines path{stroke:#70e5ed2c;stroke-width:1;stroke-dasharray:3 10}
+.arrival-nodes circle{fill:#16394c;stroke:#70e5ed77;stroke-width:2}
+.arrival-anchor circle:first-child{fill:#70e5ed13;stroke:#b9a1ff;stroke-width:2;stroke-dasharray:5 8;animation:orbit-spin 18s linear infinite}
+.arrival-anchor circle:nth-child(2){fill:none;stroke:#70e5ed;stroke-width:2}
+.arrival-anchor path{fill:none;stroke:#c5fbff;stroke-width:2}
+.arrival-address{stroke:#70e5ed;stroke-width:2;fill:none}
+.arrival-known{fill:#173b4c;stroke:#70e5ed88;stroke-width:2}
+.arrival-preserve-link{fill:none;stroke:#70e5ed;stroke-width:2;stroke-dasharray:4 12;animation:thread-flow 4s linear infinite}
+.arrival-literal{fill:#4b2c17aa;stroke:url(#arrivalAmber);stroke-width:3;stroke-linejoin:round;filter:url(#arrivalBloom);animation:literal-float 6s ease-in-out infinite}
+.arrival-literal-core{fill:#ffe2a2;filter:url(#arrivalBloom)}
+.arrival-containment{fill:none;stroke:#f2cb8266;stroke-width:2;stroke-dasharray:3 10}
+.arrival-event-rail{stroke:#70e5ed55;stroke-width:2;stroke-dasharray:2 16}
+.arrival-envelope{fill:#0d3548aa;stroke:#8ef3fa;stroke-width:2;filter:url(#arrivalBloom)}
+.arrival-envelope.e2{stroke:#c3aaff;fill:#241c45aa}.arrival-envelope.e3{stroke:#a4eec9;fill:#14392faa}
+.arrival-thread{fill:none;stroke:#a5efff;stroke-width:2;stroke-dasharray:8 12;animation:thread-flow 2.8s linear infinite}
+.arrival-pulse{fill:#e9ffff;filter:url(#arrivalBloom);animation:pulse-travel 4s ease-in-out infinite}
+.arrival-provenance{fill:#b9a1ff;stroke:#b9a1ff;stroke-width:1}
+.arrival-provenance path{fill:none;stroke:#b9a1ff88;stroke-dasharray:3 8}
+.arrival-approach{stroke:#70e5ed22;stroke-width:18;filter:url(#arrivalBlur)}
+.arrival-threshold path{stroke:#b9a1ff;stroke-width:3;filter:url(#arrivalBloom)}
+.arrival-blocked-signal{stroke:url(#arrivalBeam);stroke-width:4;stroke-dasharray:12 9;animation:thread-flow 1.8s linear infinite}
+.arrival-held{fill:#ffe5a8;filter:url(#arrivalBloom);animation:held-pulse 1.5s ease-in-out infinite}
+.arrival-host circle{fill:none;stroke:#9ce6bc88;stroke-width:2;stroke-dasharray:3 10}
+.arrival-host path{fill:#143c31aa;stroke:#9ce6bc;stroke-width:4;stroke-linejoin:round}
+.arrival-authority-key{stroke:#9ce6bc;stroke-width:3;fill:none}
+.arrival-controls{position:absolute;z-index:4;left:50%;bottom:clamp(18px,5vh,52px);transform:translateX(-50%);display:grid;justify-items:center;gap:18px;width:min(360px,80vw)}
+.arrival-progress{display:flex;gap:8px;width:100%}
+.arrival-progress span{height:2px;flex:1;border-radius:2px;background:#7b9bad44;transition:background .4s,box-shadow .4s}
+.arrival-progress span[aria-current="step"]{background:#a7f7ff;box-shadow:0 0 16px #70e5ed}
+.arrival-actions{display:flex;gap:18px;align-items:center}
+.arrival-actions button{width:42px;height:42px;border-radius:50%;border:1px solid #83dce877;background:#08182799;color:#d7fbff;font:24px/1 ui-sans-serif;cursor:pointer;backdrop-filter:blur(8px);transition:background .2s,transform .2s,border-color .2s}
+.arrival-actions button.primary{background:#153a4b99;border-color:#a7f7ff}
+.arrival-actions button:hover,.arrival-actions button:focus-visible{outline:2px solid #a7f7ff;outline-offset:4px;background:#20506a;transform:scale(1.08)}
+@keyframes cosmos-breathe{to{filter:brightness(1.35);transform:scale(1.04)}}
+@keyframes star-drift{to{transform:translate3d(6%,3%,0) rotate(8deg)}}
+@keyframes orbit-spin{to{transform:rotate(360deg)}}
+@keyframes particle-gather{to{transform:translate(calc((600px - var(--x,0px))*.04),0) scale(.55);opacity:.4}}
+@keyframes glyph-form{to{transform:rotate(8deg) scale(.9);opacity:1}}
+@keyframes core-pulse{50%{transform:scale(1.3);opacity:.65}}
+@keyframes thread-flow{to{stroke-dashoffset:-80}}
+@keyframes literal-float{50%{transform:translateY(-16px) rotate(5deg)}}
+@keyframes pulse-travel{0%{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(420px);opacity:0}}
+@keyframes held-pulse{50%{r:30;opacity:.55}}
+@media(max-width:680px){.arrival-art svg{width:150%;height:100%;max-width:none;transform:scale(1.12)}.arrival-controls{bottom:20px;width:min(240px,70vw)}.arrival-actions button{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.arrival-cosmos,.arrival-cosmos:before,.arrival-cosmos:after,.arrival-scene-glyph,.arrival-orbit ellipse,.arrival-particles circle,.arrival-converge path,.arrival-core,.arrival-preserve-link,.arrival-literal,.arrival-thread,.arrival-pulse,.arrival-held{animation:none!important;transition:none!important}.arrival-scene-glyph{transform:none!important}.arrival-cosmos:before,.arrival-cosmos:after{display:none}}
+</style>
+</head>
 <body>
 
 <section class="arrival" id="protocolArrival" data-protocolai-arrival="true" role="dialog" aria-modal="true" aria-labelledby="arrivalTitle" aria-describedby="arrivalCopy" hidden>
-  <div class="arrival-grid" aria-hidden="true"></div>
-  <div class="arrival-panel">
-    <div class="arrival-top"><span class="arrival-kicker">The Singularity Workshop · ProtocolAi</span><span class="arrival-count" id="arrivalCount">01 / 05</span></div>
-    <div class="arrival-scene" id="arrivalScene" aria-live="polite">
-      <h1 class="arrival-title" id="arrivalTitle">Meaning becomes <span>addressable.</span></h1>
-      <p class="arrival-copy" id="arrivalCopy">A language model can propose a name. Your application must own what that name means.</p>
-      <div class="arrival-proof" id="arrivalProof">Identity is not authority</div>
-    </div>
+  <h1 class="sr-only" id="arrivalTitle">The language of meaning, identity, provenance, and authority</h1>
+  <p class="sr-only" id="arrivalCopy" aria-live="polite">A field of possibilities gathers into an application-owned identity.</p>
+  <div class="arrival-cosmos" aria-hidden="true"></div>
+  <div class="arrival-vignette" aria-hidden="true"></div>
+  <div class="arrival-art" id="arrivalArt" data-current="0" aria-hidden="true">
+    <svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" role="presentation">
+      <defs>
+        <radialGradient id="arrivalGlow"><stop stop-color="#a7f7ff" stop-opacity=".95"/><stop offset=".32" stop-color="#70e5ed" stop-opacity=".42"/><stop offset="1" stop-color="#70e5ed" stop-opacity="0"/></radialGradient>
+        <linearGradient id="arrivalBeam" x1="0" x2="1"><stop stop-color="#70e5ed" stop-opacity="0"/><stop offset=".5" stop-color="#b9a1ff" stop-opacity=".95"/><stop offset="1" stop-color="#70e5ed" stop-opacity="0"/></linearGradient>
+        <linearGradient id="arrivalAmber" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bb"/><stop offset="1" stop-color="#d58d43"/></linearGradient>
+        <filter id="arrivalBlur"><feGaussianBlur stdDeviation="18"/></filter>
+        <filter id="arrivalBloom"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g class="arrival-scene-glyph" data-scene="0">
+        <circle class="arrival-halo" cx="600" cy="360" r="240" fill="url(#arrivalGlow)" opacity=".65"/>
+        <g class="arrival-orbit"><ellipse cx="600" cy="360" rx="340" ry="112"/><ellipse cx="600" cy="360" rx="340" ry="112" transform="rotate(60 600 360)"/><ellipse cx="600" cy="360" rx="340" ry="112" transform="rotate(120 600 360)"/></g>
+        <g class="arrival-particles">
+          <circle cx="175" cy="190" r="7"/><circle cx="280" cy="540" r="5"/><circle cx="410" cy="115" r="4"/><circle cx="820" cy="150" r="6"/><circle cx="1010" cy="285" r="5"/><circle cx="930" cy="570" r="8"/><circle cx="650" cy="635" r="4"/><circle cx="130" cy="390" r="4"/><circle cx="1080" cy="450" r="4"/><circle cx="480" cy="610" r="7"/><circle cx="740" cy="80" r="3"/><circle cx="350" cy="320" r="5"/><circle cx="850" cy="410" r="4"/><circle cx="520" cy="240" r="3"/>
+        </g>
+        <g class="arrival-converge" filter="url(#arrivalBloom)"><path d="M600 210 L680 320 L630 445 L520 425 L470 315 Z"/><path d="M600 250 L650 330 L600 405 L550 330 Z"/></g>
+        <circle class="arrival-core" cx="600" cy="350" r="26"/>
+        <path class="arrival-ray" d="M600 90V630M330 360H870"/>
+      </g>
+      <g class="arrival-scene-glyph" data-scene="1">
+        <circle class="arrival-halo" cx="600" cy="360" r="250" fill="url(#arrivalGlow)"/>
+        <g class="arrival-gridlines"><path d="M300 180H900M300 300H900M300 420H900M300 540H900M360 120V600M480 120V600M600 120V600M720 120V600M840 120V600"/></g>
+        <g class="arrival-nodes"><circle cx="360" cy="180" r="15"/><circle cx="480" cy="180" r="15"/><circle cx="720" cy="180" r="15"/><circle cx="840" cy="180" r="15"/><circle cx="360" cy="300" r="15"/><circle cx="480" cy="300" r="15"/><circle cx="720" cy="300" r="15"/><circle cx="840" cy="300" r="15"/><circle cx="360" cy="420" r="15"/><circle cx="480" cy="420" r="15"/><circle cx="720" cy="420" r="15"/><circle cx="840" cy="420" r="15"/><circle cx="360" cy="540" r="15"/><circle cx="480" cy="540" r="15"/><circle cx="720" cy="540" r="15"/><circle cx="840" cy="540" r="15"/></g>
+        <g class="arrival-anchor" filter="url(#arrivalBloom)"><circle cx="600" cy="360" r="76"/><circle cx="600" cy="360" r="48"/><path d="M600 250V470M490 360H710M522 282L678 438M678 282L522 438"/></g>
+        <circle class="arrival-core" cx="600" cy="360" r="18"/>
+        <g class="arrival-address"><path d="M600 456V580M570 550H630M580 580H620"/></g>
+      </g>
+      <g class="arrival-scene-glyph" data-scene="2">
+        <circle class="arrival-halo" cx="600" cy="360" r="240" fill="url(#arrivalGlow)"/>
+        <g class="arrival-known"><path d="M280 220H520M280 360H520M280 500H520"/><circle cx="330" cy="220" r="18"/><circle cx="410" cy="220" r="18"/><circle cx="490" cy="220" r="18"/><circle cx="330" cy="360" r="18"/><circle cx="410" cy="360" r="18"/><circle cx="490" cy="360" r="18"/><circle cx="330" cy="500" r="18"/><circle cx="410" cy="500" r="18"/><circle cx="490" cy="500" r="18"/></g>
+        <path class="arrival-preserve-link" d="M520 360 C610 360 610 360 735 360"/>
+        <g class="arrival-literal"><path d="M760 270L850 315L890 400L820 480L740 420L720 335Z"/><path d="M760 270L820 480M850 315L740 420M720 335L890 400"/></g>
+        <circle class="arrival-literal-core" cx="805" cy="375" r="16"/>
+        <path class="arrival-containment" d="M700 220Q930 160 940 360Q930 560 700 500"/>
+      </g>
+      <g class="arrival-scene-glyph" data-scene="3">
+        <circle class="arrival-halo" cx="600" cy="360" r="240" fill="url(#arrivalGlow)"/>
+        <path class="arrival-event-rail" d="M170 380H1030"/>
+        <g class="arrival-envelope e1"><path d="M250 270L350 320V440L250 490L150 440V320Z"/><path d="M150 320L250 380L350 320M250 380V490"/></g>
+        <g class="arrival-envelope e2"><path d="M550 230L660 285V435L550 490L440 435V285Z"/><path d="M440 285L550 350L660 285M550 350V490"/></g>
+        <g class="arrival-envelope e3"><path d="M870 270L970 320V440L870 490L770 440V320Z"/><path d="M770 320L870 380L970 320M870 380V490"/></g>
+        <path class="arrival-thread" d="M350 380H440M660 380H770"/>
+        <circle class="arrival-pulse" cx="350" cy="380" r="10"/>
+        <g class="arrival-provenance"><circle cx="250" cy="190" r="10"/><circle cx="550" cy="150" r="10"/><circle cx="870" cy="190" r="10"/><path d="M250 200L250 270M550 160V230M870 200V270"/></g>
+      </g>
+      <g class="arrival-scene-glyph" data-scene="4">
+        <circle class="arrival-halo" cx="600" cy="360" r="250" fill="url(#arrivalGlow)"/>
+        <path class="arrival-approach" d="M100 380H510"/>
+        <g class="arrival-threshold"><path d="M560 120V600M590 120V600M620 120V600M650 120V600"/><path d="M540 120H670M540 600H670"/></g>
+        <path class="arrival-blocked-signal" d="M100 380H530"/>
+        <circle class="arrival-held" cx="510" cy="380" r="20"/>
+        <g class="arrival-host"><path d="M760 250L850 300V420L760 470L670 420V300Z"/><path d="M720 360L750 390L810 320"/><circle cx="760" cy="360" r="130"/></g>
+        <path class="arrival-authority-key" d="M760 520V600M730 560H790M740 600H780"/>
+      </g>
+    </svg>
+  </div>
+  <div class="arrival-controls">
     <div class="arrival-progress" id="arrivalProgress" aria-hidden="true"><span aria-current="step"></span><span></span><span></span><span></span><span></span></div>
-    <div class="arrival-bottom">
-      <div class="arrival-actions"><button type="button" id="arrivalSkip">Skip / Explore now</button><button type="button" class="primary" id="arrivalNext">Continue →</button></div>
-      <span class="arrival-silent">Silent path · no audio · keyboard: ← → / Esc</span>
+    <div class="arrival-actions">
+      <button type="button" id="arrivalSkip" aria-label="Skip cinematic arrival and explore the Observatory">↗</button>
+      <button type="button" class="primary" id="arrivalNext" aria-label="Advance cinematic scene">→</button>
     </div>
   </div>
+  <span class="sr-only" id="arrivalCount">Scene 1 of 5</span>
+  <span class="sr-only" id="arrivalProof">Meaning gathers into an owned vocabulary.</span>
 </section>
 
 <div class="shell">
@@ -205,36 +327,39 @@ const title=document.getElementById('arrivalTitle');
 const copy=document.getElementById('arrivalCopy');
 const proof=document.getElementById('arrivalProof');
 const count=document.getElementById('arrivalCount');
+const art=document.getElementById('arrivalArt');
 const progress=[...document.querySelectorAll('#arrivalProgress span')];
 const next=document.getElementById('arrivalNext');
 const skip=document.getElementById('arrivalSkip');
 const replay=document.getElementById('replayArrival');
 const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const beats=[
- {title:'Enter the <span>Observatory.</span>',copy:'A model can propose a name, but a name is not yet an application contract. This is the Workshop station where meaning receives an owned identity.',proof:'ARRIVAL · PROTOCOLAI'},
- {title:'Own the <span>vocabulary.</span>',copy:'Your application defines the protocol and its symbols. The model may suggest; it does not mint trusted identities or decide what they mean.',proof:'PURPOSE · APPLICATION-OWNED'},
- {title:'Give meaning an <span>address.</span>',copy:'A recognized value maps to a stable integer symbol qualified by its protocol. Unknown text stays literal. Undefined or wrong-protocol references fail validation.',proof:'CAPABILITY · ENCODE / VALIDATE / RESOLVE'},
- {title:'Carry <span>provenance.</span>',copy:'ProtocolAi also defines typed, versioned event envelopes. Correlation, candidate and tested-checkout identities, workflow run/attempt/job, and evidence digests stay explicit. The host verifies the claims.',proof:'COMPOSITION · EVENTENVELOPE V1'},
- {title:'Keep the <span>authority.</span>',copy:'GrammarAi structures. CommandAi represents typed intent. The consuming host still owns context, policy, authorization, approval, and execution. This browser instrument is a teaching fixture, not live package execution.',proof:'PROOF · SOURCE / TESTS / HOST BOUNDARY'}
+ {title:'Meaning gathers into possibility.',copy:'Many candidate forms converge into one coherent semantic field.',proof:'MEANING · POSSIBILITY → FORM'},
+ {title:'Identity becomes addressable.',copy:'One application-owned symbol is anchored within its protocol; neighboring concepts remain distinct.',proof:'IDENTITY · OWNED / QUALIFIED / STABLE'},
+ {title:'The unknown remains intact.',copy:'Unrecognized meaning is preserved as a literal rather than being forced into a false identity.',proof:'UNKNOWN · PRESERVED, NOT INVENTED'},
+ {title:'Events carry their provenance.',copy:'Typed envelopes connect distinct moments while correlation and causal relationships remain visible.',proof:'EVENT · TYPED / CORRELATED / TRACEABLE'},
+ {title:'Authority remains with the host.',copy:'An identity can approach the boundary, but only the consuming host can authorize passage.',proof:'AUTHORITY · IDENTITY IS NOT PERMISSION'}
 ];
 let index=0,timer=null;
 function render(){
  const beat=beats[index];
- const scene=document.getElementById('arrivalScene');
- scene.classList.remove('arrival-scene');void scene.offsetWidth;scene.classList.add('arrival-scene');
- title.innerHTML=beat.title;copy.textContent=beat.copy;proof.textContent=beat.proof;
- count.textContent=String(index+1).padStart(2,'0')+' / 05';
+ art.dataset.current=String(index);
+ title.textContent=beat.title;
+ copy.textContent=beat.copy;
+ proof.textContent=beat.proof;
+ count.textContent='Scene '+(index+1)+' of '+beats.length;
  progress.forEach((item,i)=>{if(i===index)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current')});
- next.textContent=index===beats.length-1?'Enter Observatory →':'Continue →';
+ next.setAttribute('aria-label',index===beats.length-1?'Enter the Observatory':'Advance cinematic scene');
 }
 function clear(){if(timer!==null){clearTimeout(timer);timer=null}}
 function close(){clear();overlay.hidden=true;if(window.__protocolAiEnter){window.__protocolAiEnter()}else{shell.inert=false;replay.focus()}}
 function advance(){if(index===beats.length-1){close();return}index++;render();schedule()}
-function schedule(){clear();if(!reduced&&!overlay.hidden)timer=setTimeout(advance,4700)}
-function start(){clear();index=0;shell.inert=true;overlay.hidden=false;render();document.getElementById('arrivalSkip').focus();schedule()}
+function schedule(){clear();if(!reduced&&!overlay.hidden)timer=setTimeout(advance,5200)}
+function start(){clear();index=0;shell.inert=true;overlay.hidden=false;render();skip.focus();schedule()}
 next.addEventListener('click',advance);
 skip.addEventListener('click',close);
 replay.addEventListener('click',start);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clear();else schedule()});
 document.addEventListener('keydown',event=>{
  if(overlay.hidden)return;
  if(event.key==='Escape'){event.preventDefault();close()}
@@ -242,7 +367,7 @@ document.addEventListener('keydown',event=>{
  else if(event.key==='ArrowLeft'){event.preventDefault();clear();index=Math.max(0,index-1);render();schedule()}
 });
 start();
-})();
+})();;
 
 (()=>{'use strict';
 const $=id=>document.getElementById(id), candidate=$('candidate');
