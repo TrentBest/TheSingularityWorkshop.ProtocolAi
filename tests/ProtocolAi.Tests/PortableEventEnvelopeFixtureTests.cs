@@ -122,11 +122,11 @@ public sealed class PortableEventEnvelopeFixtureTests
         Assert.Equal("TheSingularityWorkshop.ProtocolAi.EventEnvelope",
             root.GetProperty("fixtureSet").GetString());
         Assert.Equal(1, root.GetProperty("schemaVersion").GetInt32());
-        Assert.Equal("1.5.0", root.GetProperty("revision").GetString());
+        Assert.Equal("1.6.0", root.GetProperty("revision").GetString());
 
         var scenarios = root.GetProperty("scenarios").EnumerateArray().ToArray();
-        Assert.Equal(19, scenarios.Length);
-        Assert.Equal(19, scenarios.Select(x => x.GetProperty("id").GetString()).Distinct().Count());
+        Assert.Equal(20, scenarios.Length);
+        Assert.Equal(20, scenarios.Select(x => x.GetProperty("id").GetString()).Distinct().Count());
         foreach (var scenario in scenarios)
             Assert.True(File.Exists(Fixture(scenario.GetProperty("file").GetString()!)));
     }
