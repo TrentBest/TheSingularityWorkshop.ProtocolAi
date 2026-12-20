@@ -226,4 +226,89 @@ public sealed class PortableEventEnvelopeFixtureTests
         }
     }
 
+
+    public static IEnumerable<object[]> ManifestScenarios()
+    {
+        using var manifest = System.Text.Json.JsonDocument.Parse(
+            File.ReadAllText(Fixture("manifest.json")));
+
+        return manifest.RootElement.GetProperty("scenarios")
+            .EnumerateArray()
+            .Select(scenario => new object[]
+            {
+                scenario.GetProperty("id").GetString()!,
+                scenario.GetProperty("file").GetString()!,
+                scenario.GetProperty("expect").GetString()!
+            })
+            .ToArray();
+    }
+
+    [Theory]
+    [MemberData(nameof(ManifestScenarios))]
+    public void Manifest_declared_expectation_is_executed(
+        string scenarioId, string fileName, string expectation)
+    {
+        var json = File.ReadAllText(Fixture(fileName));
+
+        switch (expectation)
+        {
+            case "reject-envelope":
+                Assert.ThrowsAny<Exception>(() => ProtocolEventEnvelopeJson.Deserialize(json));
+                break;
+
+            case "accept-envelope":
+                _ = ProtocolEventEnvelopeJson.Deserialize(json);
+                break;
+
+            case "accept-envelope-reject-typed-payload":
+            {
+                var envelope = ProtocolEventEnvelopeJson.Deserialize(json);
+                Assert.ThrowsAny<Exception>(() => DeserializeTypedPayload(envelope));
+                break;
+            }
+
+            case "accept-envelope-and-typed-payload":
+            {
+                var envelope = ProtocolEventEnvelopeJson.Deserialize(json);
+                DeserializeTypedPayload(envelope);
+                break;
+            }
+
+            default:
+                throw new InvalidOperationException(
+                    $"Fixture scenario '{scenarioId}' declares unknown expectation '{expectation}'.");
+        }
+    }
+
+    private static void DeserializeTypedPayload(ProtocolEventEnvelope envelope)
+    {
+        switch (envelope.Kind)
+        {
+            case ProtocolEventKind.ObserverRegistrationRequested:
+                _ = ProtocolTypedEventEnvelope.DeserializePayload<ProtocolObserverRegistrationRequest>(envelope);
+                break;
+            case ProtocolEventKind.ObserverRegistrationAcknowledged:
+                _ = ProtocolTypedEventEnvelope.DeserializePayload<ProtocolObserverRegistrationAcknowledgement>(envelope);
+                break;
+            case ProtocolEventKind.SourceEvent:
+                _ = ProtocolTypedEventEnvelope.DeserializePayload<ProtocolSourceEvent>(envelope);
+                break;
+            case ProtocolEventKind.ObserverEvaluation:
+                _ = ProtocolTypedEventEnvelope.DeserializePayload<ProtocolObserverEvaluation>(envelope);
+                break;
+            case ProtocolEventKind.GateTransition:
+                _ = ProtocolTypedEventEnvelope.DeserializePayload<ProtocolGateTransition>(envelope);
+                break;
+            case ProtocolEventKind.DownstreamNotification:
+                _ = ProtocolTypedEventEnvelope.DeserializePayload<ProtocolDownstreamNotification>(envelope);
+                break;
+            case ProtocolEventKind.CommandAccepted:
+            case ProtocolEventKind.CommandRejected:
+            case ProtocolEventKind.CommandCompleted:
+                _ = ProtocolTypedEventEnvelope.DeserializePayload<ProtocolCommandOutcome>(envelope);
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(envelope), envelope.Kind, "Unsupported event kind.");
+        }
+    }
 }
