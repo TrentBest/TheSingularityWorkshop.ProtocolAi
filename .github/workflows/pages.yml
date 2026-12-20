@@ -142,6 +142,7 @@ jobs:
               "arrival-threshold",
               'class="sr-only" id="arrivalTitle"',
               'id="arrivalSkip"',
+              'aria-label="FSM_API adoption: playground driver; core package independent"',
               'id="arrivalNext"',
           ]
           for marker in required_html:
