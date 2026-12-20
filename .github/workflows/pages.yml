@@ -106,6 +106,8 @@ jobs:
               "e.movementX",
               "e.movementY",
               "wrapDegrees",
+              "function blockedAt(px,worldZ)",
+              "blockedAt(nextX,z+3.5)",
               "pitch=clamp",
               "Deck 02 · Event Exchange Chamber",
               "Typed events cross the threshold",
