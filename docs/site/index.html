@@ -453,7 +453,7 @@ function tickMotion(now){motionFrame=0;if(tour.hidden||document.hidden)return;co
  if(!blockedAt(nextX,z+3.5))x=nextX;if(!blockedAt(x,nextZ+3.5))z=nextZ;
  const speed=Math.hypot(velocityForward,velocityStrafe);if(speed>.12){bobPhase+=dt*speed*2.15;bob=Math.sin(bobPhase)*.038*Math.min(1,speed/2.5)}else bob*=Math.exp(-dt*10);
  updateWorld();
- const active=[...heldKeys].some(k=>movementKeys.has(k));if(active||speed>.035||Math.abs(bob)>.001)motionFrame=requestAnimationFrame(tickMotion);else{velocityForward=0;velocityStrafe=0;bob=0;lastMotionTime=0;updateWorld()}
+ const active=forward!==0||strafe!==0||turn!==0;if(active||speed>.035||Math.abs(bob)>.001)motionFrame=requestAnimationFrame(tickMotion);else{velocityForward=0;velocityStrafe=0;bob=0;lastMotionTime=0;updateWorld()}
 }
 function setHeld(key,down){const normalized=key.toLowerCase();if(!movementKeys.has(normalized)||tour.hidden)return;if(down)heldKeys.add(normalized);else heldKeys.delete(normalized);if(down)requestMotion()}
 document.querySelectorAll('[data-drive]').forEach(button=>{const key=button.dataset.drive;button.addEventListener('pointerdown',e=>{if(key==='Enter')return;e.preventDefault();button.setPointerCapture(e.pointerId);setHeld(key,true)});const release=e=>{if(key!=='Enter')setHeld(key,false);if(button.hasPointerCapture(e.pointerId))button.releasePointerCapture(e.pointerId)};button.addEventListener('pointerup',release);button.addEventListener('pointercancel',release);button.addEventListener('lostpointercapture',()=>{if(key!=='Enter')setHeld(key,false)});button.addEventListener('click',()=>{if(key==='Enter')inspect()})});
