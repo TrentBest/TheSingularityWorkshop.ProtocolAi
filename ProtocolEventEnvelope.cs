@@ -147,6 +147,8 @@ public sealed class ProtocolEventEnvelope
         PayloadJson = payloadJson;
         IdempotencyKey = Optional(idempotencyKey, nameof(idempotencyKey), 128);
         CausationId = Optional(causationId, nameof(causationId), 128);
+        if (string.Equals(CausationId, MessageId, StringComparison.Ordinal))
+            throw new ArgumentException("A message cannot identify itself as its own cause.", nameof(causationId));
         if (RequiresProvenance(kind) && provenance is null)
             throw new ArgumentException($"Event kind '{kind}' requires exact-candidate provenance.", nameof(provenance));
         Provenance = provenance;
@@ -166,6 +168,8 @@ public sealed class ProtocolEventEnvelope
             throw new ArgumentException(
                 "Only gate transitions may identify a superseded message.", nameof(supersedesMessageId));
         SupersedesMessageId = Optional(supersedesMessageId, nameof(supersedesMessageId), 128);
+        if (string.Equals(SupersedesMessageId, MessageId, StringComparison.Ordinal))
+            throw new ArgumentException("A gate transition cannot supersede itself.", nameof(supersedesMessageId));
         if (IsCommandOutcome(kind) && IdempotencyKey is null)
             throw new ArgumentException("Command outcome messages require an idempotency key.", nameof(idempotencyKey));
     }
