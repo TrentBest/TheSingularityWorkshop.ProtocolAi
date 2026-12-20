@@ -1,7 +1,7 @@
 {
   "fixtureSet": "TheSingularityWorkshop.ProtocolAi.EventEnvelope",
   "schemaVersion": 1,
-  "revision": "1.5.0",
+  "revision": "1.6.0",
   "scenarios": [
     {
       "id": "envelope.source-event.valid",
@@ -97,6 +97,11 @@
       "id": "envelope.supersession.self-reference",
       "file": "self-supersession.json",
       "expect": "reject-envelope"
+    },
+    {
+      "id": "envelope.downstream-notification.revision-mismatch",
+      "file": "downstream-notification-revision-mismatch.json",
+      "expect": "accept-envelope-reject-typed-payload"
     }
   ]
 }
