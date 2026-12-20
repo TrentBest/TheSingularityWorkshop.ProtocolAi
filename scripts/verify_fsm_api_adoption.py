@@ -2,7 +2,7 @@
 """Fail-closed, exact-commit FSM_API playground-adoption evidence gate."""
 from __future__ import annotations
 import argparse, json, subprocess, sys, time
-from datetime import datetime
+from datetime import datetime, timezone
 
 REPOSITORY = "TrentBest/TheSingularityWorkshop.ProtocolAi"
 DEVELOPMENT = "development"
@@ -78,7 +78,7 @@ def verify_exact_head(sha, timeout_seconds=3600, poll_seconds=20):
             selected[workflow["file"]]={"run_id":run["id"],"run_attempt":run.get("run_attempt",1),"html_url":run.get("html_url")}
         if not pending:
             return {"status":"FULL_PASS","repository":REPOSITORY,"branch":DEVELOPMENT,"source_sha":sha,
-              "validation_runs":selected,"evaluated_at_utc":datetime.now().astimezone().isoformat(),
+              "validation_runs":selected,"evaluated_at_utc":datetime.now(timezone.utc).isoformat(),
               "publication":"excluded; NuGet publish job must remain skipped","pages":"excluded"}
         if time.monotonic()>=deadline: raise GateError("timed out waiting for exact-head validation workflows: "+", ".join(pending))
         time.sleep(poll_seconds)
