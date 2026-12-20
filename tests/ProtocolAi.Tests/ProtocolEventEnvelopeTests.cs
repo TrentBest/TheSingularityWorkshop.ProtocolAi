@@ -123,6 +123,25 @@ public sealed class ProtocolEventEnvelopeTests
     }
 
     [Fact]
+    public void Deserialize_rejects_self_referential_causation_and_supersession()
+    {
+        var causation = System.Text.Json.Nodes.JsonNode.Parse(
+            ProtocolEventEnvelopeJson.Serialize(SourceEvent()))!.AsObject();
+        causation["causationId"] = "message-1";
+        Assert.Throws<ArgumentException>(() =>
+            ProtocolEventEnvelopeJson.Deserialize(causation.ToJsonString()));
+
+        var gate = new ProtocolEventEnvelope("message-1", "c1", "CiAi",
+            ProtocolEventKind.GateTransition, DateTimeOffset.UtcNow, "{}",
+            provenance: Provenance(), causalRevision: 1);
+        var supersession = System.Text.Json.Nodes.JsonNode.Parse(
+            ProtocolEventEnvelopeJson.Serialize(gate))!.AsObject();
+        supersession["supersedesMessageId"] = "message-1";
+        Assert.Throws<ArgumentException>(() =>
+            ProtocolEventEnvelopeJson.Deserialize(supersession.ToJsonString()));
+    }
+
+    [Fact]
     public void Gate_transitions_can_name_the_superseded_message()
     {
         var envelope = new ProtocolEventEnvelope("m2", "c1", "CiAi",
