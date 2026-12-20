@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Test fail-closed adoption evidence verifier
-        run: python -m unittest scripts.tests.test_verify_fsm_api_adoption -v
+        run: python -m unittest discover -s scripts/tests -p 'test_verify_fsm_api_adoption.py' -v
       - name: Require exact-head build and Sith evidence
         env:
           GH_TOKEN: ${{ github.token }}
