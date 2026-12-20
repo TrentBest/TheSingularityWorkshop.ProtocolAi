@@ -175,6 +175,18 @@ public sealed class PortableEventEnvelopeFixtureTests
     }
 
 
+    [Fact]
+    public void Portable_downstream_notification_revision_mismatch_is_rejected_by_typed_reader()
+    {
+        var envelope = ProtocolEventEnvelopeJson.Deserialize(
+            File.ReadAllText(Fixture("downstream-notification-revision-mismatch.json")));
+
+        Assert.Equal(ProtocolEventKind.DownstreamNotification, envelope.Kind);
+        Assert.Equal(9, envelope.CausalRevision);
+        Assert.Throws<ArgumentException>(() =>
+            ProtocolTypedEventEnvelope.DeserializePayload<ProtocolDownstreamNotification>(envelope));
+    }
+
     [Theory]
     [InlineData("valid-observer-registration-request.json", ProtocolEventKind.ObserverRegistrationRequested)]
     [InlineData("valid-observer-registration-acknowledgement.json", ProtocolEventKind.ObserverRegistrationAcknowledged)]
