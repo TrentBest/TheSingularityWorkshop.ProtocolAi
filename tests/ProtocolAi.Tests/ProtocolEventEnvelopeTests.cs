@@ -110,6 +110,19 @@ public sealed class ProtocolEventEnvelopeTests
     }
 
     [Fact]
+    public void Envelope_rejects_self_referential_causation_and_supersession()
+    {
+        Assert.Throws<ArgumentException>(() => new ProtocolEventEnvelope(
+            "same-message", "c1", "producer", ProtocolEventKind.ObserverRegistrationRequested,
+            DateTimeOffset.UtcNow, "{}", causationId: "same-message"));
+
+        Assert.Throws<ArgumentException>(() => new ProtocolEventEnvelope(
+            "same-message", "c1", "CiAi", ProtocolEventKind.GateTransition,
+            DateTimeOffset.UtcNow, "{}", provenance: Provenance(), causalRevision: 1,
+            supersedesMessageId: "same-message"));
+    }
+
+    [Fact]
     public void Gate_transitions_can_name_the_superseded_message()
     {
         var envelope = new ProtocolEventEnvelope("m2", "c1", "CiAi",
