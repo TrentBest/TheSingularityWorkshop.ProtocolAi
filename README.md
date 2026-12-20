@@ -10,6 +10,9 @@
 
 [![ProtocolAi Pages](https://img.shields.io/website?url=https%3A%2F%2Ftrentbest.github.io%2FTheSingularityWorkshop.ProtocolAi%2F&label=Pages&style=flat-square)](https://trentbest.github.io/TheSingularityWorkshop.ProtocolAi/)
 [![Pages workflow](https://img.shields.io/github/actions/workflow/status/TrentBest/TheSingularityWorkshop.ProtocolAi/pages.yml?branch=development&style=flat-square&label=Pages%20build)](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/workflows/pages.yml)
+[![FSM_API validation](https://img.shields.io/github/actions/workflow/status/TrentBest/TheSingularityWorkshop.ProtocolAi/fsm-api-adoption.yml?branch=development&style=flat-square&label=FSM_API%20validation)](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/workflows/fsm-api-adoption.yml)
+
+[![FSM_API adoption: playground driver; core package independent](https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.ProtocolAi/development/assets/fsm-api-adoption.svg)](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/blob/development/docs/FSM_API_ADOPTION.md)
 
 **Enter the [ProtocolAi Identity & Event Observatory](https://trentbest.github.io/TheSingularityWorkshop.ProtocolAi/)** — an immersive, first-person warehouse of semantic contracts, stable identities, and typed event handoffs.
 
