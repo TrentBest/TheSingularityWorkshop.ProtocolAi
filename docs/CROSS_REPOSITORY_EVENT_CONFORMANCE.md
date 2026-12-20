@@ -7,7 +7,7 @@
 
 # Cross-Repository Event Conformance Plan
 
-**Status:** Integration plan; a partial CiAi producer-side typed-envelope exercise exists, while exact-pinned consumer and host-side interoperability evidence remain outstanding.  
+**Status:** Integration plan; CiAi has producer-side typed-envelope evidence against an exact ProtocolAi source pin, but consumer-side fixture execution and host-side interoperability evidence remain outstanding.  
 **Protocol baseline:** ProtocolAi event envelope schema v1 and typed payload contracts.
 
 ## Purpose and ownership
@@ -152,8 +152,9 @@ After that decision, CommandAi owns its proposal/command identity semantics and 
 ## Current acceptance state
 
 - ProtocolAi v1 schema, typed payload contracts, and local validation/conformance tests: implemented and documented.
-- CiAi producer-side typed source-event mapping: partially exercised by Cog Ecosystem Integration #1165, but not exact-pinned to its verified ProtocolAi submodule; this is not end-to-end host interoperability.
-- GrammarAi, CommandAi, and FSM_Execution/host consumer interoperability: not yet evidenced.
+- CiAi producer-side typed source-event mapping: exercised by Cog Ecosystem Integration [#1234](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/actions/runs/50420352792), which checked out and verified the exact ProtocolAi source commit recorded above. This is producer-side evidence only; it does not prove that CiAi consumes the current portable fixture revision 1.5.0 or establish end-to-end host interoperability.
+- CiAi's exact-head full contract verification remains outstanding: run [#1901](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/actions/runs/50420353015) failed its harness gate because pinned-revision test literals lagged the verified implementation constants; the subsequent source correction still needs a successful exact-head run.
+- GrammarAi, CommandAi, and FSM_Execution/host consumer interoperability: not yet evidenced against the current ProtocolAi fixture revision 1.5.0.
 - Host durable inbox/outbox, deduplication, replay, causal-gap buffering, and delivery guarantees: specified by ProtocolAi, but implementation evidence must come from the owning hosts.
 - No release or package publication is implied or authorized.
 
