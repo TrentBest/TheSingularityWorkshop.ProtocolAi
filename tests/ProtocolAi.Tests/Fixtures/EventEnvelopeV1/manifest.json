@@ -1,7 +1,7 @@
 {
   "fixtureSet": "TheSingularityWorkshop.ProtocolAi.EventEnvelope",
   "schemaVersion": 1,
-  "revision": "1.4.0",
+  "revision": "1.5.0",
   "scenarios": [
     {
       "id": "envelope.source-event.valid",
@@ -87,6 +87,16 @@
       "id": "envelope.command.rejected",
       "file": "valid-command-rejected.json",
       "expect": "accept-envelope-and-typed-payload"
+    },
+    {
+      "id": "envelope.causation.self-reference",
+      "file": "self-causation.json",
+      "expect": "reject-envelope"
+    },
+    {
+      "id": "envelope.supersession.self-reference",
+      "file": "self-supersession.json",
+      "expect": "reject-envelope"
     }
   ]
 }
