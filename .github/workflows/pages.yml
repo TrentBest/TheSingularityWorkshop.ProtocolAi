@@ -69,7 +69,7 @@ jobs:
               "all nine v1 event kinds",
               "A message cannot name itself as its cause",
               "exact verified ProtocolAi submodule pin",
-              "1.4.0 · 17 scenarios",
+              "1.5.0 · 19 scenarios",
               "196,608 chars",
               'data-jazz-hands="true"',
               "JAZZ HANDS",
@@ -158,7 +158,7 @@ jobs:
               raise SystemExit("Cinematic arrival regressed to visible text-card copy")
 
           required_manifest = [
-              '"revision": "1.4.0"',
+              '"revision": "1.5.0"',
               '"id": "envelope.gate-transition.valid"',
               '"id": "envelope.downstream-notification.valid"',
               '"id": "envelope.source-event.valid"',
@@ -172,8 +172,8 @@ jobs:
           for marker in required_manifest:
               if marker not in manifest:
                   raise SystemExit(f"Missing EventEnvelope fixture marker: {marker}")
-          if manifest.count('"id":') != 17:
-              raise SystemExit(f"Expected 17 EventEnvelope fixture scenarios, found {manifest.count(chr(34) + 'id' + chr(34) + ':')}")
+          if manifest.count('"id":') != 19:
+              raise SystemExit(f"Expected 19 EventEnvelope fixture scenarios, found {manifest.count(chr(34) + 'id' + chr(34) + ':')}")
           PY
 
       - name: Validate inline Pages script syntax
