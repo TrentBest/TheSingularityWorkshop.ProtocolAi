@@ -41,7 +41,7 @@ ProtocolAi should publish source-controlled, deterministic JSON fixtures (or equ
 
 Fixtures must be version-pinned, deterministic, and safe to reuse across repositories. Each host records the ProtocolAi contract version and fixture-set revision it tested.
 
-**Current shared fixture pack:** revision `1.5.0`, 19 manifest scenarios. It now includes valid portable typed examples for all nine v1 event kinds (the three command outcome kinds are separate fixtures), alongside malformed-envelope, malformed-payload, metadata, and schema-version rejection cases. The test suite verifies each newly added valid fixture against its exact typed payload contract. The pack proves ProtocolAi parsing and kind/payload pairing only; it does not prove producer trust, evidence authenticity, delivery, deduplication, replay, or host authorization.
+**Current shared fixture pack:** revision `1.6.0`, 20 manifest scenarios. It now includes valid portable typed examples for all nine v1 event kinds (the three command outcome kinds are separate fixtures), alongside malformed-envelope, malformed-payload, metadata, and schema-version rejection cases. The test suite verifies each newly added valid fixture against its exact typed payload contract. The pack proves ProtocolAi parsing and kind/payload pairing only; it does not prove producer trust, evidence authenticity, delivery, deduplication, replay, or host authorization.
 
 ## Host integration matrix
 
@@ -114,7 +114,7 @@ The local suite retains deterministic in-code tests for broad contract coverage 
 
 - Fixture directory: `tests/ProtocolAi.Tests/Fixtures/EventEnvelopeV1/`
 - Fixture manifest: `manifest.json`
-- Fixture-set revision: `1.5.0` (19 portable scenarios; all nine typed v1 event kinds represented)
+- Fixture-set revision: `1.6.0` (20 portable scenarios; all nine typed v1 event kinds represented)
 - Stable scenario IDs are declared in the manifest and asserted by `PortableEventEnvelopeFixtureTests`.
 
 | Contract area | Executable tests / fixtures |
@@ -123,9 +123,9 @@ The local suite retains deterministic in-code tests for broad contract coverage 
 | Command outcome kind/payload agreement | `ProtocolEventContractConformanceTests.Command_payload_outcome_must_match_the_envelope_event_kind` |
 | Envelope shape, schema/version, required fields, timestamps, provenance, causal metadata, limits, duplicate properties, and extension behavior | `ProtocolEventEnvelopeTests` |
 | Payload required fields, enum behavior, event-kind pairing, typed causal metadata, and source/notification contracts | `ProtocolEventPayloadTests` |
-| Portable source event, command completion, valid gate transition, valid downstream notification, unsupported schema version, kind/payload mismatch, nested and outer duplicate properties, missing timestamp, missing gate causal revision, missing command idempotency key, malformed evidence digest, self-causation, and self-supersession | `PortableEventEnvelopeFixtureTests` |
+| Portable source event, command completion, valid gate transition, valid downstream notification, unsupported schema version, kind/payload mismatch, nested and outer duplicate properties, missing timestamp, missing gate causal revision, downstream notification envelope/payload revision mismatch, missing command idempotency key, malformed evidence digest, self-causation, and self-supersession | `PortableEventEnvelopeFixtureTests` |
 
-The fixture set is a portable baseline, not the complete negative/edge-case inventory described above. Revision `1.5.0` contains 19 stable scenarios: valid typed examples for observer registration request/acknowledgement, source event, observer evaluation, gate transition, downstream notification, and command accepted/rejected/completed, plus representative malformed schema, duplicate-property, missing metadata, malformed provenance/digest, missing idempotency, and kind/payload mismatch cases. The tests verify every added valid fixture against its exact typed payload contract and assert the manifest revision, scenario count, and unique IDs. Gate/downstream tests also verify positive causal revision, superseded-message metadata, envelope/payload revision agreement, shared work correlation and candidate SHA, and the downstream notification's causation link. Another repository can consume the JSON files directly and record this exact fixture-set revision; it does not need a ProtocolAi package reference merely to read the fixtures. Do not claim cross-repository conformance until host repositories report their own commit/run evidence.
+The fixture set is a portable baseline, not the complete negative/edge-case inventory described above. Revision `1.5.0` contains 20 stable scenarios: valid typed examples for observer registration request/acknowledgement, source event, observer evaluation, gate transition, downstream notification, and command accepted/rejected/completed, plus representative malformed schema, duplicate-property, missing metadata, malformed provenance/digest, missing idempotency, and kind/payload mismatch cases. The tests verify every added valid fixture against its exact typed payload contract, reject the portable downstream-notification envelope/payload revision-mismatch fixture at the typed-reader boundary, and assert the manifest revision, scenario count, and unique IDs. Gate/downstream tests also verify positive causal revision, superseded-message metadata, envelope/payload revision agreement (including a portable negative mismatch fixture), shared work correlation and candidate SHA, and the downstream notification's causation link. Another repository can consume the JSON files directly and record this exact fixture-set revision; it does not need a ProtocolAi package reference merely to read the fixtures. Do not claim cross-repository conformance until host repositories report their own commit/run evidence.
 
 For the operational-vocabulary decision and the explicit handler/execution boundary, see [Operational Vocabulary and Execution Boundary](OPERATIONAL_VOCABULARY_AND_EXECUTION_BOUNDARY.md).
 
@@ -152,9 +152,9 @@ After that decision, CommandAi owns its proposal/command identity semantics and 
 ## Current acceptance state
 
 - ProtocolAi v1 schema, typed payload contracts, and local validation/conformance tests: implemented and documented.
-- CiAi producer-side typed source-event mapping: exercised by Cog Ecosystem Integration [#1234](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/actions/runs/50420352792), which checked out and verified the exact ProtocolAi source commit recorded above. This is producer-side evidence only; it does not prove that CiAi consumes the current portable fixture revision 1.5.0 or establish end-to-end host interoperability.
+- CiAi producer-side typed source-event mapping: exercised by Cog Ecosystem Integration [#1234](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/actions/runs/50420352792), which checked out and verified the exact ProtocolAi source commit recorded above. This is producer-side evidence only; it does not prove that CiAi consumes the current portable fixture revision 1.6.0 or establish end-to-end host interoperability.
 - CiAi's exact-head full contract verification remains outstanding: run [#1901](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/actions/runs/50420353015) failed its harness gate because pinned-revision test literals lagged the verified implementation constants; the subsequent source correction still needs a successful exact-head run.
-- GrammarAi, CommandAi, and FSM_Execution/host consumer interoperability: not yet evidenced against the current ProtocolAi fixture revision 1.5.0.
+- GrammarAi, CommandAi, and FSM_Execution/host consumer interoperability: not yet evidenced against the current ProtocolAi fixture revision 1.6.0.
 - Host durable inbox/outbox, deduplication, replay, causal-gap buffering, and delivery guarantees: specified by ProtocolAi, but implementation evidence must come from the owning hosts.
 - No release or package publication is implied or authorized.
 
