@@ -79,7 +79,7 @@ jobs:
               'id="openFieldTour"',
               'id="fieldTour"',
               'aria-label="Observatory stations"',
-              "Touch pad / WASD move · drag to look on touch · click MOUSE LOOK for mouse",
+              "WASD / arrows move · hold Shift to sprint · mouse look · drag to look on touch",
               'id="tourInteract"',
               'id="tourReadoutCode"',
               'id="tourSourceLink"',
