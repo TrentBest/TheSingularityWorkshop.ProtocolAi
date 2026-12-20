@@ -102,6 +102,7 @@ jobs:
               "hold Shift to sprint",
               "velocityForward+=(targetForward-velocityForward)*blend",
               "q.bob||0",
+              "const active=forward!==0||strafe!==0||turn!==0",
               'id="mouseLookToggle"',
               "stage.requestPointerLock()",
               "document.addEventListener('pointerlockchange'",
@@ -223,7 +224,7 @@ jobs:
           test "$(grep -o 'id="closeFieldTour"' docs/site/index.html | wc -l)" -eq 1
           grep -q 'function close(){clear();overlay.hidden=true;if(window.__protocolAiEnter)' docs/site/index.html
           grep -q 'tour-exit' docs/site/index.html
-          grep -q 'window.__protocolAiPosition={x,z,yaw,pitch,selected}' docs/site/index.html
+          grep -q 'window.__protocolAiPosition={x,z,yaw,pitch,bob,selected}' docs/site/index.html
 
           grep -q '__SOURCE_SHA__' docs/site/index.html
           grep -q '__PAGES_RUN_ID__' docs/site/index.html
