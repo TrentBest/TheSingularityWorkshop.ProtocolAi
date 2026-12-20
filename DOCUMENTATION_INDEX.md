@@ -25,6 +25,7 @@ ProtocolAi gives application-owned vocabulary values stable, protocol-qualified 
 | Understand host-side interoperability proof still required | [Cross-repository event conformance plan](docs/CROSS_REPOSITORY_EVENT_CONFORMANCE.md) |
 | See identity, literal, and resolution flows | [Gallery](docs/GALLERY.md) |
 | Explore the cinematic Pages destination and understand its evidence boundary | [Living Documentation](docs/LIVING_DOCUMENTATION.md) and [Identity Observatory](https://trentbest.github.io/TheSingularityWorkshop.ProtocolAi/) |
+| Understand FSM_API driver classification and exact-head validation | [FSM_API adoption badge](docs/FSM_API_ADOPTION.md) |
 | Follow the textbook-style theory learning path | [Theory index](docs/THEORY_INDEX.md) |
 | Understand durable symbol IDs and safe vocabulary evolution | [Identity lifecycle chapter](docs/IDENTITY_LIFECYCLE.md) |
 | Read the semantic identity chapter directly | [Theory](docs/THEORY.md) |
