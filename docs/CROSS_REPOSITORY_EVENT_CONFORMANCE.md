@@ -160,6 +160,22 @@ After that decision, CommandAi owns its proposal/command identity semantics and 
 
 Related: [ProtocolAi issue #13](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/issues/13), [Event Envelope v1](EVENT_ENVELOPES.md).
 
+
+## Consumer conformance checkpoint — CiAi executes fixture manifest 1.6.0 (2026-12-26)
+
+CiAi now has a real consumer-side execution of the ProtocolAi portable fixture pack. Its development source commit [f972c940dd13168c9b727467992ae3ee71e3ee2e](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/commit/f972c940dd13168c9b727467992ae3ee71e3ee2e) pins ProtocolAi to this repository's exact development commit `ba3eeda371f43b272d470181ed7268dde749b34c`. The integration harness reads `manifest.json` and fixture JSON directly from `external/ProtocolAi`, then executes each declared expectation through the actual ProtocolAi envelope and typed-payload readers.
+
+- [CiAi Contract Verification #1938](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/actions/runs/52034357640), job **Cog ecosystem and portable ProtocolAi contract**: **success**.
+- All 20 manifest-declared scenarios executed against the exact pinned ProtocolAi source.
+- The `envelope.downstream-notification.revision-mismatch` case proves the intended two-stage boundary: the envelope is structurally accepted, while the typed `ProtocolDownstreamNotification` reader rejects the conflicting payload causal revision.
+- CiAi's source-pin and fixture-consumer evidence is therefore established for this exact commit and job.
+
+**Qualification:** the other `contract` job in CiAi Contract Verification #1938 failed, so this result must not be described as a fully green CiAi contract/package workflow. CiAi subsequently advanced to [`ca981fcba7f69bdacdd83efc64ae9e9e699a524e`](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/commit/ca981fcba7f69bdacdd83efc64ae9e9e699a524e), one commit later, with only documentation and test-revision literals changed. Its exact-head Contract Verification #1939, Cog Ecosystem Integration #1249, and Pages #733 were queued/pending when this checkpoint was recorded; Sith Policy #1998 had passed. Do not transfer the earlier fixture-job result to the later SHA without checking its own run.
+
+This checkpoint closes the specific CiAi portable ProtocolAi fixture-consumer proof for commit `f972c940...`; it does not close the separate GrammarAi observer schema / host-selected snapshot test, CommandAi enriched-precondition and command-outcome identity alignment, or any host-owned producer authentication, durable inbox/outbox, deduplication, replay, causal-gap buffering, authorization, or execution. GrammarAi issue #14 still records the real observer/host consumer test as outstanding. CommandAi issue #1 still has unresolved proposal/command outcome identity semantics. Those remain with their owning repositories and host.
+
+The earlier December 18 producer-side mapper notes above are historical; this December 26 checkpoint supersedes the claim that CiAi has not consumed fixture revision 1.6.0. No package publication is involved; NuGet remains frozen.
+
 ---
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
