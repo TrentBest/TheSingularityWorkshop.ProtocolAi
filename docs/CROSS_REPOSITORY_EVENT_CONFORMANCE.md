@@ -7,7 +7,7 @@
 
 # Cross-Repository Event Conformance Plan
 
-**Status:** Integration plan; CiAi has producer-side typed-envelope evidence against an exact ProtocolAi source pin, but consumer-side fixture execution and host-side interoperability evidence remain outstanding.  
+**Status:** ProtocolAi local conformance is green; CiAi has executed all 20 portable fixture expectations on exact pinned source, and its exact-head contract verification is green. Live-provider evidence verification remains failing; GrammarAi, CommandAi, and host interoperability remain open.  
 **Protocol baseline:** ProtocolAi event envelope schema v1 and typed payload contracts.
 
 ## Purpose and ownership
@@ -152,8 +152,10 @@ After that decision, CommandAi owns its proposal/command identity semantics and 
 ## Current acceptance state
 
 - ProtocolAi v1 schema, typed payload contracts, and local validation/conformance tests: implemented and documented.
-- CiAi producer-side typed source-event mapping: exercised by Cog Ecosystem Integration [#1234](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/actions/runs/50420352792), which checked out and verified the exact ProtocolAi source commit recorded above. This is producer-side evidence only; it does not prove that CiAi consumes the current portable fixture revision 1.6.0 or establish end-to-end host interoperability.
-- CiAi's exact-head full contract verification remains outstanding: run [#1901](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/actions/runs/50420353015) failed its harness gate because pinned-revision test literals lagged the verified implementation constants; the subsequent source correction still needs a successful exact-head run.
+- CiAi producer-side typed source-event mapping: exercised by Cog Ecosystem Integration [#1234](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/actions/runs/50420352792), which checked out and verified the exact ProtocolAi source commit recorded above. This is producer-side evidence only.
+- CiAi portable fixture consumption: all 20 manifest expectations executed successfully through the actual ProtocolAi envelope and typed-payload readers on CiAi `ca981fcba7f69bdacdd83efc64ae9e9e699a524e`; see the December 27 checkpoint below.
+- CiAi exact-head contract verification: [run #1939](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/actions/runs/52034558097) passed both the cross-Cog/portable-fixture job and the contract/package validation job, including the isolated external package-consumer build. This is not a NuGet publication.
+- CiAi Cog Ecosystem Integration [#1249](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/actions/runs/52034558044): vertical-contract job passed, but live-provider evidence verification failed. CiAi Exact Commit Evidence [#516](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/actions/runs/52034558151) also failed at its evidence-observation step. These are outstanding evidence-path failures, not fixture-reader failures.
 - GrammarAi, CommandAi, and FSM_Execution/host consumer interoperability: not yet evidenced against the current ProtocolAi fixture revision 1.6.0.
 - Host durable inbox/outbox, deduplication, replay, causal-gap buffering, and delivery guarantees: specified by ProtocolAi, but implementation evidence must come from the owning hosts.
 - No release or package publication is implied or authorized.
@@ -175,6 +177,17 @@ CiAi now has a real consumer-side execution of the ProtocolAi portable fixture p
 This checkpoint closes the specific CiAi portable ProtocolAi fixture-consumer proof for commit `f972c940...`; it does not close the separate GrammarAi observer schema / host-selected snapshot test, CommandAi enriched-precondition and command-outcome identity alignment, or any host-owned producer authentication, durable inbox/outbox, deduplication, replay, causal-gap buffering, authorization, or execution. GrammarAi issue #14 still records the real observer/host consumer test as outstanding. CommandAi issue #1 still has unresolved proposal/command outcome identity semantics. Those remain with their owning repositories and host.
 
 The earlier December 18 producer-side mapper notes above are historical; this December 26 checkpoint supersedes the claim that CiAi has not consumed fixture revision 1.6.0. No package publication is involved; NuGet remains frozen.
+
+## Exact-head CiAi consumer and contract verification — 2026-12-27
+
+The earlier checkpoint above recorded the first consumer run on CiAi commit `f972c940...`. The subsequent exact-head verification is now complete on CiAi development commit [`ca981fcba7f69bdacdd83efc64ae9e9e699a524e`](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/commit/ca981fcba7f69bdacdd83efc64ae9e9e699a524e), which pins ProtocolAi source at `ba3eeda371f43b272d470181ed7268dde749b34c`.
+
+- [CiAi Contract Verification #1939](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/actions/runs/52034558097): **overall success**. Its **Cog ecosystem and portable ProtocolAi contract** job executed all 20 fixture manifest expectations through the actual ProtocolAi envelope and typed-payload readers. Its separate **contract** job also passed restore, build, contract tests, package validation, and the isolated external package-consumer build. The workflow packed artifacts for inspection; no NuGet publication is claimed.
+- [CiAi Cog Ecosystem Integration #1249](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/actions/runs/52034558044): the **vertical-contract** job passed, including exact ProtocolAi and GrammarAi source-pin verification and the vertical contract proof. The separate **verify-live-provider-evidence** job failed at `Verify retrieved provider evidence`. Therefore this workflow is not green and live-provider evidence verification remains open.
+- [CiAi Exact Commit Evidence #516](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/actions/runs/52034558151): failed at `Observe and validate exact source evidence`, after resolving the source run, downloading its provenance archive, and building the pinned observer. This remains an exact-evidence observer failure; it does not invalidate the separately passing fixture consumer or contract suite.
+- ProtocolAi exact-head checks on [`28196b77d5245db6237479498c687e28ab3c1491`](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/28196b77d5245db6237479498c687e28ab3c1491) are all green: [Build/test/package #965](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/52034702765), [Sith Policy #630](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/52034702758), and [FSM_API adoption #34](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/52034702771).
+
+This establishes CiAi's portable fixture consumer and contract/package validation on the exact `ca981fc` source revision. It does not establish successful live-provider evidence verification, exact-source evidence observation, GrammarAi's host-selected observer-schema proof, CommandAi's proposal/command outcome identity decision, or host-owned authentication, durable delivery/replay, authorization, and execution. Those boundaries remain open and owned by their respective repositories. NuGet remains frozen; ProtocolAi `master` is untouched.
 
 ---
 
